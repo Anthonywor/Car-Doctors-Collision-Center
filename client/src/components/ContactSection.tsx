@@ -165,8 +165,8 @@ export default function ContactSection() {
                   <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-sm">Phone</p>
-                    <a href="tel:555-0123" className="text-sm text-primary hover:underline" data-testid="text-phone">
-                      (555) 123-4567
+                    <a href="tel:954-907-2869" className="text-sm text-primary hover:underline" data-testid="text-phone">
+                      (954) 907-2869
                     </a>
                   </div>
                 </div>

@@ -29,9 +29,9 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href="tel:555-0123" className="hidden sm:flex items-center gap-2 text-sm font-semibold text-primary" data-testid="link-phone">
+            <a href="tel:954-907-2869" className="hidden sm:flex items-center gap-2 text-sm font-semibold text-primary" data-testid="link-phone">
               <Phone className="w-4 h-4" />
-              (555) 123-4567
+              (954) 907-2869
             </a>
             <Button asChild data-testid="button-estimate">
               <a href="#contact">Free Estimate</a>
@@ -63,9 +63,9 @@ export default function Header() {
               <a href="#contact" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-contact">
                 Contact
               </a>
-              <a href="tel:555-0123" className="flex items-center gap-2 text-sm font-semibold text-primary px-3 py-2" data-testid="link-mobile-phone">
+              <a href="tel:954-907-2869" className="flex items-center gap-2 text-sm font-semibold text-primary px-3 py-2" data-testid="link-mobile-phone">
                 <Phone className="w-4 h-4" />
-                (555) 123-4567
+                (954) 907-2869
               </a>
             </div>
           </nav>

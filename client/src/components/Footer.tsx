@@ -69,8 +69,8 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li data-testid="text-footer-address">123 Auto Body Lane<br />Springfield, ST 12345</li>
               <li>
-                <a href="tel:555-0123" className="hover:text-foreground" data-testid="text-footer-phone">
-                  (555) 123-4567
+                <a href="tel:954-907-2869" className="hover:text-foreground" data-testid="text-footer-phone">
+                  (954) 907-2869
                 </a>
               </li>
               <li>
