@@ -186,8 +186,8 @@ export default function ContactSection() {
                   <div>
                     <p className="font-semibold text-sm">Business Hours</p>
                     <div className="text-sm text-muted-foreground" data-testid="text-hours">
-                      <p>Mon-Fri: 8:00 AM - 6:00 PM</p>
-                      <p>Saturday: 9:00 AM - 4:00 PM</p>
+                      <p>Mon-Fri: 8:00 AM - 5:00 PM</p>
+                      <p>Saturday: 9:00 AM - 1:00 PM</p>
                       <p>Sunday: Closed</p>
                     </div>
                   </div>
