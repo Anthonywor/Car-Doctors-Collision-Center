@@ -1,0 +1,93 @@
+import { Facebook, Instagram, Twitter } from "lucide-react";
+
+export default function Footer() {
+  return (
+    <footer className="bg-card border-t">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 className="font-heading font-bold text-lg mb-4">Elite Auto Body</h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              Professional auto body repair and collision services with over 20 years of excellence.
+            </p>
+            <div className="flex gap-3">
+              <a 
+                href="#" 
+                className="w-9 h-9 rounded-md bg-muted flex items-center justify-center hover-elevate"
+                aria-label="Facebook"
+                data-testid="link-facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a 
+                href="#" 
+                className="w-9 h-9 rounded-md bg-muted flex items-center justify-center hover-elevate"
+                aria-label="Instagram"
+                data-testid="link-instagram"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a 
+                href="#" 
+                className="w-9 h-9 rounded-md bg-muted flex items-center justify-center hover-elevate"
+                aria-label="Twitter"
+                data-testid="link-twitter"
+              >
+                <Twitter className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href="#services" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-services">
+                  Services
+                </a>
+              </li>
+              <li>
+                <a href="#gallery" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-gallery">
+                  Gallery
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-about">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-contact">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4">Contact Us</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li data-testid="text-footer-address">123 Auto Body Lane<br />Springfield, ST 12345</li>
+              <li>
+                <a href="tel:555-0123" className="hover:text-foreground" data-testid="text-footer-phone">
+                  (555) 123-4567
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@eliteautobody.com" className="hover:text-foreground" data-testid="text-footer-email">
+                  info@eliteautobody.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 border-t text-center">
+          <p className="text-sm text-muted-foreground" data-testid="text-copyright">
+            © {new Date().getFullYear()} Elite Auto Body. All rights reserved. | Licensed & Insured
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
