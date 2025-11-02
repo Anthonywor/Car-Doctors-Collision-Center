@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="font-heading font-bold text-lg mb-4">Elite Auto Body</h3>
+            <h3 className="font-heading font-bold text-lg mb-4">Car Doctors Collision Center</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Professional auto body repair and collision services with over 20 years of excellence.
             </p>
@@ -74,8 +74,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:info@eliteautobody.com" className="hover:text-foreground" data-testid="text-footer-email">
-                  info@eliteautobody.com
+                <a href="mailto:info@cardoctors.com" className="hover:text-foreground" data-testid="text-footer-email">
+                  info@cardoctors.com
                 </a>
               </li>
             </ul>
@@ -84,7 +84,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t text-center">
           <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-            © {new Date().getFullYear()} Elite Auto Body. All rights reserved. | Licensed & Insured
+            © {new Date().getFullYear()} Car Doctors Collision Center. All rights reserved. | Licensed & Insured
           </p>
         </div>
       </div>

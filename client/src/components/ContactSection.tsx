@@ -175,8 +175,8 @@ export default function ContactSection() {
                   <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-sm">Email</p>
-                    <a href="mailto:info@eliteautobody.com" className="text-sm text-primary hover:underline" data-testid="text-email">
-                      info@eliteautobody.com
+                    <a href="mailto:info@cardoctors.com" className="text-sm text-primary hover:underline" data-testid="text-email">
+                      info@cardoctors.com
                     </a>
                   </div>
                 </div>
