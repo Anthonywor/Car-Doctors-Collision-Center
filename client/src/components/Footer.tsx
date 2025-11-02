@@ -74,8 +74,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:info@cardoctors.com" className="hover:text-foreground" data-testid="text-footer-email">
-                  info@cardoctors.com
+                <a href="mailto:cardoctorscc@gmail.com" className="hover:text-foreground" data-testid="text-footer-email">
+                  cardoctorscc@gmail.com
                 </a>
               </li>
             </ul>
