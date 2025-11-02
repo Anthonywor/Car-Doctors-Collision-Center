@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Shield, Award, Clock } from "lucide-react";
-import heroImage from "@assets/generated_images/New_hero_background_e722a800.png";
+import heroImage from "@assets/Screenshot 2025-11-02 at 3.32.24 PM_1762115577652.jpeg";
 
 export default function Hero() {
   return (
