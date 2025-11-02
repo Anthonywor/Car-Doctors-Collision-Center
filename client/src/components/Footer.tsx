@@ -67,7 +67,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Contact Us</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li data-testid="text-footer-address">123 Auto Body Lane<br />Springfield, ST 12345</li>
+              <li data-testid="text-footer-address">204 Margate Court<br />Margate, FL 33063</li>
               <li>
                 <a href="tel:954-907-2869" className="hover:text-foreground" data-testid="text-footer-phone">
                   (954) 907-2869

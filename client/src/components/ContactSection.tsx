@@ -155,8 +155,8 @@ export default function ContactSection() {
                   <div>
                     <p className="font-semibold text-sm">Address</p>
                     <p className="text-sm text-muted-foreground" data-testid="text-address">
-                      123 Auto Body Lane<br />
-                      Springfield, ST 12345
+                      204 Margate Court<br />
+                      Margate, FL 33063
                     </p>
                   </div>
                 </div>
