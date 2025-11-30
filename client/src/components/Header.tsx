@@ -25,21 +25,21 @@ export default function Header() {
         </div>
 
         {mobileMenuOpen && (
-          <nav className="md:hidden py-4 border-t" data-testid="nav-mobile">
+          <nav className="py-4 border-t" data-testid="nav-mobile">
             <div className="flex flex-col gap-2">
-              <a href="#services" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-services">
+              <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-services">
                 Services
               </a>
-              <a href="#gallery" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-gallery">
+              <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-gallery">
                 Gallery
               </a>
-              <Link href="/about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-about">
+              <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-about">
                 About
               </Link>
-              <Link href="/blog" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-blog">
+              <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-blog">
                 Blog
               </Link>
-              <a href="#contact" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-contact">
+              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-contact">
                 Contact
               </a>
               <a href="tel:954-907-2869" className="flex items-center gap-2 text-sm font-semibold text-primary px-3 py-2" data-testid="link-mobile-phone">
