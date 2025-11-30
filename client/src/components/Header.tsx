@@ -16,7 +16,7 @@ export default function Header() {
           <Link href="/" onClick={() => window.scrollTo(0, 0)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
             Home
           </Link>
-          <a href="#services" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
+          <a href="#services" onClick={(e) => { e.preventDefault(); document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' }); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
             Services
           </a>
           <a href="#gallery" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
