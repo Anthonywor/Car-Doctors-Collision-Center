@@ -22,6 +22,9 @@ export default function Header() {
           <Link href="/about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
             About
           </Link>
+          <Link href="/blog" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-blog">
+            Blog
+          </Link>
           <a href="#contact" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
             Contact
           </a>
