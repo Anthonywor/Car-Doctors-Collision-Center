@@ -8,7 +8,7 @@ export default function Hero() {
     <section className="relative h-[80vh] min-h-[600px] flex items-start justify-center pt-20 overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})`, filter: "grayscale(100%)" }}
+        style={{ backgroundImage: `url(${heroImage})` }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
       
