@@ -1,10 +1,11 @@
+import { useEffect, useState } from "react";
 import BlogHeader from "@/components/BlogHeader";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function Blog() {
-  const blogPosts = [
+  const [blogPosts, setBlogPosts] = useState([
     {
       id: 1,
       title: "Top 5 Most Common Types of Collision Damage",
@@ -53,7 +54,15 @@ export default function Blog() {
       category: "Technical",
       slug: "frame-damage-guide"
     }
-  ];
+  ]);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("carDoctorsData");
+    if (stored) {
+      const data = JSON.parse(stored);
+      setBlogPosts(data.blogPosts || blogPosts);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen">
