@@ -1,6 +1,7 @@
 import { Phone, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { Link } from "wouter";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -9,9 +10,9 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
-          <div className="font-heading font-bold text-xl text-foreground">
+          <Link href="/" className="font-heading font-bold text-xl text-foreground hover-elevate px-2 py-1 rounded-md" data-testid="link-logo">
             Car Doctors Collision Center
-          </div>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-6">
             <a href="#services" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
@@ -20,9 +21,12 @@ export default function Header() {
             <a href="#gallery" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
               Gallery
             </a>
-            <a href="#about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
+            <Link href="/about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
               About
-            </a>
+            </Link>
+            <Link href="/blog" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-blog">
+              Blog
+            </Link>
             <a href="#contact" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
               Contact
             </a>
@@ -57,9 +61,12 @@ export default function Header() {
               <a href="#gallery" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-gallery">
                 Gallery
               </a>
-              <a href="#about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-about">
+              <Link href="/about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-about">
                 About
-              </a>
+              </Link>
+              <Link href="/blog" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-blog">
+                Blog
+              </Link>
               <a href="#contact" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-mobile-contact">
                 Contact
               </a>

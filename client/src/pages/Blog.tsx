@@ -1,0 +1,112 @@
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+export default function Blog() {
+  const blogPosts = [
+    {
+      id: 1,
+      title: "Top 5 Most Common Types of Collision Damage",
+      excerpt: "Learn about the most frequent types of collision damage we see at Car Doctors and how we repair them.",
+      date: "November 30, 2024",
+      category: "Repair Tips",
+      slug: "common-collision-damage"
+    },
+    {
+      id: 2,
+      title: "What to Do Immediately After a Car Accident",
+      excerpt: "A step-by-step guide to help you respond correctly after a collision and protect your vehicle.",
+      date: "November 25, 2024",
+      category: "Safety",
+      slug: "after-accident-guide"
+    },
+    {
+      id: 3,
+      title: "Understanding Insurance Claims for Collision Repair",
+      excerpt: "Demystify the insurance claims process and learn how we work with your insurance company.",
+      date: "November 20, 2024",
+      category: "Insurance",
+      slug: "insurance-claims"
+    },
+    {
+      id: 4,
+      title: "How to Maintain Your Vehicle's Paint After Repair",
+      excerpt: "Expert tips on protecting your vehicle's paint finish after collision repair work.",
+      date: "November 15, 2024",
+      category: "Maintenance",
+      slug: "paint-maintenance"
+    },
+    {
+      id: 5,
+      title: "The Benefits of Professional Collision Repair",
+      excerpt: "Why choosing a professional shop like Car Doctors makes a difference in your vehicle's longevity.",
+      date: "November 10, 2024",
+      category: "Industry Insights",
+      slug: "professional-repair-benefits"
+    },
+    {
+      id: 6,
+      title: "Frame Damage: What You Need to Know",
+      excerpt: "Understanding frame damage, how it affects your vehicle, and why proper repair is critical.",
+      date: "November 5, 2024",
+      category: "Technical",
+      slug: "frame-damage-guide"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="mb-12">
+          <h1 className="font-heading font-bold text-4xl sm:text-5xl text-foreground mb-4" data-testid="text-blog-title">
+            Car Doctors Blog
+          </h1>
+          <p className="text-lg text-muted-foreground">
+            Expert insights and tips on collision repair, vehicle maintenance, and industry news.
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {blogPosts.map((post) => (
+            <Card key={post.id} className="p-6 hover-elevate cursor-pointer" data-testid={`card-blog-${post.id}`}>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <h2 className="font-heading font-bold text-xl text-foreground mb-2" data-testid={`text-blog-title-${post.id}`}>
+                      {post.title}
+                    </h2>
+                    <p className="text-foreground/80 mb-4" data-testid={`text-blog-excerpt-${post.id}`}>
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-muted-foreground" data-testid={`text-blog-date-${post.id}`}>
+                      {post.date}
+                    </span>
+                    <Badge variant="outline" data-testid={`badge-blog-category-${post.id}`}>
+                      {post.category}
+                    </Badge>
+                  </div>
+                  <span className="text-sm font-semibold text-primary">Read Article →</span>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        <div className="mt-12 p-8 bg-muted rounded-lg text-center" data-testid="section-coming-soon">
+          <h3 className="font-heading font-bold text-lg text-foreground mb-2">More Content Coming Soon</h3>
+          <p className="text-muted-foreground">
+            We regularly publish new articles about collision repair, maintenance tips, and industry updates. Check back often for the latest content.
+          </p>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
