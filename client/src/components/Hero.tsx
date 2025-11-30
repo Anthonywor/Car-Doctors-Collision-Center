@@ -5,7 +5,7 @@ import heroImage from "@assets/IMG_1901_1764508964310.jpeg";
 
 export default function Hero() {
   return (
-    <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section className="relative h-[80vh] min-h-[600px] flex items-start justify-center pt-20 overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
