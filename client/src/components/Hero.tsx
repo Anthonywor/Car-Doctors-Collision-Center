@@ -20,7 +20,7 @@ export default function Hero() {
           Professional collision repair and auto body services with over 20 years of excellence
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 mt-12">
           <Button size="lg" variant="default" asChild data-testid="button-schedule">
             <a href="#contact">Schedule Appointment</a>
           </Button>
