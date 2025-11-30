@@ -22,7 +22,7 @@ export default function Header() {
           <a href="#gallery" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
             Gallery
           </a>
-          <Link href="/about" className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
+          <Link href="/about" onClick={() => window.scrollTo(0, 0)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
             About
           </Link>
           <Link href="/blog" onClick={() => window.scrollTo(0, 0)} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-blog">
