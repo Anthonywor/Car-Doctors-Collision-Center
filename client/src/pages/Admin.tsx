@@ -1,193 +1,418 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
-import { Link } from "wouter";
-import { X, Plus } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient } from "@/lib/queryClient";
+import { Loader2, Trash2, Check, Mail, Phone, Calendar, ArrowLeft, LogOut } from "lucide-react";
+import type { ContactSubmission, GalleryItem } from "@shared/schema";
 
-export default function Admin() {
+function LoginForm({ onLogin }: { onLogin: (token: string) => void }) {
   const [password, setPassword] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [blogPosts, setBlogPosts] = useState<any[]>([]);
-  const [aboutContent, setAboutContent] = useState("");
-  const [editingPost, setEditingPost] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  useEffect(() => {
-    const stored = localStorage.getItem("carDoctorsData");
-    if (stored) {
-      const data = JSON.parse(stored);
-      setBlogPosts(data.blogPosts || []);
-      setAboutContent(data.aboutContent || "");
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await response.json();
+      if (data.success) {
+        onLogin(data.token);
+        localStorage.setItem("adminToken", data.token);
+      } else {
+        toast({
+          title: "Error",
+          description: "Invalid password",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to login",
+        variant: "destructive",
+      });
     }
-  }, [isAuthenticated]);
-
-  const handleLogin = () => {
-    if (password === "cardoctors123") {
-      setIsAuthenticated(true);
-      setPassword("");
-    } else {
-      alert("Incorrect password");
-    }
+    setIsLoading(false);
   };
 
-  const saveBlogPost = () => {
-    if (!editingPost.title || !editingPost.excerpt) {
-      alert("Please fill in all fields");
-      return;
-    }
-    let updated;
-    if (editingPost.id) {
-      updated = blogPosts.map(p => p.id === editingPost.id ? editingPost : p);
-    } else {
-      updated = [...blogPosts, { ...editingPost, id: Date.now() }];
-    }
-    setBlogPosts(updated);
-    saveToStorage(updated, aboutContent);
-    setEditingPost(null);
-  };
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-muted/30 p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle className="text-center">Admin Login</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter admin password"
+                required
+                data-testid="input-admin-password"
+              />
+            </div>
+            <Button type="submit" className="w-full" disabled={isLoading} data-testid="button-admin-login">
+              {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Login"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
 
-  const deleteBlogPost = (id: number) => {
-    const updated = blogPosts.filter(p => p.id !== id);
-    setBlogPosts(updated);
-    saveToStorage(updated, aboutContent);
-  };
+function ContactSubmissions({ token }: { token: string }) {
+  const { toast } = useToast();
 
-  const saveAboutContent = () => {
-    saveToStorage(blogPosts, aboutContent);
-    alert("About page updated!");
-  };
+  const { data: submissions, isLoading } = useQuery<ContactSubmission[]>({
+    queryKey: ["/api/admin/contacts"],
+    queryFn: async () => {
+      const response = await fetch("/api/admin/contacts", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error("Failed to fetch");
+      return response.json();
+    },
+  });
 
-  const saveToStorage = (posts: any[], about: string) => {
-    localStorage.setItem("carDoctorsData", JSON.stringify({
-      blogPosts: posts,
-      aboutContent: about
-    }));
-  };
+  const markReadMutation = useMutation({
+    mutationFn: async (id: number) => {
+      await fetch(`/api/admin/contacts/${id}/read`, {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/contacts"] });
+    },
+  });
 
-  if (!isAuthenticated) {
+  const deleteMutation = useMutation({
+    mutationFn: async (id: number) => {
+      await fetch(`/api/admin/contacts/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/contacts"] });
+      toast({ title: "Deleted", description: "Contact submission deleted" });
+    },
+  });
+
+  if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Card className="p-8 w-full max-w-md">
-          <h1 className="font-heading font-bold text-2xl mb-6">Admin Login</h1>
-          <Input
-            type="password"
-            placeholder="Enter password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            onKeyPress={(e) => e.key === "Enter" && handleLogin()}
-            data-testid="input-admin-password"
-          />
-          <Button onClick={handleLogin} className="w-full mt-4" data-testid="button-admin-login">
-            Login
-          </Button>
-          <p className="text-sm text-muted-foreground mt-4 text-center">
-            (Default password: cardoctors123)
-          </p>
-        </Card>
+      <div className="flex justify-center py-8">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (!submissions?.length) {
+    return (
+      <div className="text-center py-8 text-muted-foreground">
+        No contact submissions yet
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="font-heading font-bold text-3xl">Admin Panel</h1>
-          <Button variant="outline" onClick={() => setIsAuthenticated(false)} data-testid="button-admin-logout">
+    <div className="space-y-4">
+      {submissions.map((submission) => (
+        <Card key={submission.id} className={submission.read ? "opacity-60" : ""} data-testid={`card-contact-${submission.id}`}>
+          <CardContent className="pt-4">
+            <div className="flex flex-wrap justify-between items-start gap-4">
+              <div className="space-y-2 flex-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-semibold">{submission.name}</h3>
+                  {!submission.read && <Badge variant="secondary">New</Badge>}
+                </div>
+                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Mail className="h-3 w-3" />
+                    <a href={`mailto:${submission.email}`} className="hover:underline">
+                      {submission.email}
+                    </a>
+                  </span>
+                  {submission.phone && (
+                    <span className="flex items-center gap-1">
+                      <Phone className="h-3 w-3" />
+                      <a href={`tel:${submission.phone}`} className="hover:underline">
+                        {submission.phone}
+                      </a>
+                    </span>
+                  )}
+                  <span className="flex items-center gap-1">
+                    <Calendar className="h-3 w-3" />
+                    {submission.createdAt ? new Date(submission.createdAt).toLocaleDateString() : "N/A"}
+                  </span>
+                </div>
+                <p className="text-sm whitespace-pre-wrap">{submission.message}</p>
+              </div>
+              <div className="flex gap-2">
+                {!submission.read && (
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => markReadMutation.mutate(submission.id)}
+                    disabled={markReadMutation.isPending}
+                    data-testid={`button-mark-read-${submission.id}`}
+                  >
+                    <Check className="h-4 w-4" />
+                  </Button>
+                )}
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => deleteMutation.mutate(submission.id)}
+                  disabled={deleteMutation.isPending}
+                  data-testid={`button-delete-contact-${submission.id}`}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function GalleryManager({ token }: { token: string }) {
+  const { toast } = useToast();
+  const [newItem, setNewItem] = useState({
+    vehicle: "",
+    service: "",
+    beforeImage: "",
+    afterImage: "",
+  });
+
+  const { data: items, isLoading } = useQuery<GalleryItem[]>({
+    queryKey: ["/api/gallery"],
+  });
+
+  const createMutation = useMutation({
+    mutationFn: async (item: typeof newItem) => {
+      await fetch("/api/admin/gallery", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(item),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/gallery"] });
+      setNewItem({ vehicle: "", service: "", beforeImage: "", afterImage: "" });
+      toast({ title: "Success", description: "Gallery item added" });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to add gallery item", variant: "destructive" });
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: number) => {
+      await fetch(`/api/admin/gallery/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/gallery"] });
+      toast({ title: "Deleted", description: "Gallery item deleted" });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    createMutation.mutate(newItem);
+  };
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Add New Gallery Item</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="vehicle">Vehicle (Year/Make/Model)</Label>
+                <Input
+                  id="vehicle"
+                  value={newItem.vehicle}
+                  onChange={(e) => setNewItem({ ...newItem, vehicle: e.target.value })}
+                  placeholder="2022 Honda Accord"
+                  required
+                  data-testid="input-gallery-vehicle"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="service">Service Type</Label>
+                <Input
+                  id="service"
+                  value={newItem.service}
+                  onChange={(e) => setNewItem({ ...newItem, service: e.target.value })}
+                  placeholder="Collision Repair"
+                  required
+                  data-testid="input-gallery-service"
+                />
+              </div>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="beforeImage">Before Image URL</Label>
+                <Input
+                  id="beforeImage"
+                  value={newItem.beforeImage}
+                  onChange={(e) => setNewItem({ ...newItem, beforeImage: e.target.value })}
+                  placeholder="/attached_assets/before.jpg"
+                  required
+                  data-testid="input-gallery-before"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="afterImage">After Image URL</Label>
+                <Input
+                  id="afterImage"
+                  value={newItem.afterImage}
+                  onChange={(e) => setNewItem({ ...newItem, afterImage: e.target.value })}
+                  placeholder="/attached_assets/after.jpg"
+                  required
+                  data-testid="input-gallery-after"
+                />
+              </div>
+            </div>
+            <Button type="submit" disabled={createMutation.isPending} data-testid="button-add-gallery">
+              {createMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Add Gallery Item"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      <div className="space-y-4">
+        <h3 className="font-semibold text-lg">Current Gallery Items (Database)</h3>
+        {isLoading ? (
+          <div className="flex justify-center py-8">
+            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+          </div>
+        ) : !items?.length ? (
+          <div className="text-center py-8 text-muted-foreground">
+            No gallery items in database. The gallery is currently using static images built into the website.
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {items.map((item) => (
+              <Card key={item.id} data-testid={`card-gallery-admin-${item.id}`}>
+                <CardContent className="pt-4">
+                  <div className="aspect-video bg-muted rounded overflow-hidden mb-3">
+                    <img
+                      src={item.beforeImage}
+                      alt={`Before - ${item.vehicle}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex justify-between items-start gap-2">
+                    <div>
+                      <p className="font-semibold text-sm">{item.vehicle}</p>
+                      <p className="text-xs text-muted-foreground">{item.service}</p>
+                    </div>
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      onClick={() => deleteMutation.mutate(item.id)}
+                      disabled={deleteMutation.isPending}
+                      data-testid={`button-delete-gallery-${item.id}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Admin() {
+  const [token, setToken] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    const savedToken = localStorage.getItem("adminToken");
+    if (savedToken) {
+      setToken(savedToken);
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("adminToken");
+    setToken(null);
+  };
+
+  if (!token) {
+    return <LoginForm onLogin={setToken} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-muted/30">
+      <header className="bg-card border-b sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between items-center gap-4">
+          <div className="flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setLocation("/")}
+              data-testid="button-back-home"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <h1 className="font-heading font-bold text-xl">Car Doctors Admin</h1>
+          </div>
+          <Button variant="outline" onClick={handleLogout} data-testid="button-logout">
+            <LogOut className="h-4 w-4 mr-2" />
             Logout
           </Button>
         </div>
+      </header>
 
-        {/* Blog Section */}
-        <Card className="p-6 mb-8">
-          <h2 className="font-heading font-bold text-2xl mb-4">Blog Posts</h2>
-          <div className="space-y-4">
-            {blogPosts.map((post) => (
-              <div key={post.id} className="flex items-start justify-between p-4 border rounded-lg" data-testid={`card-blog-admin-${post.id}`}>
-                <div className="flex-1">
-                  <h3 className="font-bold text-lg">{post.title}</h3>
-                  <p className="text-sm text-muted-foreground">{post.date}</p>
-                </div>
-                <div className="flex gap-2">
-                  <Button size="sm" variant="outline" onClick={() => setEditingPost(post)} data-testid={`button-edit-post-${post.id}`}>
-                    Edit
-                  </Button>
-                  <Button size="sm" variant="destructive" onClick={() => deleteBlogPost(post.id)} data-testid={`button-delete-post-${post.id}`}>
-                    Delete
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {editingPost && (
-            <Card className="p-4 mt-6 bg-muted">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="font-bold">Edit Post</h3>
-                <Button size="icon" variant="ghost" onClick={() => setEditingPost(null)} data-testid="button-close-edit">
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-              <Input
-                placeholder="Title"
-                value={editingPost.title}
-                onChange={(e) => setEditingPost({ ...editingPost, title: e.target.value })}
-                className="mb-3"
-                data-testid="input-post-title"
-              />
-              <Textarea
-                placeholder="Excerpt"
-                value={editingPost.excerpt}
-                onChange={(e) => setEditingPost({ ...editingPost, excerpt: e.target.value })}
-                className="mb-3"
-                data-testid="input-post-excerpt"
-              />
-              <Input
-                placeholder="Date (e.g., November 30, 2024)"
-                value={editingPost.date}
-                onChange={(e) => setEditingPost({ ...editingPost, date: e.target.value })}
-                className="mb-3"
-                data-testid="input-post-date"
-              />
-              <Input
-                placeholder="Category"
-                value={editingPost.category}
-                onChange={(e) => setEditingPost({ ...editingPost, category: e.target.value })}
-                className="mb-3"
-                data-testid="input-post-category"
-              />
-              <Button onClick={saveBlogPost} className="w-full" data-testid="button-save-post">
-                Save Post
-              </Button>
-            </Card>
-          )}
-
-          <Button onClick={() => setEditingPost({ title: "", excerpt: "", date: "", category: "", slug: "" })} className="w-full mt-4" data-testid="button-new-post">
-            <Plus className="w-4 h-4 mr-2" />
-            Add New Post
-          </Button>
-        </Card>
-
-        {/* About Section */}
-        <Card className="p-6">
-          <h2 className="font-heading font-bold text-2xl mb-4">About Page</h2>
-          <Textarea
-            placeholder="About page content"
-            value={aboutContent}
-            onChange={(e) => setAboutContent(e.target.value)}
-            className="h-48 mb-4"
-            data-testid="textarea-about-content"
-          />
-          <Button onClick={saveAboutContent} className="w-full" data-testid="button-save-about">
-            Save About Content
-          </Button>
-        </Card>
-
-        <Link href="/" className="block mt-8 text-center text-primary hover-elevate">
-          Back to Website
-        </Link>
-      </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Tabs defaultValue="contacts">
+          <TabsList className="mb-6">
+            <TabsTrigger value="contacts" data-testid="tab-contacts">Contact Submissions</TabsTrigger>
+            <TabsTrigger value="gallery" data-testid="tab-gallery">Gallery Manager</TabsTrigger>
+          </TabsList>
+          <TabsContent value="contacts">
+            <ContactSubmissions token={token} />
+          </TabsContent>
+          <TabsContent value="gallery">
+            <GalleryManager token={token} />
+          </TabsContent>
+        </Tabs>
+      </main>
     </div>
   );
 }

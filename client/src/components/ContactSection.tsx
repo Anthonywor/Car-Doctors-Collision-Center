@@ -5,8 +5,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -19,21 +21,42 @@ export default function ContactSection() {
     message: ""
   });
 
+  const submitMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const combinedMessage = `Vehicle: ${data.vehicle}\nService: ${data.service}\n\n${data.message}`;
+      return apiRequest("POST", "/api/contact", {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        message: combinedMessage
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Request Sent!",
+        description: "We'll contact you within 2 hours to discuss your repair needs.",
+      });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        vehicle: "",
+        service: "",
+        message: ""
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to submit your request. Please try again or call us directly.",
+        variant: "destructive",
+      });
+    }
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    toast({
-      title: "Request Sent!",
-      description: "We'll contact you within 2 hours to discuss your repair needs.",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      vehicle: "",
-      service: "",
-      message: ""
-    });
+    submitMutation.mutate(formData);
   };
 
   return (
@@ -64,6 +87,7 @@ export default function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="John Doe"
                       required
+                      disabled={submitMutation.isPending}
                       data-testid="input-name"
                     />
                   </div>
@@ -76,6 +100,7 @@ export default function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="john@example.com"
                       required
+                      disabled={submitMutation.isPending}
                       data-testid="input-email"
                     />
                   </div>
@@ -91,6 +116,7 @@ export default function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="(555) 123-4567"
                       required
+                      disabled={submitMutation.isPending}
                       data-testid="input-phone"
                     />
                   </div>
@@ -102,6 +128,7 @@ export default function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, vehicle: e.target.value })}
                       placeholder="2022 Honda Accord"
                       required
+                      disabled={submitMutation.isPending}
                       data-testid="input-vehicle"
                     />
                   </div>
@@ -109,7 +136,11 @@ export default function ContactSection() {
 
                 <div className="space-y-2">
                   <Label htmlFor="service">Service Needed</Label>
-                  <Select value={formData.service} onValueChange={(value) => setFormData({ ...formData, service: value })}>
+                  <Select 
+                    value={formData.service} 
+                    onValueChange={(value) => setFormData({ ...formData, service: value })}
+                    disabled={submitMutation.isPending}
+                  >
                     <SelectTrigger id="service" data-testid="select-service">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
@@ -133,12 +164,26 @@ export default function ContactSection() {
                     placeholder="Please describe the damage to your vehicle..."
                     rows={4}
                     required
+                    disabled={submitMutation.isPending}
                     data-testid="input-message"
                   />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full sm:w-auto" data-testid="button-submit">
-                  Request Free Estimate
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  className="w-full sm:w-auto" 
+                  disabled={submitMutation.isPending}
+                  data-testid="button-submit"
+                >
+                  {submitMutation.isPending ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    "Request Free Estimate"
+                  )}
                 </Button>
               </form>
             </CardContent>
