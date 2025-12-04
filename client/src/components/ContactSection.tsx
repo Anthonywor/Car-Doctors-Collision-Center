@@ -154,10 +154,21 @@ export default function ContactSection() {
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-sm">Address</p>
-                    <p className="text-sm text-muted-foreground" data-testid="text-address">
-                      204 Margate Court<br />
-                      Margate, FL 33063
-                    </p>
+                    <div className="text-sm text-primary space-y-2">
+                      <a href="https://maps.google.com/?q=204+Margate+Court+Margate+FL+33063" target="_blank" rel="noopener noreferrer" className="hover:underline block" data-testid="link-google-maps">
+                        Google Maps
+                      </a>
+                      <a href="https://maps.apple.com/?q=204+Margate+Court+Margate+FL+33063" target="_blank" rel="noopener noreferrer" className="hover:underline block" data-testid="link-apple-maps">
+                        Apple Maps
+                      </a>
+                      <a href="https://waze.com/ul?q=204+Margate+Court+Margate+FL+33063" target="_blank" rel="noopener noreferrer" className="hover:underline block" data-testid="link-waze">
+                        Waze
+                      </a>
+                      <p className="text-muted-foreground">
+                        204 Margate Court<br />
+                        Margate, FL 33063
+                      </p>
+                    </div>
                   </div>
                 </div>
 

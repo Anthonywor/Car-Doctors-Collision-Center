@@ -66,15 +66,28 @@ export default function Footer() {
 
           <div>
             <h4 className="font-semibold mb-4">Contact Us</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li data-testid="text-footer-address">204 Margate Court<br />Margate, FL 33063</li>
+            <ul className="space-y-2 text-sm">
+              <li data-testid="text-footer-address" className="space-y-1">
+                <div className="text-muted-foreground mb-2">
+                  204 Margate Court<br />Margate, FL 33063
+                </div>
+                <a href="https://maps.google.com/?q=204+Margate+Court+Margate+FL+33063" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline block" data-testid="link-footer-google-maps">
+                  Google Maps
+                </a>
+                <a href="https://maps.apple.com/?q=204+Margate+Court+Margate+FL+33063" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline block" data-testid="link-footer-apple-maps">
+                  Apple Maps
+                </a>
+                <a href="https://waze.com/ul?q=204+Margate+Court+Margate+FL+33063" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline block" data-testid="link-footer-waze">
+                  Waze
+                </a>
+              </li>
               <li>
-                <a href="tel:954-907-2869" className="hover:text-foreground" data-testid="text-footer-phone">
+                <a href="tel:954-907-2869" className="text-muted-foreground hover:text-foreground" data-testid="text-footer-phone">
                   (954) 907-2869
                 </a>
               </li>
               <li>
-                <a href="mailto:cardoctorscc@gmail.com" className="hover:text-foreground" data-testid="text-footer-email">
+                <a href="mailto:cardoctorscc@gmail.com" className="text-muted-foreground hover:text-foreground" data-testid="text-footer-email">
                   cardoctorscc@gmail.com
                 </a>
               </li>
