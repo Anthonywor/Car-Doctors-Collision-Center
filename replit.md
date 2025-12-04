@@ -29,16 +29,19 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 
 ## Key Features
 1. **Contact Form**: Submits to PostgreSQL database, viewable in admin panel
-2. **Gallery**: Before/after images with vehicle year/make/model
-3. **Admin Panel**: Password-protected at `/admin` for managing content
-4. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
+2. **Email Notifications**: Sends email to cardoctorscc@gmail.com when contact form is submitted (via Resend)
+3. **Gallery**: Before/after images with vehicle year/make/model
+4. **Admin Panel**: Password-protected at `/admin` for managing content
+5. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
 
 ## Environment Variables
 - `ADMIN_PASSWORD` (required) - Password for admin panel access
+- `RESEND_API_KEY` (required) - Resend.com API key for email notifications
 - `SESSION_SECRET` - Session encryption key
 - `DATABASE_URL` - PostgreSQL connection string (auto-configured)
 
 ## Recent Changes
+- December 2024: Added Resend email notifications for contact form submissions
 - December 2024: Added SEO/GEO/AEO optimization with JSON-LD schema
 - December 2024: Built admin panel with password authentication
 - December 2024: Contact form now saves to database

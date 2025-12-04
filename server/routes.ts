@@ -2,8 +2,11 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
 import path from "path";
+import { Resend } from "resend";
 import { storage } from "./storage";
 import { insertContactSubmissionSchema, insertGalleryItemSchema } from "@shared/schema";
+
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
@@ -53,6 +56,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid submission data", errors: parsed.error.errors });
       }
       const submission = await storage.createContactSubmission(parsed.data);
+      
+      // Send email notification to the business
+      if (resend) {
+        try {
+          await resend.emails.send({
+            from: "Car Doctors Website <onboarding@resend.dev>",
+            to: "cardoctorscc@gmail.com",
+            subject: `New Contact Form Submission from ${parsed.data.name}`,
+            html: `
+              <h2>New Contact Form Submission</h2>
+              <p><strong>Name:</strong> ${parsed.data.name}</p>
+              <p><strong>Email:</strong> ${parsed.data.email}</p>
+              <p><strong>Phone:</strong> ${parsed.data.phone || "Not provided"}</p>
+              <p><strong>Message:</strong></p>
+              <p>${parsed.data.message}</p>
+              <hr>
+              <p><small>This message was sent from the Car Doctors Collision Center website contact form.</small></p>
+            `,
+          });
+          console.log("Email notification sent successfully");
+        } catch (emailError) {
+          console.error("Failed to send email notification:", emailError);
+          // Don't fail the whole request if email fails - the submission is already saved
+        }
+      }
+      
       res.status(201).json({ message: "Thank you for your message! We'll get back to you soon.", submission });
     } catch (error) {
       console.error("Contact submission error:", error);
