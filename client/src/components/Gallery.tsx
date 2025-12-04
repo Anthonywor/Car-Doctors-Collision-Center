@@ -17,7 +17,7 @@ import before5 from "@assets/generated_images/Before_repair_damage_5_2bd51be4.pn
 import after5 from "@assets/generated_images/After_repair_perfect_5_17b0e32d.png";
 
 const galleryItems = [
-  { before: before1, after: after1, service: "Collision Repair", vehicle: "2022 Honda Accord" },
+  { before: before1, after: after1, service: "Collision Repair", vehicle: "2015 Toyota Corolla" },
   { before: before2, after: after2, service: "Dent Removal", vehicle: "2021 Toyota Camry" },
   { before: before3, after: after3, service: "Collision Repair", vehicle: "2023 Ford F-150" },
   { before: before4, after: after4, service: "Paint Work", vehicle: "2020 Chevrolet Silverado" },
