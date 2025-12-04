@@ -15,8 +15,9 @@ export default function BlogHeader() {
           <Link href="/" className="font-heading font-bold text-lg text-foreground hover-elevate px-2 py-1 rounded-md truncate" data-testid="link-logo">
             Car Doctors Collision Center
           </Link>
-          <Button size="icon" variant="ghost" className="sm:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-toggle">
+          <Button variant="ghost" className="sm:hidden flex items-center gap-2" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-toggle">
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <span className="text-sm font-medium">Menu</span>
           </Button>
         </div>
 
