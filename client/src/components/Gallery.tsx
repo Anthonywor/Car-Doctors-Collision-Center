@@ -5,8 +5,6 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import before1 from "@assets/generated_images/Before_repair_damage_1_2638898d.png";
-import after1 from "@assets/generated_images/After_repair_perfect_1_fd51adfa.png";
 import before2 from "@assets/generated_images/Before_repair_damage_2_c123bd7d.png";
 import after2 from "@assets/generated_images/After_repair_perfect_2_e8d6c40d.png";
 import before3 from "@assets/generated_images/Before_repair_damage_3_10fd6c7d.png";
@@ -15,6 +13,9 @@ import before4 from "@assets/generated_images/Before_repair_damage_4_2f1d69f8.pn
 import after4 from "@assets/generated_images/After_repair_perfect_4_e0b5fd5b.png";
 import before5 from "@assets/generated_images/Before_repair_damage_5_2bd51be4.png";
 import after5 from "@assets/generated_images/After_repair_perfect_5_17b0e32d.png";
+
+const before1 = "/C84E310A-FFFC-49A3-B97E-044FED72F82D-preview_1764808505029.JPG";
+const after1 = "/52A1A7E7-BD94-4D6D-9C5A-00D976D78228-preview_1764808505030.JPG";
 
 const galleryItems = [
   { before: before1, after: after1, service: "Collision Repair", vehicle: "2015 Toyota Corolla" },
