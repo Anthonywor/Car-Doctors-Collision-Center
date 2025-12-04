@@ -1,0 +1,51 @@
+# Car Doctors Collision Center Website
+
+## Overview
+Professional auto body shop website for Car Doctors Collision Center, a client project featuring a modern industrial aesthetic. The website includes a before/after gallery, working contact form with backend processing, and an admin panel for content management.
+
+## Business Information
+- **Name**: Car Doctors Collision Center
+- **Phone**: (954) 907-2869
+- **Address**: 204 Margate Court, Margate, FL 33063
+- **Email**: cardoctorscc@gmail.com
+- **Hours**: Mon-Fri 8:00 AM - 5:00 PM, Saturday 9:00 AM - 1:00 PM, Sunday Closed
+
+## Project Architecture
+
+### Frontend (React + Vite)
+- `client/src/pages/Home.tsx` - Main landing page with gallery and contact sections
+- `client/src/pages/Admin.tsx` - Admin panel for managing contacts and gallery
+- `client/src/components/Gallery.tsx` - Before/after image gallery
+- `client/src/components/ContactSection.tsx` - Contact form with backend submission
+
+### Backend (Express + PostgreSQL)
+- `server/routes.ts` - API endpoints for contact form and admin panel
+- `server/storage.ts` - Database operations using Drizzle ORM
+- `shared/schema.ts` - Database schema definitions
+
+### Database Tables
+- `contact_submissions` - Stores contact form submissions with name, email, phone, message
+- `gallery_items` - Stores before/after image pairs with vehicle info
+
+## Key Features
+1. **Contact Form**: Submits to PostgreSQL database, viewable in admin panel
+2. **Gallery**: Before/after images with vehicle year/make/model
+3. **Admin Panel**: Password-protected at `/admin` for managing content
+4. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
+
+## Environment Variables
+- `ADMIN_PASSWORD` (required) - Password for admin panel access
+- `SESSION_SECRET` - Session encryption key
+- `DATABASE_URL` - PostgreSQL connection string (auto-configured)
+
+## Recent Changes
+- December 2024: Added SEO/GEO/AEO optimization with JSON-LD schema
+- December 2024: Built admin panel with password authentication
+- December 2024: Contact form now saves to database
+- December 2024: Removed hardcoded admin password fallback for security
+
+## Design Preferences
+- Industrial-modern aesthetic
+- Font: Montserrat for headings, Open Sans for body
+- Mobile-responsive design
+- Clickable address linking to Google Maps

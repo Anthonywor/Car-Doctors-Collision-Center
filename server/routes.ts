@@ -5,14 +5,40 @@ import path from "path";
 import { storage } from "./storage";
 import { insertContactSubmissionSchema, insertGalleryItemSchema } from "@shared/schema";
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "cardoctors2024";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+if (!ADMIN_PASSWORD) {
+  console.warn("WARNING: ADMIN_PASSWORD environment variable is not set. Admin features will be disabled.");
+}
 
 function adminAuth(req: Request, res: Response, next: NextFunction) {
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).json({ message: "Admin features are disabled. Please configure ADMIN_PASSWORD." });
+  }
   const authHeader = req.headers.authorization;
-  if (!authHeader || authHeader !== `Bearer ${ADMIN_PASSWORD}`) {
+  if (!authHeader) {
     return res.status(401).json({ message: "Unauthorized" });
   }
-  next();
+  
+  const token = authHeader.replace('Bearer ', '');
+  
+  // Try to decode the session token
+  try {
+    const decoded = Buffer.from(token, 'base64').toString();
+    const [password] = decoded.split(':');
+    if (password === ADMIN_PASSWORD) {
+      return next();
+    }
+  } catch {
+    // Token is not base64 encoded, might be the raw password
+  }
+  
+  // Fallback: check if it's the raw password (for backwards compatibility during session)
+  if (token === ADMIN_PASSWORD) {
+    return next();
+  }
+  
+  return res.status(401).json({ message: "Unauthorized" });
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -47,9 +73,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Admin API: Verify admin password
   app.post("/api/admin/login", (req, res) => {
+    if (!ADMIN_PASSWORD) {
+      return res.status(503).json({ success: false, message: "Admin features are disabled. Please configure ADMIN_PASSWORD." });
+    }
     const { password } = req.body;
     if (password === ADMIN_PASSWORD) {
-      res.json({ success: true, token: ADMIN_PASSWORD });
+      // Generate a simple session token (hash of password + timestamp for basic obscurity)
+      const sessionToken = Buffer.from(`${ADMIN_PASSWORD}:${Date.now()}`).toString('base64');
+      res.json({ success: true, token: sessionToken });
     } else {
       res.status(401).json({ success: false, message: "Invalid password" });
     }
