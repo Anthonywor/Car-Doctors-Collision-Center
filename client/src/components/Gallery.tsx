@@ -14,8 +14,8 @@ import after4 from "@assets/generated_images/After_repair_perfect_4_e0b5fd5b.png
 import before5 from "@assets/generated_images/Before_repair_damage_5_2bd51be4.png";
 import after5 from "@assets/generated_images/After_repair_perfect_5_17b0e32d.png";
 
-const before1 = "/C84E310A-FFFC-49A3-B97E-044FED72F82D-preview_1764808505029.JPG";
-const after1 = "/52A1A7E7-BD94-4D6D-9C5A-00D976D78228-preview_1764808505030.JPG";
+const before1 = "/attached_assets/C84E310A-FFFC-49A3-B97E-044FED72F82D-preview_1764808505029.JPG";
+const after1 = "/attached_assets/52A1A7E7-BD94-4D6D-9C5A-00D976D78228-preview_1764808505030.JPG";
 
 const galleryItems = [
   { before: before1, after: after1, service: "Collision Repair", vehicle: "2015 Toyota Corolla" },
