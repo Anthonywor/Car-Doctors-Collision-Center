@@ -25,7 +25,7 @@ export default function Header() {
           <Link href="/" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
             Home
           </Link>
-          <a href="#services" onClick={(e) => { e.preventDefault(); const element = document.getElementById('services'); if (element) { const yOffset = -70; const y = element.getBoundingClientRect().top + window.scrollY + yOffset; window.scrollTo({ top: y, behavior: 'smooth' }); } closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
+          <a href="#services" onClick={(e) => { e.preventDefault(); const element = document.getElementById('services'); if (element) { const yOffset = -150; const y = element.getBoundingClientRect().top + window.scrollY + yOffset; window.scrollTo({ top: y, behavior: 'smooth' }); } closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
             Services
           </a>
           <a href="#gallery" onClick={closeMenu} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
