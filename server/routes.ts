@@ -1,18 +1,136 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
 import path from "path";
 import { storage } from "./storage";
+import { insertContactSubmissionSchema, insertGalleryItemSchema } from "@shared/schema";
+
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "cardoctors2024";
+
+function adminAuth(req: Request, res: Response, next: NextFunction) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || authHeader !== `Bearer ${ADMIN_PASSWORD}`) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+  next();
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
-
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
-
   // Serve static files from attached_assets
   app.use("/attached_assets", express.static(path.resolve(import.meta.dirname, "..", "attached_assets")));
+
+  // Public API: Contact form submission
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const parsed = insertContactSubmissionSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid submission data", errors: parsed.error.errors });
+      }
+      const submission = await storage.createContactSubmission(parsed.data);
+      res.status(201).json({ message: "Thank you for your message! We'll get back to you soon.", submission });
+    } catch (error) {
+      console.error("Contact submission error:", error);
+      res.status(500).json({ message: "Failed to submit contact form" });
+    }
+  });
+
+  // Public API: Get gallery items
+  app.get("/api/gallery", async (req, res) => {
+    try {
+      const items = await storage.getGalleryItems();
+      res.json(items);
+    } catch (error) {
+      console.error("Gallery fetch error:", error);
+      res.status(500).json({ message: "Failed to fetch gallery items" });
+    }
+  });
+
+  // Admin API: Verify admin password
+  app.post("/api/admin/login", (req, res) => {
+    const { password } = req.body;
+    if (password === ADMIN_PASSWORD) {
+      res.json({ success: true, token: ADMIN_PASSWORD });
+    } else {
+      res.status(401).json({ success: false, message: "Invalid password" });
+    }
+  });
+
+  // Admin API: Get contact submissions
+  app.get("/api/admin/contacts", adminAuth, async (req, res) => {
+    try {
+      const submissions = await storage.getContactSubmissions();
+      res.json(submissions);
+    } catch (error) {
+      console.error("Contact fetch error:", error);
+      res.status(500).json({ message: "Failed to fetch contact submissions" });
+    }
+  });
+
+  // Admin API: Mark contact as read
+  app.patch("/api/admin/contacts/:id/read", adminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.markContactSubmissionRead(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Contact update error:", error);
+      res.status(500).json({ message: "Failed to update contact submission" });
+    }
+  });
+
+  // Admin API: Delete contact
+  app.delete("/api/admin/contacts/:id", adminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteContactSubmission(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Contact delete error:", error);
+      res.status(500).json({ message: "Failed to delete contact submission" });
+    }
+  });
+
+  // Admin API: Create gallery item
+  app.post("/api/admin/gallery", adminAuth, async (req, res) => {
+    try {
+      const parsed = insertGalleryItemSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid gallery item data", errors: parsed.error.errors });
+      }
+      const item = await storage.createGalleryItem(parsed.data);
+      res.status(201).json(item);
+    } catch (error) {
+      console.error("Gallery create error:", error);
+      res.status(500).json({ message: "Failed to create gallery item" });
+    }
+  });
+
+  // Admin API: Update gallery item
+  app.patch("/api/admin/gallery/:id", adminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const item = await storage.updateGalleryItem(id, req.body);
+      if (!item) {
+        return res.status(404).json({ message: "Gallery item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      console.error("Gallery update error:", error);
+      res.status(500).json({ message: "Failed to update gallery item" });
+    }
+  });
+
+  // Admin API: Delete gallery item
+  app.delete("/api/admin/gallery/:id", adminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteGalleryItem(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Gallery delete error:", error);
+      res.status(500).json({ message: "Failed to delete gallery item" });
+    }
+  });
 
   const httpServer = createServer(app);
 
