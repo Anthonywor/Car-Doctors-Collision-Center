@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 
 const before2 = "/attached_assets/2018-Toyota-Camry-Collision-Repair_1764809855426.jpg";
 const after2 = "/attached_assets/2018-toyota-camry-collision-repair-margate-florida_1764810047822.jpg";
-import before3 from "@assets/generated_images/Before_repair_damage_3_10fd6c7d.png";
-import after3 from "@assets/generated_images/After_repair_perfect_3_03c1cfda.png";
+const before3 = "/attached_assets/2009-scion-xb-collision-repair-margate-florida_1764810364079.jpg";
+const after3 = "/attached_assets/2009-scion-xb-collision-repair-margate-florida-usa_1764810777217.jpg";
 import before4 from "@assets/generated_images/Before_repair_damage_4_2f1d69f8.png";
 import after4 from "@assets/generated_images/After_repair_perfect_4_e0b5fd5b.png";
 import before5 from "@assets/generated_images/Before_repair_damage_5_2bd51be4.png";
@@ -20,7 +20,7 @@ const after1 = "/attached_assets/52A1A7E7-BD94-4D6D-9C5A-00D976D78228-preview_17
 const galleryItems = [
   { before: before1, after: after1, service: "Collision Repair", vehicle: "2015 Toyota Corolla" },
   { before: before2, after: after2, service: "Collision Repair", vehicle: "2018 Toyota Camry" },
-  { before: before3, after: after3, service: "Collision Repair", vehicle: "2023 Ford F-150" },
+  { before: before3, after: after3, service: "Collision Repair", vehicle: "2009 Scion XB" },
   { before: before4, after: after4, service: "Paint Work", vehicle: "2020 Chevrolet Silverado" },
   { before: before5, after: after5, service: "Paintless Dent Removal", vehicle: "2022 Tesla Model 3" }
 ];
