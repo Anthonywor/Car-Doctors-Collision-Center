@@ -22,7 +22,10 @@ export const contactSubmissions = pgTable("contact_submissions", {
   name: text("name").notNull(),
   email: text("email").notNull(),
   phone: text("phone"),
+  vehicle: text("vehicle"),
+  service: text("service"),
   message: text("message").notNull(),
+  images: text("images").array().default([]),
   read: boolean("read").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });
