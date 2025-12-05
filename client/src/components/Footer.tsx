@@ -109,7 +109,7 @@ export default function Footer() {
               className="hover:text-foreground"
               data-testid="link-brandgen"
             >
-              BrandGen Marketing & Media Group
+              BrandGen Marketing & Media
             </a>
           </p>
         </div>
