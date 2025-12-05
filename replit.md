@@ -44,6 +44,11 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
+- December 2024: Added BrandGen Marketing & Media Group agency credit in footer with link to brandgenmarketing.com
+- December 2024: Added customer testimonials section with 5 five-star Google reviews (5.0 rating)
+- December 2024: Added Privacy Policy and Accessibility Statement pages
+- December 2024: Added Google Analytics 4 tracking (Measurement ID: G-SV1FPXVJ1L)
+- December 2024: Added photo upload feature (up to 5 photos, 10MB each) for estimate requests
 - December 2024: Added Resend email notifications for contact form submissions
 - December 2024: Added SEO/GEO/AEO optimization with JSON-LD schema
 - December 2024: Built admin panel with password authentication
