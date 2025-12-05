@@ -40,6 +40,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `RESEND_API_KEY` (required) - Resend.com API key for email notifications
 - `SESSION_SECRET` - Session encryption key
 - `DATABASE_URL` - PostgreSQL connection string (auto-configured)
+- `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
 - December 2024: Added Resend email notifications for contact form submissions
