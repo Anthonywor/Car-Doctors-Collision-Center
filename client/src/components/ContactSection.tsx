@@ -9,6 +9,7 @@ import { MapPin, Phone, Mail, Clock, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { PhotoUploader } from "./PhotoUploader";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -20,15 +21,18 @@ export default function ContactSection() {
     service: "",
     message: ""
   });
+  const [uploadedImages, setUploadedImages] = useState<string[]>([]);
 
   const submitMutation = useMutation({
-    mutationFn: async (data: typeof formData) => {
-      const combinedMessage = `Vehicle: ${data.vehicle}\nService: ${data.service}\n\n${data.message}`;
+    mutationFn: async (data: typeof formData & { images: string[] }) => {
       return apiRequest("POST", "/api/contact", {
         name: data.name,
         email: data.email,
         phone: data.phone,
-        message: combinedMessage
+        vehicle: data.vehicle,
+        service: data.service,
+        message: data.message,
+        images: data.images
       });
     },
     onSuccess: () => {
@@ -44,6 +48,7 @@ export default function ContactSection() {
         service: "",
         message: ""
       });
+      setUploadedImages([]);
     },
     onError: () => {
       toast({
@@ -56,7 +61,7 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    submitMutation.mutate(formData);
+    submitMutation.mutate({ ...formData, images: uploadedImages });
   };
 
   return (
@@ -166,6 +171,15 @@ export default function ContactSection() {
                     required
                     disabled={submitMutation.isPending}
                     data-testid="input-message"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Photos of Damage (Optional)</Label>
+                  <PhotoUploader
+                    maxFiles={5}
+                    onImagesChange={setUploadedImages}
+                    disabled={submitMutation.isPending}
                   />
                 </div>
 

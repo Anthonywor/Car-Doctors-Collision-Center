@@ -4,9 +4,11 @@ import express from "express";
 import path from "path";
 import { Resend } from "resend";
 import { storage } from "./storage";
+import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { insertContactSubmissionSchema, insertGalleryItemSchema } from "@shared/schema";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+const objectStorageService = new ObjectStorageService();
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
@@ -48,6 +50,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Serve static files from attached_assets
   app.use("/attached_assets", express.static(path.resolve(import.meta.dirname, "..", "attached_assets")));
 
+  // Public API: Get presigned URL for file uploads
+  app.post("/api/uploads/presign", async (req, res) => {
+    try {
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      res.json({ uploadURL });
+    } catch (error) {
+      console.error("Presign URL error:", error);
+      res.status(500).json({ message: "Failed to generate upload URL" });
+    }
+  });
+
+  // Public API: Serve uploaded objects
+  app.get("/objects/:objectPath(*)", async (req, res) => {
+    try {
+      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      objectStorageService.downloadObject(objectFile, res);
+    } catch (error) {
+      console.error("Object fetch error:", error);
+      if (error instanceof ObjectNotFoundError) {
+        return res.sendStatus(404);
+      }
+      return res.sendStatus(500);
+    }
+  });
+
   // Public API: Contact form submission
   app.post("/api/contact", async (req, res) => {
     try {
@@ -60,17 +87,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Send email notification to the business
       if (resend) {
         try {
+          const images = parsed.data.images || [];
+          const imageLinksHtml = images.length > 0 
+            ? `<p><strong>Uploaded Photos:</strong></p><ul>${images.map((img: string, i: number) => `<li><a href="${process.env.REPLIT_DEV_DOMAIN ? 'https://' + process.env.REPLIT_DEV_DOMAIN : ''}${img}">Photo ${i + 1}</a></li>`).join('')}</ul>`
+            : '';
+          
           await resend.emails.send({
             from: "Car Doctors Website <onboarding@resend.dev>",
             to: "cardoctorscc@gmail.com",
-            subject: `New Contact Form Submission from ${parsed.data.name}`,
+            subject: `New Estimate Request from ${parsed.data.name}`,
             html: `
-              <h2>New Contact Form Submission</h2>
+              <h2>New Estimate Request</h2>
               <p><strong>Name:</strong> ${parsed.data.name}</p>
               <p><strong>Email:</strong> ${parsed.data.email}</p>
               <p><strong>Phone:</strong> ${parsed.data.phone || "Not provided"}</p>
-              <p><strong>Message:</strong></p>
+              <p><strong>Vehicle:</strong> ${parsed.data.vehicle || "Not provided"}</p>
+              <p><strong>Service Needed:</strong> ${parsed.data.service || "Not specified"}</p>
+              <p><strong>Damage Description:</strong></p>
               <p>${parsed.data.message}</p>
+              ${imageLinksHtml}
               <hr>
               <p><small>This message was sent from the Car Doctors Collision Center website contact form.</small></p>
             `,
@@ -78,7 +113,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log("Email notification sent successfully");
         } catch (emailError) {
           console.error("Failed to send email notification:", emailError);
-          // Don't fail the whole request if email fails - the submission is already saved
         }
       }
       
