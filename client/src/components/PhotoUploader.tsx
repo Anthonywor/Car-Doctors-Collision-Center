@@ -135,40 +135,42 @@ export function PhotoUploader({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2">
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          multiple
-          onChange={handleFileSelect}
-          className="hidden"
-          disabled={disabled || uploading}
-          data-testid="input-photos"
-        />
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => fileInputRef.current?.click()}
-          disabled={disabled || uploading || images.length >= maxFiles}
-          data-testid="button-add-photos"
-        >
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        onChange={handleFileSelect}
+        className="hidden"
+        disabled={disabled || uploading}
+        data-testid="input-photos"
+      />
+      <button
+        type="button"
+        onClick={() => fileInputRef.current?.click()}
+        disabled={disabled || uploading || images.length >= maxFiles}
+        className="w-full border-2 border-dashed border-muted-foreground/30 rounded-lg p-6 hover:border-primary/50 hover:bg-muted/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        data-testid="button-add-photos"
+      >
+        <div className="flex flex-col items-center gap-2 text-center">
           {uploading ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Uploading...
+              <Loader2 className="h-8 w-8 text-primary animate-spin" />
+              <span className="text-sm font-medium">Uploading photos...</span>
             </>
           ) : (
             <>
-              <Camera className="mr-2 h-4 w-4" />
-              Add Photos ({images.length}/{maxFiles})
+              <Camera className="h-8 w-8 text-muted-foreground" />
+              <span className="text-sm font-medium">
+                Click to upload photos of the damage
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {images.length}/{maxFiles} photos added (max 8MB each)
+              </span>
             </>
           )}
-        </Button>
-        <span className="text-xs text-muted-foreground">
-          Upload up to {maxFiles} photos of the damage
-        </span>
-      </div>
+        </div>
+      </button>
 
       {previews.length > 0 && (
         <div className="flex flex-wrap gap-2">
