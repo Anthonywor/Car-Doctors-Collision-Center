@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { Loader2, Trash2, Check, Mail, Phone, Calendar, ArrowLeft, LogOut } from "lucide-react";
+import { Loader2, Trash2, Check, Mail, Phone, Calendar, ArrowLeft, LogOut, Car, Wrench, Image } from "lucide-react";
 import type { ContactSubmission, GalleryItem } from "@shared/schema";
 
 function LoginForm({ onLogin }: { onLogin: (token: string) => void }) {
@@ -163,7 +163,49 @@ function ContactSubmissions({ token }: { token: string }) {
                     {submission.createdAt ? new Date(submission.createdAt).toLocaleDateString() : "N/A"}
                   </span>
                 </div>
+                {(submission.vehicle || submission.service) && (
+                  <div className="flex flex-wrap gap-4 text-sm">
+                    {submission.vehicle && (
+                      <span className="flex items-center gap-1">
+                        <Car className="h-3 w-3 text-primary" />
+                        <span className="font-medium">{submission.vehicle}</span>
+                      </span>
+                    )}
+                    {submission.service && (
+                      <span className="flex items-center gap-1">
+                        <Wrench className="h-3 w-3 text-primary" />
+                        <span>{submission.service}</span>
+                      </span>
+                    )}
+                  </div>
+                )}
                 <p className="text-sm whitespace-pre-wrap">{submission.message}</p>
+                {submission.images && submission.images.length > 0 && (
+                  <div className="mt-3">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
+                      <Image className="h-3 w-3" />
+                      <span>Uploaded Photos ({submission.images.length})</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {submission.images.map((img, index) => (
+                        <a
+                          key={index}
+                          href={img}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block"
+                        >
+                          <img
+                            src={img}
+                            alt={`Damage photo ${index + 1}`}
+                            className="w-24 h-24 object-cover rounded-md border hover:opacity-80 transition-opacity"
+                            data-testid={`img-submission-${submission.id}-${index}`}
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2">
                 {!submission.read && (

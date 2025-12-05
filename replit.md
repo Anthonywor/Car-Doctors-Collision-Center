@@ -29,10 +29,11 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 
 ## Key Features
 1. **Contact Form**: Submits to PostgreSQL database, viewable in admin panel
-2. **Email Notifications**: Sends email to cardoctorscc@gmail.com when contact form is submitted (via Resend)
-3. **Gallery**: Before/after images with vehicle year/make/model
-4. **Admin Panel**: Password-protected at `/admin` for managing content
-5. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
+2. **Photo Upload**: Customers can upload up to 5 photos of vehicle damage with their estimate request
+3. **Email Notifications**: Sends email to cardoctorscc@gmail.com when contact form is submitted (via Resend)
+4. **Gallery**: Before/after images with vehicle year/make/model
+5. **Admin Panel**: Password-protected at `/admin` for managing content with photo previews
+6. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
 
 ## Environment Variables
 - `ADMIN_PASSWORD` (required) - Password for admin panel access
