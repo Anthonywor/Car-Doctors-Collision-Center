@@ -277,6 +277,25 @@ export default function ContactSection() {
                 </div>
               </CardContent>
             </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Find Us</CardTitle>
+              </CardHeader>
+              <CardContent className="p-0 overflow-hidden rounded-b-lg">
+                <iframe
+                  src="https://maps.google.com/maps?q=204+Margate+Court,+Margate,+FL+33063&z=15&output=embed"
+                  width="100%"
+                  height="200"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Car Doctors Collision Center Location"
+                  data-testid="map-location"
+                />
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
