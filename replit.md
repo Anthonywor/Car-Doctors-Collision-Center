@@ -34,6 +34,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 4. **Gallery**: Before/after images with vehicle year/make/model
 5. **Admin Panel**: Password-protected at `/admin` for managing content with photo previews
 6. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
+7. **Google Analytics 4**: Tracks page views and form submissions for monthly client reporting (Measurement ID: G-SV1FPXVJ1L)
 
 ## Environment Variables
 - `ADMIN_PASSWORD` (required) - Password for admin panel access

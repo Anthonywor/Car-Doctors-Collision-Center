@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { PhotoUploader } from "./PhotoUploader";
+import ReactGA from "react-ga4";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -36,6 +37,11 @@ export default function ContactSection() {
       });
     },
     onSuccess: () => {
+      ReactGA.event({
+        category: "Lead",
+        action: "Form Submission",
+        label: "Contact Form"
+      });
       toast({
         title: "Request Sent!",
         description: "We'll contact you within 2 hours to discuss your repair needs.",
