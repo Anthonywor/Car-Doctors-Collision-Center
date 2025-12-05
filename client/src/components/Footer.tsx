@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t">
+        <div className="pt-8 border-t space-y-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground" data-testid="text-copyright">
               © {new Date().getFullYear()} Car Doctors Collision Center. All rights reserved. | Licensed & Insured
@@ -100,6 +100,18 @@ export default function Footer() {
               </a>
             </div>
           </div>
+          <p className="text-center text-xs text-muted-foreground">
+            Website by{" "}
+            <a 
+              href="https://www.brandgenmarketing.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="hover:text-foreground"
+              data-testid="link-brandgen"
+            >
+              BrandGen Marketing & Media Group
+            </a>
+          </p>
         </div>
       </div>
     </footer>
