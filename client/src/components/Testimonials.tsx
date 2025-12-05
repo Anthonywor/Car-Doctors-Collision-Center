@@ -46,7 +46,7 @@ export default function Testimonials() {
                 <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
               ))}
             </div>
-            <span className="text-lg font-semibold">4.9</span>
+            <span className="text-lg font-semibold">5.0</span>
             <span className="text-muted-foreground">on Google</span>
           </div>
           <a
