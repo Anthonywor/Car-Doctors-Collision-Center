@@ -86,10 +86,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t text-center">
-          <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-            © {new Date().getFullYear()} Car Doctors Collision Center. All rights reserved. | Licensed & Insured
-          </p>
+        <div className="pt-8 border-t">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground" data-testid="text-copyright">
+              © {new Date().getFullYear()} Car Doctors Collision Center. All rights reserved. | Licensed & Insured
+            </p>
+            <div className="flex gap-4 text-sm">
+              <a href="/privacy" className="text-muted-foreground hover:text-foreground" data-testid="link-privacy">
+                Privacy Policy
+              </a>
+              <a href="/accessibility" className="text-muted-foreground hover:text-foreground" data-testid="link-accessibility">
+                Accessibility
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
