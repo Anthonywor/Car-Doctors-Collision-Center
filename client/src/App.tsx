@@ -8,6 +8,7 @@ import ReactGA from "react-ga4";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
 import Admin from "@/pages/Admin";
 import Privacy from "@/pages/Privacy";
 import Accessibility from "@/pages/Accessibility";
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/blog" component={Blog} />
+      <Route path="/blog/:slug" component={BlogPost} />
       <Route path="/admin" component={Admin} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/accessibility" component={Accessibility} />

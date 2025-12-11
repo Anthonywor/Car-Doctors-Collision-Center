@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 import BlogHeader from "@/components/BlogHeader";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -79,32 +80,34 @@ export default function Blog() {
 
         <div className="space-y-6">
           {blogPosts.map((post) => (
-            <Card key={post.id} className="p-6 hover-elevate cursor-pointer" data-testid={`card-blog-${post.id}`}>
-              <div className="flex flex-col gap-3">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h2 className="font-heading font-bold text-xl text-foreground mb-2" data-testid={`text-blog-title-${post.id}`}>
-                      {post.title}
-                    </h2>
-                    <p className="text-foreground/80 mb-4" data-testid={`text-blog-excerpt-${post.id}`}>
-                      {post.excerpt}
-                    </p>
+            <Link key={post.id} href={`/blog/${post.slug}`}>
+              <Card className="p-6 hover-elevate cursor-pointer" data-testid={`card-blog-${post.id}`}>
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1">
+                      <h2 className="font-heading font-bold text-xl text-foreground mb-2" data-testid={`text-blog-title-${post.id}`}>
+                        {post.title}
+                      </h2>
+                      <p className="text-foreground/80 mb-4" data-testid={`text-blog-excerpt-${post.id}`}>
+                        {post.excerpt}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground" data-testid={`text-blog-date-${post.id}`}>
-                      {post.date}
-                    </span>
-                    <Badge variant="outline" data-testid={`badge-blog-category-${post.id}`}>
-                      {post.category}
-                    </Badge>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm text-muted-foreground" data-testid={`text-blog-date-${post.id}`}>
+                        {post.date}
+                      </span>
+                      <Badge variant="outline" data-testid={`badge-blog-category-${post.id}`}>
+                        {post.category}
+                      </Badge>
+                    </div>
+                    <span className="text-sm font-semibold text-primary">Read Article →</span>
                   </div>
-                  <span className="text-sm font-semibold text-primary">Read Article →</span>
                 </div>
-              </div>
-            </Card>
+              </Card>
+            </Link>
           ))}
         </div>
 
