@@ -742,7 +742,155 @@ const blogContent: Record<string, {
     date: "November 5, 2024",
     category: "Technical",
     content: (
-      <p className="text-lg text-muted-foreground">Full article coming soon. We'll cover frame damage detection, repair methods, and why it matters.</p>
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">Not All Damage Is Visible — Frame Issues Can Hide Beneath the Surface</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          After an accident, your vehicle might look fine on the outside. The bumper is cracked. Maybe a taillight's broken. But what if the frame is bent?
+        </p>
+        <p className="mb-8">
+          At Car Doctors Collision Repair Center in Margate, we see it all the time—customers who drive in thinking the damage is minor, only to find the collision compromised the structural integrity of their car.
+        </p>
+        <p className="mb-8 p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive">
+          <strong>Important:</strong> Frame damage is serious. It affects safety, alignment, tire wear, and even resale value. Here's what every South Florida driver should know about frame damage, how we find it, and how we fix it right.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">What Is Frame Damage?</h2>
+        <p className="mb-4">Your vehicle's frame is the skeleton that supports everything—from the engine to the doors. It absorbs the impact of a crash and keeps the cabin safe.</p>
+        <p className="mb-4">There are two main types of frames:</p>
+        <div className="space-y-4 mb-4">
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Unibody (most cars and crossovers)</p>
+            <p className="text-muted-foreground">Frame and body are integrated</p>
+          </div>
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Body-on-frame (trucks and some SUVs)</p>
+            <p className="text-muted-foreground">Body is mounted to a separate frame</p>
+          </div>
+        </div>
+        <p className="mb-8">Frame damage occurs when the impact of a crash bends, twists, or cracks any part of this structural foundation.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Signs of Frame Damage After a Crash</h2>
+        <p className="mb-4">Not all frame damage is obvious. In fact, some of the most serious cases we see happen after a low-speed crash near Sample Road or 441, where there's minimal visible damage.</p>
+        <p className="font-semibold mb-2">Here are some warning signs:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Uneven gaps between body panels or doors</li>
+          <li>Car pulls to one side when driving</li>
+          <li>Tires wear unevenly</li>
+          <li>Steering feels off or crooked</li>
+          <li>Airbags deploy even in minor crashes</li>
+          <li>Hood or trunk won't close properly</li>
+        </ul>
+        <p className="mb-8">If you notice any of these, visit a professional body shop like Car Doctors for a digital frame inspection.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Why Frame Damage Is Dangerous</h2>
+        <p className="mb-4">Driving with unresolved frame damage can lead to:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li><strong>Compromised crash safety</strong> – future impacts won't absorb force properly</li>
+          <li><strong>Misaligned suspension</strong> – causes steering issues and faster tire wear</li>
+          <li><strong>Poor fuel economy</strong> – misalignment increases rolling resistance</li>
+          <li><strong>Reduced resale value</strong> – shows up on Carfax and lowers trade-in offers</li>
+          <li><strong>Failed inspections</strong> – frame misalignment can prevent your car from passing basic checks</li>
+        </ul>
+        <p className="mb-8">In South Florida, where stop-and-go traffic and frequent rain increase the risk of accidents, making sure your frame is solid is critical.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">How We Detect Frame Damage at Car Doctors</h2>
+        <p className="mb-4">We use computerized frame measuring systems that can detect structural damage down to the millimeter. This equipment checks:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Frame width and height</li>
+          <li>Twist, sag, or sway</li>
+          <li>Cross measurements</li>
+          <li>Body mounting points</li>
+        </ul>
+        <p className="mb-8">Unlike visual inspections alone, our system generates a digital report that shows exactly where your vehicle is out of spec. This ensures nothing is missed—and your safety isn't left to chance.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">How We Repair Frame Damage</h2>
+        <p className="mb-4">Once we confirm frame issues, our technicians use:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Hydraulic frame machines to pull the structure back into factory specs</li>
+          <li>Welding equipment to repair or replace sections</li>
+          <li>OEM specifications to ensure exact alignment</li>
+        </ul>
+        <p className="mb-8">We check and re-check your frame before, during, and after repair to confirm accuracy. If your car was hit on Margate Blvd, near Lakeside Drive, or anywhere in Coconut Creek, we'll restore the structure back to how it rolled off the factory line.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">How Long Does Frame Repair Take?</h2>
+        <p className="mb-4">It depends on the severity of the damage and parts availability. In most cases:</p>
+        <div className="space-y-2 mb-4">
+          <div className="flex justify-between p-3 bg-muted rounded-lg">
+            <span className="font-semibold">Minor frame pulls</span>
+            <span>2–3 days</span>
+          </div>
+          <div className="flex justify-between p-3 bg-muted rounded-lg">
+            <span className="font-semibold">Moderate repairs</span>
+            <span>4–6 days</span>
+          </div>
+          <div className="flex justify-between p-3 bg-muted rounded-lg">
+            <span className="font-semibold">Heavy damage with part replacements</span>
+            <span>7–10+ days</span>
+          </div>
+        </div>
+        <p className="mb-8">We'll always give you a clear estimate and timeline before starting any work.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Does Insurance Cover Frame Damage?</h2>
+        <p className="mb-4">Yes—if you have collision coverage, your insurer will usually pay for frame repairs. It's considered part of the structural repair process.</p>
+        <p className="mb-4">At Car Doctors, we:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Work with all major insurance companies</li>
+          <li>Provide digital reports and photos for your claim</li>
+          <li>Handle all communication with the adjuster</li>
+          <li>Fight to use OEM parts when possible</li>
+        </ul>
+        <p className="mb-8">You don't have to deal with the paperwork. We've got you covered.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Can My Car Still Be Totaled?</h2>
+        <p className="mb-4">Yes. If the cost of repairs exceeds the value of your vehicle, your insurer may declare it a total loss.</p>
+        <p className="mb-4">That's more likely if:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>The frame is badly warped or cracked</li>
+          <li>Airbags deployed</li>
+          <li>Multiple major systems are damaged</li>
+        </ul>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Important:</strong> Many vehicles with frame damage can and should be repaired—especially if done right. Don't let your insurer push you toward a total loss until a qualified shop inspects it.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Why Choose Car Doctors for Frame Repair?</h2>
+        <p className="mb-4">We're not a backlot body shop or a discount chain. We're a local, certified collision repair center that handles structural work with care and precision.</p>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li>Certified Technicians</li>
+          <li>Advanced Frame Machines</li>
+          <li>OEM Specs and Measurements</li>
+          <li>Insurance Claim Help</li>
+          <li>Lifetime Warranty</li>
+        </ul>
+        <p className="mb-8">We serve Margate, Coral Springs, Coconut Creek, and surrounding areas with expert frame repair and honest advice.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">FAQs: Frame Damage and Collision Repair</h2>
+        <div className="space-y-4 mb-8">
+          <div>
+            <p className="font-semibold">Is frame damage always fixable?</p>
+            <p className="text-muted-foreground">Not always. If it's too severe or in key crumple zones, it may be unsafe to repair. But many types can be corrected safely.</p>
+          </div>
+          <div>
+            <p className="font-semibold">Will my car be safe to drive after frame repair?</p>
+            <p className="text-muted-foreground">Yes—if repaired properly using OEM specs and post-repair inspection. We guarantee it.</p>
+          </div>
+          <div>
+            <p className="font-semibold">Can I sell or trade my car after frame repair?</p>
+            <p className="text-muted-foreground">Yes, but disclose the repair. A quality shop like Car Doctors improves resale value by doing the job right.</p>
+          </div>
+        </div>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Get a Free Frame Inspection Today</h3>
+          <p className="mb-4">
+            Think your vehicle might have hidden frame damage? Don't guess—get a professional check from Car Doctors.
+          </p>
+          <p className="mb-4">
+            Call us or schedule a free digital frame scan online. We'll give you honest answers and the safest repair possible.
+          </p>
+          <p className="text-sm text-muted-foreground">Proudly serving Margate, Coral Springs, Coconut Creek, and all of South Florida.</p>
+        </div>
+      </>
     )
   }
 };

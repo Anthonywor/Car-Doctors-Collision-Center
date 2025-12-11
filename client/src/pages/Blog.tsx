@@ -50,7 +50,7 @@ export default function Blog() {
     {
       id: 6,
       title: "Frame Damage: What You Need to Know",
-      excerpt: "Understanding frame damage, how it affects your vehicle, and why proper repair is critical.",
+      excerpt: "Hidden structural damage can compromise safety. Learn how we detect and repair frame issues.",
       date: "November 5, 2024",
       category: "Technical",
       slug: "frame-damage-guide"
