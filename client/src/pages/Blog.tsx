@@ -42,7 +42,7 @@ export default function Blog() {
     {
       id: 5,
       title: "The Benefits of Professional Collision Repair",
-      excerpt: "Why choosing a professional shop like Car Doctors makes a difference in your vehicle's longevity.",
+      excerpt: "10 reasons why certified shops outperform cheap alternatives—from OEM parts to lifetime warranties.",
       date: "November 10, 2024",
       category: "Industry Insights",
       slug: "professional-repair-benefits"
