@@ -13,10 +13,14 @@ const after3 = "/attached_assets/2009-scion-xb-collision-repair-margate-florida-
 const before1 = "/attached_assets/C84E310A-FFFC-49A3-B97E-044FED72F82D-preview_1764808505029.JPG";
 const after1 = "/attached_assets/52A1A7E7-BD94-4D6D-9C5A-00D976D78228-preview_1764808505030.JPG";
 
+const before4 = "/attached_assets/1989-Chevy-AS-Collision-Repair-margate-Florida_1765412780335.jpg";
+const after4 = "/attached_assets/1989-Chevy-SS-Collision-repair-margate-florida-fl_1765412780335.jpg";
+
 const galleryItems = [
   { before: before1, after: after1, service: "Collision Repair", vehicle: "2015 Toyota Corolla" },
   { before: before2, after: after2, service: "Collision Repair", vehicle: "2018 Toyota Camry" },
-  { before: before3, after: after3, service: "Collision Repair", vehicle: "2009 Scion XB" }
+  { before: before3, after: after3, service: "Collision Repair", vehicle: "2009 Scion XB" },
+  { before: before4, after: after4, service: "Full Restoration", vehicle: "1989 Chevy SS" }
 ];
 
 export default function Gallery() {
