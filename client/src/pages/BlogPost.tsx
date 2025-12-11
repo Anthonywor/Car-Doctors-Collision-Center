@@ -13,7 +13,7 @@ const blogContent: Record<string, {
 }> = {
   "common-collision-damage": {
     title: "Top 5 Most Common Types of Collision Damage",
-    date: "November 30, 2024",
+    date: "December 10, 2025",
     category: "Repair Tips",
     content: (
       <>
@@ -140,7 +140,7 @@ const blogContent: Record<string, {
   },
   "after-accident-guide": {
     title: "What to Do Immediately After a Car Accident",
-    date: "November 25, 2024",
+    date: "December 10, 2025",
     category: "Safety",
     content: (
       <>
@@ -294,7 +294,7 @@ const blogContent: Record<string, {
   },
   "insurance-claims": {
     title: "Understanding Insurance Claims for Collision Repair",
-    date: "November 20, 2024",
+    date: "December 10, 2025",
     category: "Insurance",
     content: (
       <>
@@ -451,7 +451,7 @@ const blogContent: Record<string, {
   },
   "paint-maintenance": {
     title: "How to Maintain Your Vehicle's Paint After Repair",
-    date: "November 15, 2024",
+    date: "December 10, 2025",
     category: "Maintenance",
     content: (
       <>
@@ -595,7 +595,7 @@ const blogContent: Record<string, {
   },
   "professional-repair-benefits": {
     title: "The Benefits of Professional Collision Repair",
-    date: "November 10, 2024",
+    date: "December 10, 2025",
     category: "Industry Insights",
     content: (
       <>
@@ -739,7 +739,7 @@ const blogContent: Record<string, {
   },
   "frame-damage-guide": {
     title: "Frame Damage: What You Need to Know",
-    date: "November 5, 2024",
+    date: "December 10, 2025",
     category: "Technical",
     content: (
       <>

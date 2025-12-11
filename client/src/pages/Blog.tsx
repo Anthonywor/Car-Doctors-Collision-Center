@@ -11,7 +11,7 @@ export default function Blog() {
       id: 1,
       title: "Top 5 Most Common Types of Collision Damage",
       excerpt: "Learn about the most frequent types of collision damage we see at Car Doctors and how we repair them.",
-      date: "November 30, 2024",
+      date: "December 10, 2025",
       category: "Repair Tips",
       slug: "common-collision-damage"
     },
@@ -19,7 +19,7 @@ export default function Blog() {
       id: 2,
       title: "What to Do Immediately After a Car Accident",
       excerpt: "A step-by-step guide to help you respond correctly after a collision and protect your vehicle.",
-      date: "November 25, 2024",
+      date: "December 10, 2025",
       category: "Safety",
       slug: "after-accident-guide"
     },
@@ -27,7 +27,7 @@ export default function Blog() {
       id: 3,
       title: "Understanding Insurance Claims for Collision Repair",
       excerpt: "A step-by-step guide to filing auto body insurance claims in Florida, plus tips for getting quality repairs.",
-      date: "November 20, 2024",
+      date: "December 10, 2025",
       category: "Insurance",
       slug: "insurance-claims"
     },
@@ -35,7 +35,7 @@ export default function Blog() {
       id: 4,
       title: "How to Maintain Your Vehicle's Paint After Repair",
       excerpt: "8 expert tips to protect your fresh paint job from Florida's intense sun, heat, and humidity.",
-      date: "November 15, 2024",
+      date: "December 10, 2025",
       category: "Maintenance",
       slug: "paint-maintenance"
     },
@@ -43,7 +43,7 @@ export default function Blog() {
       id: 5,
       title: "The Benefits of Professional Collision Repair",
       excerpt: "10 reasons why certified shops outperform cheap alternatives—from OEM parts to lifetime warranties.",
-      date: "November 10, 2024",
+      date: "December 10, 2025",
       category: "Industry Insights",
       slug: "professional-repair-benefits"
     },
@@ -51,7 +51,7 @@ export default function Blog() {
       id: 6,
       title: "Frame Damage: What You Need to Know",
       excerpt: "Hidden structural damage can compromise safety. Learn how we detect and repair frame issues.",
-      date: "November 5, 2024",
+      date: "December 10, 2025",
       category: "Technical",
       slug: "frame-damage-guide"
     }
