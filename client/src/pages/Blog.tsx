@@ -34,7 +34,7 @@ export default function Blog() {
     {
       id: 4,
       title: "How to Maintain Your Vehicle's Paint After Repair",
-      excerpt: "Expert tips on protecting your vehicle's paint finish after collision repair work.",
+      excerpt: "8 expert tips to protect your fresh paint job from Florida's intense sun, heat, and humidity.",
       date: "November 15, 2024",
       category: "Maintenance",
       slug: "paint-maintenance"
