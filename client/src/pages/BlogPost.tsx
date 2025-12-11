@@ -143,7 +143,153 @@ const blogContent: Record<string, {
     date: "November 25, 2024",
     category: "Safety",
     content: (
-      <p className="text-lg text-muted-foreground">Full article coming soon. Check back for a complete step-by-step guide on what to do after a collision.</p>
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">Stay Calm. Here's What to Do Next.</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          A car accident can shake anyone up. Whether it's a fender bender in Margate or a more serious crash on the Turnpike near Coconut Creek, the moments right after impact are stressful. But knowing what to do after a car accident in Florida can protect your safety, your rights, and your vehicle.
+        </p>
+        <p className="mb-6">
+          At Car Doctors Collision Repair Center, we help South Florida drivers every day who ask the same question:
+        </p>
+        <p className="mb-8 text-xl font-semibold italic text-center">"I got into an accident… what do I do now?"</p>
+        <p className="mb-8">
+          This step-by-step guide will walk you through what to do after a car accident in Florida—from calling the police to getting quality repairs.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 1: Check for Injuries</h2>
+        <p className="mb-4">Before anything else, make sure you and your passengers are safe.</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>If anyone is injured, call 911 immediately</li>
+          <li>Don't move an injured person unless absolutely necessary</li>
+          <li>Turn on hazard lights to alert other drivers</li>
+        </ul>
+        <p className="mb-8">If the crash happened on busy roads like 441, Sample Road, or Atlantic Blvd, be extra cautious of traffic.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 2: Move to a Safe Location (If You Can)</h2>
+        <p className="mb-4">If your vehicle is drivable, Florida law allows you to move it out of the flow of traffic. This prevents secondary accidents.</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Pull into a parking lot, shoulder, or side street</li>
+          <li>Stay nearby the scene</li>
+          <li>Do not leave—that's considered a hit-and-run</li>
+        </ul>
+        <p className="mb-8">In Margate, officers may arrive quickly, especially if you're near a major intersection like Royal Palm Blvd and Rock Island Rd.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 3: Call Law Enforcement</h2>
+        <p className="mb-4">Florida Statute 316.066 requires you to report accidents involving:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Injuries</li>
+          <li>Death</li>
+          <li>Property damage over $500</li>
+        </ul>
+        <p className="mb-4">That means almost every crash should be reported. Dial 911 or the non-emergency police line in Broward County.</p>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Important:</strong> Make sure to get a crash report—you'll need it for insurance and repair claims.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 4: Exchange Information</h2>
+        <p className="mb-4">While waiting for police:</p>
+        <p className="font-semibold mb-2">Get the other driver's:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Name</li>
+          <li>Phone number</li>
+          <li>Insurance info</li>
+          <li>License plate</li>
+        </ul>
+        <p className="font-semibold mb-2">Take photos of:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Both vehicles</li>
+          <li>Surroundings</li>
+          <li>Any visible injuries</li>
+        </ul>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Bonus tip:</strong> Take note of street names (like Margate Blvd, Lyons Road, etc.) to help document the scene later.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 5: Do Not Admit Fault</h2>
+        <p className="mb-4">Even if you think the accident was your fault, avoid making statements like "I'm sorry" or "I didn't see you."</p>
+        <p className="mb-8">Stick to the facts when speaking to officers. Let the investigation and insurance adjusters determine fault.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 6: File a Crash Report (If Needed)</h2>
+        <p className="mb-4">If police don't respond to the scene, Florida requires you to file a report yourself.</p>
+        <p className="mb-8">
+          Submit a crash report online within 10 days at:{" "}
+          <a href="https://www.flhsmv.gov/traffic-crash-reports" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+            flhsmv.gov/traffic-crash-reports
+          </a>
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 7: Seek Medical Attention</h2>
+        <p className="mb-4">Even if you feel fine, get checked out. Florida is a no-fault state, which means your own insurance covers personal injury protection (PIP) benefits up to $10,000.</p>
+        <p className="mb-8 p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive">
+          <strong>Critical:</strong> You must see a doctor within 14 days or you lose your PIP coverage.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 8: Notify Your Insurance Company</h2>
+        <p className="mb-4">Contact your insurer as soon as possible. Be ready to provide:</p>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li>The police report number</li>
+          <li>Photos of damage</li>
+          <li>Names of all involved parties</li>
+        </ul>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 9: Choose a Trusted Collision Repair Shop in Margate</h2>
+        <p className="mb-4 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Know your rights:</strong> Florida law gives you the right to choose your own body shop. You don't have to go where your insurance suggests.
+        </p>
+        <p className="mb-4">That's where Car Doctors Collision Repair Center comes in.</p>
+        <p className="mb-4">We're trusted by drivers all over:</p>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li>Margate</li>
+          <li>Coral Springs</li>
+          <li>Coconut Creek</li>
+          <li>Tamarac</li>
+          <li>North Lauderdale</li>
+        </ul>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Why Choose Car Doctors After a Car Accident in Florida?</h2>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li><strong>Free Estimates</strong> (We'll help you start the claim process)</li>
+          <li><strong>Works with All Major Insurers</strong></li>
+          <li><strong>Certified Technicians</strong></li>
+          <li><strong>Factory-Matched Paint & Parts</strong></li>
+          <li><strong>Fast Turnaround</strong></li>
+        </ul>
+        <p className="mb-8">
+          Whether you were rear-ended near Coral Square Mall or got into a minor fender bender off Atlantic Blvd, we'll bring your car back to pre-accident condition—and keep you informed every step of the way.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">FAQs: What Florida Drivers Ask Most</h2>
+        <div className="space-y-4 mb-8">
+          <div>
+            <p className="font-semibold">Do I need a lawyer after a car accident?</p>
+            <p className="text-muted-foreground">Only if injuries are involved or liability is being disputed.</p>
+          </div>
+          <div>
+            <p className="font-semibold">Can I get a rental car?</p>
+            <p className="text-muted-foreground">Yes, if your policy covers it or the other party is at fault. We'll help arrange it.</p>
+          </div>
+          <div>
+            <p className="font-semibold">How long does repair take?</p>
+            <p className="text-muted-foreground">Minor damage takes 3–5 days. Major repairs may take longer based on parts and paint.</p>
+          </div>
+        </div>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Final Word: Take Action Early</h2>
+        <p className="mb-8">
+          The sooner you report your accident, get medical help, and bring your car in for an inspection, the better the outcome.
+        </p>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Ready to Get Your Car Fixed?</h3>
+          <p className="mb-4">
+            Call Car Doctors Collision Repair Center today or use our website to schedule a free, no-pressure estimate.
+          </p>
+          <p className="mb-4">
+            We're proud to serve the local community with honest repairs, real answers, and fast service.
+          </p>
+          <p className="font-semibold text-primary">Your car. Your choice. Choose Car Doctors.</p>
+        </div>
+      </>
     )
   },
   "insurance-claims": {
