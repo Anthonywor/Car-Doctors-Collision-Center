@@ -297,7 +297,156 @@ const blogContent: Record<string, {
     date: "November 20, 2024",
     category: "Insurance",
     content: (
-      <p className="text-lg text-muted-foreground">Full article coming soon. We'll explain the insurance claims process and how we work with your provider.</p>
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">Insurance Claims Don't Have to Be a Headache</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          If you've been in a car accident in Margate or anywhere in South Florida, you're likely asking:
+        </p>
+        <ul className="list-disc pl-6 mb-6 space-y-2 italic">
+          <li>"How do I file an insurance claim for auto body repair?"</li>
+          <li>"Will my insurance cover this damage?"</li>
+          <li>"Can I choose my own repair shop?"</li>
+        </ul>
+        <p className="mb-8">
+          At Car Doctors Collision Repair Center, we've helped thousands of local drivers navigate the insurance claim process without stress or confusion. We work directly with all major insurance providers, so you don't have to play phone tag or figure it out alone.
+        </p>
+        <p className="mb-8">
+          This guide will walk you through the auto body insurance claim process, answer the most common questions, and share our top tips for getting your vehicle repaired the right way.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 1: Understand What Your Policy Covers</h2>
+        <p className="mb-4">Your auto insurance policy determines what type of damage is covered. Most South Florida drivers carry:</p>
+        <div className="space-y-4 mb-8">
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Liability Coverage</p>
+            <p className="text-muted-foreground">Covers damage you cause to other people's vehicles. It does not cover your own.</p>
+          </div>
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Collision Coverage</p>
+            <p className="text-muted-foreground">Covers damage to your car from a crash—regardless of who was at fault.</p>
+          </div>
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Comprehensive Coverage</p>
+            <p className="text-muted-foreground">Covers damage from non-collision events like theft, vandalism, falling objects, or floods.</p>
+          </div>
+        </div>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Recommendation:</strong> If you live in Margate, Coconut Creek, or Coral Springs, we recommend having collision and comprehensive coverage due to high traffic and unpredictable weather.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 2: Report the Accident to Your Insurance Company</h2>
+        <p className="mb-4">Once you're safe and have a police report (if required), contact your insurer. They'll ask for:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Date and location of the accident</li>
+          <li>Other driver's information</li>
+          <li>Photos of the damage</li>
+          <li>Police report number</li>
+          <li>Description of what happened</li>
+        </ul>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Tip:</strong> If you're unsure what to say, we can help guide you during the claim process right from our shop.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 3: Get an Estimate from a Trusted Local Shop</h2>
+        <p className="mb-4 font-semibold">You have the legal right in Florida to choose your repair shop—even if your insurer recommends another one.</p>
+        <p className="mb-4">At Car Doctors Collision Repair Center in Margate, we provide:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Free estimates</li>
+          <li>Digital photos and documentation for your claim</li>
+          <li>Direct communication with your adjuster</li>
+        </ul>
+        <p className="mb-8">We've handled claims from State Farm, GEICO, Progressive, Allstate, and more.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 4: Your Adjuster Inspects the Damage</h2>
+        <p className="mb-4">Your insurance company may send an adjuster to:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Inspect the vehicle at our location</li>
+          <li>Approve or adjust the repair estimate</li>
+          <li>Confirm parts and labor costs</li>
+        </ul>
+        <p className="mb-8">We handle all the back-and-forth so you don't have to. We also advocate for proper OEM parts, not cheap aftermarket alternatives.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 5: Approve the Repairs and Schedule the Work</h2>
+        <p className="mb-4">Once your claim is approved:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>We'll schedule your repairs</li>
+          <li>Help you get a rental car if needed</li>
+          <li>Order parts and begin work</li>
+        </ul>
+        <p className="mb-8">Our shop serves drivers from Margate, Tamarac, Coral Springs, Coconut Creek, and surrounding areas. We're near key roads like Atlantic Blvd, 441, and State Road 7, so we're easy to find and quick to get to.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 6: Pay Your Deductible</h2>
+        <p className="mb-4">Most insurance policies include a deductible—usually $250 to $1,000. This is your portion of the repair cost. You pay that amount when the work is done, and the insurance company covers the rest.</p>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Pro tip:</strong> Some policies offer "waived deductible" options depending on who's at fault. Ask your agent or let us review your policy with you.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Step 7: Pickup Your Repaired Vehicle</h2>
+        <p className="mb-4">Once repairs are complete:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>We'll do a full post-repair inspection</li>
+          <li>Clean your vehicle inside and out</li>
+          <li>Review the repairs with you in person</li>
+        </ul>
+        <p className="mb-8">You'll also receive documentation of all work performed—which helps preserve resale value.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Top 5 Insurance Claim Tips from Car Doctors</h2>
+        
+        <h3 className="font-semibold text-lg mb-2">1. Document Everything Immediately</h3>
+        <p className="mb-2">Take photos of:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>All vehicle damage</li>
+          <li>License plates</li>
+          <li>Street signs (e.g., 441 & Margate Blvd)</li>
+          <li>Weather and lighting conditions</li>
+        </ul>
+
+        <h3 className="font-semibold text-lg mb-2">2. Don't Wait to File a Claim</h3>
+        <p className="mb-4">Florida recommends filing a claim as soon as possible—ideally within 24 hours of the accident.</p>
+
+        <h3 className="font-semibold text-lg mb-2">3. Choose Your Own Repair Shop</h3>
+        <p className="mb-4">You're not required to use the insurance company's "preferred shop." Often, those shops prioritize cost savings over quality. We don't.</p>
+
+        <h3 className="font-semibold text-lg mb-2">4. Ask About OEM Parts</h3>
+        <p className="mb-4">Many insurers default to cheaper aftermarket or refurbished parts. We always request original manufacturer parts first.</p>
+
+        <h3 className="font-semibold text-lg mb-2">5. Review the Final Estimate Carefully</h3>
+        <p className="mb-8">We'll walk you through your repair plan, explain every charge, and show you before-and-after photos. No surprises.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">FAQs About Auto Body Insurance Claims</h2>
+        <div className="space-y-4 mb-8">
+          <div>
+            <p className="font-semibold">Can I bring my car straight to Car Doctors after an accident?</p>
+            <p className="text-muted-foreground">Yes. You don't need to wait for the insurance company to tell you where to go. We'll take it from there.</p>
+          </div>
+          <div>
+            <p className="font-semibold">What if the other driver's insurance is paying?</p>
+            <p className="text-muted-foreground">We'll work directly with their insurer too. You may be entitled to a rental car while your vehicle is repaired.</p>
+          </div>
+          <div>
+            <p className="font-semibold">How long does the claim process take?</p>
+            <p className="text-muted-foreground">Minor claims can be handled in a few days. More complex cases may take longer depending on parts and insurance response times.</p>
+          </div>
+        </div>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Serving South Florida with Honesty and Experience</h2>
+        <p className="mb-4">
+          At Car Doctors Collision Repair Center, we're proud to be the go-to body shop for Margate, and nearby cities like Coral Springs, Coconut Creek, and North Lauderdale.
+        </p>
+        <p className="mb-8">
+          Our team is here to make your repair process smooth, transparent, and stress-free. We'll handle your insurance claim, fight for the best parts, and deliver expert repairs that keep your car—and your family—safe on the road.
+        </p>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Let Us Handle the Paperwork—You Focus on Healing</h3>
+          <p className="mb-4">
+            If you're dealing with collision damage and an insurance claim, let Car Doctors take the pressure off.
+          </p>
+          <p className="mb-4">
+            Call us today or schedule a free estimate online. We'll handle the hard part, so you can get back on the road fast—with confidence.
+          </p>
+        </div>
+      </>
     )
   },
   "paint-maintenance": {

@@ -26,7 +26,7 @@ export default function Blog() {
     {
       id: 3,
       title: "Understanding Insurance Claims for Collision Repair",
-      excerpt: "Demystify the insurance claims process and learn how we work with your insurance company.",
+      excerpt: "A step-by-step guide to filing auto body insurance claims in Florida, plus tips for getting quality repairs.",
       date: "November 20, 2024",
       category: "Insurance",
       slug: "insurance-claims"
