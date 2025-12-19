@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import BlogHeader from "@/components/BlogHeader";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -67,7 +67,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen">
-      <BlogHeader />
+      <Header />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="mb-12">
           <h1 className="font-heading font-bold text-4xl sm:text-5xl text-foreground mb-4" data-testid="text-blog-title">

@@ -1,5 +1,5 @@
 import { useParams, Link } from "wouter";
-import BlogHeader from "@/components/BlogHeader";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -903,7 +903,7 @@ export default function BlogPost() {
   if (!post) {
     return (
       <div className="min-h-screen">
-        <BlogHeader />
+        <Header />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
           <h1 className="font-heading font-bold text-3xl mb-4">Article Not Found</h1>
           <p className="text-muted-foreground mb-6">The blog post you're looking for doesn't exist.</p>
@@ -918,7 +918,7 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen">
-      <BlogHeader />
+      <Header />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <Link href="/blog">
           <Button variant="ghost" className="mb-6" data-testid="button-back-blog">
