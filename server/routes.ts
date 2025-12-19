@@ -47,6 +47,11 @@ function adminAuth(req: Request, res: Response, next: NextFunction) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Health check endpoint for deployment
+  app.get("/health", (_req, res) => {
+    res.status(200).json({ status: "ok" });
+  });
+
   // Serve static files from attached_assets
   app.use("/attached_assets", express.static(path.resolve(import.meta.dirname, "..", "attached_assets")));
 
