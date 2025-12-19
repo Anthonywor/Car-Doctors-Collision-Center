@@ -2,7 +2,7 @@ import { Phone, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState } from "react";
-import logoImage from "@assets/CDCC_Paint_Gun__Image_Dec_18,_2025,_08_22_30_PM_1766107560178.png";
+import logoImage from "@assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
