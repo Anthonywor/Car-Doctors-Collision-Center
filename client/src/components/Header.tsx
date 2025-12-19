@@ -2,6 +2,7 @@ import { Phone, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState } from "react";
+import logoImage from "@assets/CDCC_Paint_Gun__Image_Dec_18,_2025,_08_22_30_PM_1766107560178.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,8 +13,8 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="font-heading font-bold text-xl text-foreground hover-elevate px-1 py-0.5 rounded-md" data-testid="link-logo">
-            Car Doctors Collision Center
+          <Link href="/" className="hover-elevate rounded-md" data-testid="link-logo">
+            <img src={logoImage} alt="Car Doctors Collision Center" className="h-16 sm:h-20 w-auto" />
           </Link>
           
           <Button variant="ghost" className="sm:hidden flex items-center gap-2" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-toggle">
