@@ -15,10 +15,10 @@ export default function Header() {
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/" className="hover-elevate rounded-md flex-shrink-0" data-testid="link-logo">
-              <img src={logoImage} alt="Car Doctors Collision Center" className="h-20 sm:h-28 w-auto" />
+              <img src={logoImage} alt="Car Doctors Collision Center" className="h-24 sm:h-36 w-auto" />
             </Link>
             
-            <div className="hidden sm:block w-px h-16 bg-border" />
+            <div className="hidden sm:block w-px h-20 bg-border" />
             
             <div className="hidden sm:flex flex-col gap-1">
               <a href="tel:954-907-2869" className="flex items-center gap-2 text-sm font-semibold text-foreground hover-elevate px-1 py-0.5 rounded-md w-fit" data-testid="link-phone-top">
