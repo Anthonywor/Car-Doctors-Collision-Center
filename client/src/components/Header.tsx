@@ -12,8 +12,8 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
       <div className="border-b bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex flex-col items-center text-center gap-1">
-            <Link href="/" className="font-heading font-bold text-xl text-foreground hover-elevate px-2 py-1 rounded-md" data-testid="link-logo">
+          <div className="flex flex-col items-start gap-0.5">
+            <Link href="/" className="font-heading font-bold text-xl text-foreground hover-elevate px-1 py-0.5 rounded-md" data-testid="link-logo">
               Car Doctors Collision Center
             </Link>
             <a href="tel:954-907-2869" className="flex items-center gap-2 text-sm font-semibold text-foreground hover-elevate px-1 py-0.5 rounded-md" data-testid="link-phone-top">
