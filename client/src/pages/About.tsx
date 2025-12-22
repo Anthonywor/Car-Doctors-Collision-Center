@@ -2,10 +2,20 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { Phone, Shield, Award, Users, Clock } from "lucide-react";
 
 export default function About() {
+  const [, setLocation] = useLocation();
+
+  const handleContactClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setLocation("/");
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -112,11 +122,11 @@ export default function About() {
                   Call (954) 907-2869
                 </Button>
               </a>
-              <Link href="/#contact">
+              <a href="/#contact" onClick={handleContactClick}>
                 <Button size="lg" variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10" data-testid="button-estimate-about">
                   Get a Free Estimate
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </section>
