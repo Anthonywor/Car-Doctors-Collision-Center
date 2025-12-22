@@ -54,7 +54,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-about">
+                <a href="/about" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-about">
                   About Us
                 </a>
               </li>
