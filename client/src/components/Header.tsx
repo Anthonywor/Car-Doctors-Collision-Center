@@ -59,6 +59,9 @@ export default function Header() {
             <Link href="/blog" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-blog">
               Blog
             </Link>
+            <Link href="/faq" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-faq">
+              FAQ
+            </Link>
             <a href="/#contact" onClick={closeMenu} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
               Contact
             </a>

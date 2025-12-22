@@ -13,6 +13,7 @@ import BlogPost from "@/pages/BlogPost";
 import Admin from "@/pages/Admin";
 import Privacy from "@/pages/Privacy";
 import Accessibility from "@/pages/Accessibility";
+import FAQ from "@/pages/FAQ";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/admin" component={Admin} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/accessibility" component={Accessibility} />
+      <Route path="/faq" component={FAQ} />
       <Route component={NotFound} />
     </Switch>
   );
