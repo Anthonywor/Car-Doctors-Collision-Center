@@ -12,17 +12,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 
-const ADDRESS = "204 Margate Court, Margate, FL 33063";
-
-const handleAddressClick = (e: React.MouseEvent) => {
-  e.preventDefault();
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if (isMobile) {
-    window.location.href = `geo:0,0?q=${encodeURIComponent(ADDRESS)}`;
-  } else {
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`, '_blank');
-  }
-};
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -231,7 +221,7 @@ export default function ContactSection() {
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-sm">Address</p>
-                    <a href="#" onClick={handleAddressClick} className="text-sm text-primary hover:underline cursor-pointer" data-testid="link-address">
+                    <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline" data-testid="link-address">
                       204 Margate Court<br />
                       Margate, FL 33063
                     </a>

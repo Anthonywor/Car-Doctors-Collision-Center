@@ -1,16 +1,6 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
 
-const ADDRESS = "204 Margate Court, Margate, FL 33063";
-
-const handleAddressClick = (e: React.MouseEvent) => {
-  e.preventDefault();
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if (isMobile) {
-    window.location.href = `geo:0,0?q=${encodeURIComponent(ADDRESS)}`;
-  } else {
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`, '_blank');
-  }
-};
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function Footer() {
   return (
@@ -80,7 +70,7 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Contact Us</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="#" onClick={handleAddressClick} className="hover:text-foreground cursor-pointer" data-testid="link-footer-address">
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground" data-testid="link-footer-address">
                   204 Margate Court<br />Margate, FL 33063
                 </a>
               </li>
