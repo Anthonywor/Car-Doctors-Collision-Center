@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -60,6 +61,16 @@ const faqs = [
 ];
 
 export default function FAQ() {
+  const [, setLocation] = useLocation();
+
+  const handleContactClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setLocation("/");
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
+
   useEffect(() => {
     document.title = "FAQ - Car Doctors Collision Center | Margate FL Auto Body Shop";
     
@@ -150,6 +161,7 @@ export default function FAQ() {
                 </a>
                 <a 
                   href="/#contact" 
+                  onClick={handleContactClick}
                   className="inline-flex items-center justify-center gap-2 bg-secondary text-secondary-foreground font-semibold px-6 py-3 rounded-lg hover-elevate"
                   data-testid="link-faq-contact"
                 >
