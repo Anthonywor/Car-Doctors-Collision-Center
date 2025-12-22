@@ -4,6 +4,18 @@ import { Link } from "wouter";
 import { useState } from "react";
 import logoImage from "@assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png";
 
+const ADDRESS = "204 Margate Court, Margate, FL 33063";
+
+const handleAddressClick = (e: React.MouseEvent) => {
+  e.preventDefault();
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = `geo:0,0?q=${encodeURIComponent(ADDRESS)}`;
+  } else {
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`, '_blank');
+  }
+};
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -26,10 +38,9 @@ export default function Header() {
                 (954) 907-2869
               </a>
               <a 
-                href="https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-muted-foreground hover-elevate px-1 py-0.5 rounded-md w-fit"
+                href="#"
+                onClick={handleAddressClick}
+                className="flex items-center gap-2 text-sm text-muted-foreground hover-elevate px-1 py-0.5 rounded-md w-fit cursor-pointer"
                 data-testid="link-address-top"
               >
                 <MapPin className="w-4 h-4 text-primary" />
@@ -74,10 +85,9 @@ export default function Header() {
             (954) 907-2869
           </a>
           <a 
-            href="https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-muted-foreground hover-elevate px-1 py-0.5 rounded-md w-fit"
+            href="#"
+            onClick={handleAddressClick}
+            className="flex items-center gap-2 text-sm text-muted-foreground hover-elevate px-1 py-0.5 rounded-md w-fit cursor-pointer"
             data-testid="link-address-mobile"
           >
             <MapPin className="w-4 h-4 text-primary" />
