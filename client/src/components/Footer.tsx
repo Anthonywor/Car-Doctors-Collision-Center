@@ -1,6 +1,6 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=206+Margate+Court+Margate+FL+33063";
 
 export default function Footer() {
   return (
@@ -71,7 +71,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground" data-testid="link-footer-address">
-                  204 Margate Court<br />Margate, FL 33063
+                  206 Margate Court<br />Margate, FL 33063
                 </a>
               </li>
               <li>

@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { useState } from "react";
 import logoImage from "@assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=206+Margate+Court+Margate+FL+33063";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -35,7 +35,7 @@ export default function Header() {
                 data-testid="link-address-top"
               >
                 <MapPin className="w-4 h-4 text-primary" />
-                204 Margate Court, Margate, FL 33063
+                206 Margate Court, Margate, FL 33063
               </a>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Header() {
             data-testid="link-address-mobile"
           >
             <MapPin className="w-4 h-4 text-primary" />
-            204 Margate Court, Margate, FL 33063
+            206 Margate Court, Margate, FL 33063
           </a>
         </div>
       </div>

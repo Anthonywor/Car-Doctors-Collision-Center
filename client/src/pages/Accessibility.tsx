@@ -60,7 +60,7 @@ export default function Accessibility() {
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li><strong>Call Us:</strong> (954) 907-2869 - Our team is available Monday-Friday 8:00 AM - 5:00 PM, Saturday 9:00 AM - 1:00 PM</li>
                 <li><strong>Email Us:</strong> cardoctorscc@gmail.com - We typically respond within 2 hours during business hours</li>
-                <li><strong>Visit Us:</strong> 204 Margate Court, Margate, FL 33063 - Our physical location is wheelchair accessible</li>
+                <li><strong>Visit Us:</strong> 206 Margate Court, Margate, FL 33063 - Our physical location is wheelchair accessible</li>
               </ul>
             </section>
 
@@ -71,7 +71,7 @@ export default function Accessibility() {
               </p>
               <div className="mt-4 p-4 bg-muted/50 rounded-lg">
                 <p className="text-foreground font-semibold">Car Doctors Collision Center</p>
-                <p className="text-muted-foreground">204 Margate Court, Margate, FL 33063</p>
+                <p className="text-muted-foreground">206 Margate Court, Margate, FL 33063</p>
                 <p className="text-muted-foreground">Phone: (954) 907-2869</p>
                 <p className="text-muted-foreground">Email: cardoctorscc@gmail.com</p>
               </div>

@@ -12,7 +12,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=206+Margate+Court+Margate+FL+33063";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -222,7 +222,7 @@ export default function ContactSection() {
                   <div>
                     <p className="font-semibold text-sm">Address</p>
                     <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline" data-testid="link-address">
-                      204 Margate Court<br />
+                      206 Margate Court<br />
                       Margate, FL 33063
                     </a>
                   </div>
@@ -286,7 +286,7 @@ export default function ContactSection() {
               </CardHeader>
               <CardContent className="p-0 overflow-hidden rounded-b-lg">
                 <iframe
-                  src="https://maps.google.com/maps?q=204+Margate+Court,+Margate,+FL+33063&z=15&output=embed"
+                  src="https://maps.google.com/maps?q=206+Margate+Court,+Margate,+FL+33063&z=15&output=embed"
                   width="100%"
                   height="200"
                   style={{ border: 0 }}
