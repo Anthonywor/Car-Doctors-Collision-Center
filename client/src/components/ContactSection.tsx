@@ -12,7 +12,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Car+Doctors+Collision+Center+Margate+FL";
+const MAPS_URL = "https://www.google.com/maps/place/Car+Doctors+Collision+Center/@26.2447,-80.2066,17z";
 
 export default function ContactSection() {
   const { toast } = useToast();
