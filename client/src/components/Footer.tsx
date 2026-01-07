@@ -1,6 +1,6 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Car+Doctors+Collision+Center+204+Margate+Court+Margate+FL+33063";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Car+Doctors+Collision+Center+Margate+FL";
 
 export default function Footer() {
   return (

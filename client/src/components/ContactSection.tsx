@@ -12,7 +12,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Car+Doctors+Collision+Center+204+Margate+Court+Margate+FL+33063";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Car+Doctors+Collision+Center+Margate+FL";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -286,7 +286,7 @@ export default function ContactSection() {
               </CardHeader>
               <CardContent className="p-0 overflow-hidden rounded-b-lg">
                 <iframe
-                  src="https://maps.google.com/maps?q=Car+Doctors+Collision+Center+204+Margate+Court,+Margate,+FL+33063&z=15&output=embed"
+                  src="https://maps.google.com/maps?q=Car+Doctors+Collision+Center+Margate+FL&z=15&output=embed"
                   width="100%"
                   height="200"
                   style={{ border: 0 }}
