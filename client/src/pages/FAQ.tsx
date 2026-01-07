@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     question: "Can I get a free estimate?",
-    answer: "Absolutely! We offer free estimates for all collision repairs. You can bring your vehicle to our shop at 206 Margate Court, Margate, FL 33063, or submit photos through our website contact form for a preliminary estimate. Call us at (954) 907-2869 to schedule an appointment."
+    answer: "Absolutely! We offer free estimates for all collision repairs. You can bring your vehicle to our shop at 204 Margate Court, Margate, FL 33063, or submit photos through our website contact form for a preliminary estimate. Call us at (954) 907-2869 to schedule an appointment."
   },
   {
     question: "Do you offer rental car assistance?",
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     question: "What are your business hours?",
-    answer: "We're open Monday through Friday from 8:00 AM to 5:00 PM, and Saturday from 9:00 AM to 1:00 PM. We're closed on Sundays. Feel free to call us at (954) 907-2869 or stop by our shop at 206 Margate Court, Margate, FL 33063."
+    answer: "We're open Monday through Friday from 8:00 AM to 5:00 PM, and Saturday from 9:00 AM to 1:00 PM. We're closed on Sundays. Feel free to call us at (954) 907-2869 or stop by our shop at 204 Margate Court, Margate, FL 33063."
   },
   {
     question: "Do you provide towing services?",

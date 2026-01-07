@@ -222,7 +222,7 @@ export default function ContactSection() {
                   <div>
                     <p className="font-semibold text-sm">Address</p>
                     <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline" data-testid="link-address">
-                      206 Margate Court<br />
+                      204 Margate Court<br />
                       Margate, FL 33063
                     </a>
                   </div>

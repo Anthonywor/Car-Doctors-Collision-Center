@@ -35,7 +35,7 @@ export default function Header() {
                 data-testid="link-address-top"
               >
                 <MapPin className="w-4 h-4 text-primary" />
-                206 Margate Court, Margate, FL 33063
+                204 Margate Court, Margate, FL 33063
               </a>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function Header() {
             data-testid="link-address-mobile"
           >
             <MapPin className="w-4 h-4 text-primary" />
-            206 Margate Court, Margate, FL 33063
+            204 Margate Court, Margate, FL 33063
           </a>
         </div>
       </div>

@@ -130,7 +130,7 @@ export default function Privacy() {
               </p>
               <div className="mt-4 p-4 bg-muted/50 rounded-lg">
                 <p className="text-foreground font-semibold">Car Doctors Collision Center</p>
-                <p className="text-muted-foreground">206 Margate Court, Margate, FL 33063</p>
+                <p className="text-muted-foreground">204 Margate Court, Margate, FL 33063</p>
                 <p className="text-muted-foreground">Phone: (954) 907-2869</p>
                 <p className="text-muted-foreground">Email: cardoctorscc@gmail.com</p>
               </div>
