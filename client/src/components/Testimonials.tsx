@@ -30,6 +30,12 @@ const testimonials = [
     rating: 5,
     text: "I am a repeat customer and I will never take my vehicles to anyone else. The level of professionalism and attention to detail is amazing. Chris has open lines of communication and treats you like family. Thank you again Chris!!!",
   },
+  {
+    name: "Erika Leiba",
+    rating: 5,
+    text: "I'm surprised to not see more reviews for this company because they truly deserve them. I brought my brand new Genesis G70, 2026 in after it was scratched by another vehicle while parked. Since the color is Silver with a shimmer finish, I wasn't sure if the paint match would be exact. But Chris and his team exceeded my expectations! The repair came out beautiful and the color match is flawless and literally no difference at all. I'm so pleased with the results. Thank you Chris and everyone at the shop!",
+    isLocalGuide: true,
+  },
 ];
 
 export default function Testimonials() {
