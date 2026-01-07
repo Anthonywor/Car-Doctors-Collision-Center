@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { useState } from "react";
 import logoImage from "@assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png";
 
-const MAPS_URL = "https://www.google.com/maps/place/Car+Doctors+Collision+Center/@26.2447,-80.2066,17z";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
