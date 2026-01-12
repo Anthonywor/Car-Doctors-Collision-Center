@@ -1,6 +1,6 @@
 import { Phone, Menu, X, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import logoImage from "@assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png";
 
@@ -8,8 +8,29 @@ const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Co
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [location, setLocation] = useLocation();
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const scrollToSection = (e: React.MouseEvent, sectionId: string) => {
+    e.preventDefault();
+    closeMenu();
+    
+    if (location === "/") {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      setLocation("/");
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b">
@@ -52,7 +73,7 @@ export default function Header() {
             <Link href="/services" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
               Services
             </Link>
-            <a href="/#gallery" onClick={closeMenu} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
+            <a href="/#gallery" onClick={(e) => scrollToSection(e, "gallery")} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
               Gallery
             </a>
             <Link href="/about" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
@@ -64,7 +85,7 @@ export default function Header() {
             <Link href="/faq" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-faq">
               FAQ
             </Link>
-            <a href="/#contact" onClick={closeMenu} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
+            <a href="/#contact" onClick={(e) => scrollToSection(e, "contact")} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
               Contact
             </a>
           </nav>
