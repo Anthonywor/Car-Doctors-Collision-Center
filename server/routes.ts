@@ -93,8 +93,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (resend) {
         try {
           const images = parsed.data.images || [];
+          const baseUrl = process.env.REPLIT_DEV_DOMAIN 
+            ? 'https://' + process.env.REPLIT_DEV_DOMAIN 
+            : 'https://cardoctorsmargate.com';
           const imageLinksHtml = images.length > 0 
-            ? `<p><strong>Uploaded Photos:</strong></p><ul>${images.map((img: string, i: number) => `<li><a href="${process.env.REPLIT_DEV_DOMAIN ? 'https://' + process.env.REPLIT_DEV_DOMAIN : ''}${img}">Photo ${i + 1}</a></li>`).join('')}</ul>`
+            ? `<p><strong>Uploaded Photos:</strong></p><ul>${images.map((img: string, i: number) => `<li><a href="${baseUrl}${img}">Photo ${i + 1}</a></li>`).join('')}</ul>`
             : '';
           
           await resend.emails.send({
