@@ -103,7 +103,8 @@ export function PhotoUploader({
         }
 
         const url = new URL(uploadURL);
-        const objectPath = `/objects${url.pathname.split('/uploads')[1]}`;
+        const pathParts = url.pathname.split('/uploads/');
+        const objectPath = pathParts[1] ? `/objects/uploads/${pathParts[1]}` : url.pathname;
         newImages.push(objectPath);
       }
 
