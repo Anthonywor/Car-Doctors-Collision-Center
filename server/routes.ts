@@ -98,7 +98,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             : '';
           
           await resend.emails.send({
-            from: "Car Doctors Website <onboarding@resend.dev>",
+            from: "Car Doctors Website <noreply@cardoctorsmargate.com>",
             to: "cardoctorscc@gmail.com",
             subject: `New Estimate Request from ${parsed.data.name}`,
             html: `
