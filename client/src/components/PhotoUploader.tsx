@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Camera, X, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -8,6 +8,7 @@ interface PhotoUploaderProps {
   maxFileSize?: number;
   onImagesChange: (imageUrls: string[]) => void;
   disabled?: boolean;
+  uploadedImages?: string[];
 }
 
 export function PhotoUploader({
@@ -15,10 +16,20 @@ export function PhotoUploader({
   maxFileSize = 8 * 1024 * 1024,
   onImagesChange,
   disabled = false,
+  uploadedImages = [],
 }: PhotoUploaderProps) {
   const [images, setImages] = useState<string[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
+  
+  // Reset internal state when parent clears uploadedImages
+  useEffect(() => {
+    if (uploadedImages.length === 0 && images.length > 0) {
+      previews.forEach(preview => URL.revokeObjectURL(preview));
+      setImages([]);
+      setPreviews([]);
+    }
+  }, [uploadedImages]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 

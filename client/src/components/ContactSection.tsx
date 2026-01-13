@@ -188,6 +188,7 @@ export default function ContactSection() {
                     maxFiles={5}
                     onImagesChange={setUploadedImages}
                     disabled={submitMutation.isPending}
+                    uploadedImages={uploadedImages}
                   />
                 </div>
 
