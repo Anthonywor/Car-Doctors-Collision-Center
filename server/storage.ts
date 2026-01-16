@@ -1,7 +1,8 @@
 import { 
   users, type User, type InsertUser,
   contactSubmissions, type ContactSubmission, type InsertContactSubmission,
-  galleryItems, type GalleryItem, type InsertGalleryItem
+  galleryItems, type GalleryItem, type InsertGalleryItem,
+  newsletterSubscribers, type NewsletterSubscriber, type InsertNewsletterSubscriber
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -20,6 +21,10 @@ export interface IStorage {
   createGalleryItem(item: InsertGalleryItem): Promise<GalleryItem>;
   updateGalleryItem(id: number, item: Partial<InsertGalleryItem>): Promise<GalleryItem | undefined>;
   deleteGalleryItem(id: number): Promise<void>;
+  
+  createNewsletterSubscriber(subscriber: InsertNewsletterSubscriber): Promise<NewsletterSubscriber>;
+  getNewsletterSubscribers(): Promise<NewsletterSubscriber[]>;
+  deleteNewsletterSubscriber(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -84,6 +89,22 @@ export class DatabaseStorage implements IStorage {
 
   async deleteGalleryItem(id: number): Promise<void> {
     await db.delete(galleryItems).where(eq(galleryItems.id, id));
+  }
+
+  async createNewsletterSubscriber(subscriber: InsertNewsletterSubscriber): Promise<NewsletterSubscriber> {
+    const [result] = await db
+      .insert(newsletterSubscribers)
+      .values(subscriber)
+      .returning();
+    return result;
+  }
+
+  async getNewsletterSubscribers(): Promise<NewsletterSubscriber[]> {
+    return await db.select().from(newsletterSubscribers).orderBy(desc(newsletterSubscribers.createdAt));
+  }
+
+  async deleteNewsletterSubscriber(id: number): Promise<void> {
+    await db.delete(newsletterSubscribers).where(eq(newsletterSubscribers.id, id));
   }
 }
 

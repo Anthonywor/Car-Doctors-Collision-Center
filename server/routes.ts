@@ -5,7 +5,7 @@ import path from "path";
 import { Resend } from "resend";
 import { storage } from "./storage";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
-import { insertContactSubmissionSchema, insertGalleryItemSchema } from "@shared/schema";
+import { insertContactSubmissionSchema, insertGalleryItemSchema, insertNewsletterSubscriberSchema } from "@shared/schema";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const objectStorageService = new ObjectStorageService();
@@ -229,6 +229,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Gallery delete error:", error);
       res.status(500).json({ message: "Failed to delete gallery item" });
+    }
+  });
+
+  // Public API: Newsletter subscription
+  app.post("/api/newsletter/subscribe", async (req, res) => {
+    try {
+      const parsed = insertNewsletterSubscriberSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Please enter a valid email address" });
+      }
+      await storage.createNewsletterSubscriber(parsed.data);
+      res.status(201).json({ message: "Thanks for subscribing! You'll receive updates and special offers." });
+    } catch (error: any) {
+      if (error.code === '23505') {
+        return res.status(400).json({ message: "This email is already subscribed!" });
+      }
+      console.error("Newsletter subscribe error:", error);
+      res.status(500).json({ message: "Failed to subscribe. Please try again." });
+    }
+  });
+
+  // Admin API: Get newsletter subscribers
+  app.get("/api/admin/subscribers", adminAuth, async (req, res) => {
+    try {
+      const subscribers = await storage.getNewsletterSubscribers();
+      res.json(subscribers);
+    } catch (error) {
+      console.error("Subscribers fetch error:", error);
+      res.status(500).json({ message: "Failed to fetch subscribers" });
+    }
+  });
+
+  // Admin API: Delete subscriber
+  app.delete("/api/admin/subscribers/:id", adminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      await storage.deleteNewsletterSubscriber(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Subscriber delete error:", error);
+      res.status(500).json({ message: "Failed to delete subscriber" });
     }
   });
 

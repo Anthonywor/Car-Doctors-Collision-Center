@@ -5,6 +5,7 @@ import Gallery from "@/components/Gallery";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
 import ContactSection from "@/components/ContactSection";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <Testimonials />
         <Gallery />
         <ContactSection />
+        <NewsletterSignup />
       </main>
       <Footer />
     </div>

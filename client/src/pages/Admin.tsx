@@ -9,8 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { Loader2, Trash2, Check, Mail, Phone, Calendar, ArrowLeft, LogOut, Car, Wrench, Image } from "lucide-react";
-import type { ContactSubmission, GalleryItem } from "@shared/schema";
+import { Loader2, Trash2, Check, Mail, Phone, Calendar, ArrowLeft, LogOut, Car, Wrench, Image, Users, Download } from "lucide-react";
+import type { ContactSubmission, GalleryItem, NewsletterSubscriber } from "@shared/schema";
 
 function LoginForm({ onLogin }: { onLogin: (token: string) => void }) {
   const [password, setPassword] = useState("");
@@ -237,6 +237,110 @@ function ContactSubmissions({ token }: { token: string }) {
   );
 }
 
+function SubscribersManager({ token }: { token: string }) {
+  const { toast } = useToast();
+
+  const { data: subscribers, isLoading } = useQuery<NewsletterSubscriber[]>({
+    queryKey: ["/api/admin/subscribers"],
+    queryFn: async () => {
+      const response = await fetch("/api/admin/subscribers", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error("Failed to fetch");
+      return response.json();
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: number) => {
+      await fetch(`/api/admin/subscribers/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/subscribers"] });
+      toast({ title: "Deleted", description: "Subscriber removed" });
+    },
+  });
+
+  const exportCSV = () => {
+    if (!subscribers?.length) return;
+    const csv = "Email,Subscribed Date\n" + subscribers.map(s => 
+      `${s.email},${s.createdAt ? new Date(s.createdAt).toLocaleDateString() : "N/A"}`
+    ).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `subscribers-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-8">
+        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap justify-between items-center gap-4">
+        <div className="flex items-center gap-2">
+          <Users className="h-5 w-5 text-primary" />
+          <span className="font-semibold">{subscribers?.length || 0} Subscribers</span>
+        </div>
+        {subscribers && subscribers.length > 0 && (
+          <Button variant="outline" onClick={exportCSV} data-testid="button-export-subscribers">
+            <Download className="h-4 w-4 mr-2" />
+            Export CSV
+          </Button>
+        )}
+      </div>
+
+      {!subscribers?.length ? (
+        <Card>
+          <CardContent className="py-8 text-center text-muted-foreground">
+            No subscribers yet. The signup form is live on your website!
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardContent className="p-0">
+            <div className="divide-y">
+              {subscribers.map((subscriber) => (
+                <div key={subscriber.id} className="flex flex-wrap justify-between items-center gap-2 p-4" data-testid={`row-subscriber-${subscriber.id}`}>
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 text-muted-foreground" />
+                    <span>{subscriber.email}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-muted-foreground">
+                      {subscriber.createdAt ? new Date(subscriber.createdAt).toLocaleDateString() : "N/A"}
+                    </span>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteMutation.mutate(subscriber.id)}
+                      disabled={deleteMutation.isPending}
+                      data-testid={`button-delete-subscriber-${subscriber.id}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
+
 function GalleryManager({ token }: { token: string }) {
   const { toast } = useToast();
   const [newItem, setNewItem] = useState({
@@ -445,10 +549,14 @@ export default function Admin() {
         <Tabs defaultValue="contacts">
           <TabsList className="mb-6">
             <TabsTrigger value="contacts" data-testid="tab-contacts">Contact Submissions</TabsTrigger>
+            <TabsTrigger value="subscribers" data-testid="tab-subscribers">Subscribers</TabsTrigger>
             <TabsTrigger value="gallery" data-testid="tab-gallery">Gallery Manager</TabsTrigger>
           </TabsList>
           <TabsContent value="contacts">
             <ContactSubmissions token={token} />
+          </TabsContent>
+          <TabsContent value="subscribers">
+            <SubscribersManager token={token} />
           </TabsContent>
           <TabsContent value="gallery">
             <GalleryManager token={token} />
