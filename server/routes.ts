@@ -240,7 +240,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Please enter a valid email address" });
       }
       await storage.createNewsletterSubscriber(parsed.data);
-      res.status(201).json({ message: "Thanks for subscribing! You'll receive updates and special offers." });
+      
+      // Send welcome email to new subscriber
+      if (resend) {
+        try {
+          await resend.emails.send({
+            from: "Car Doctors Collision Center <noreply@cardoctorsmargate.com>",
+            to: parsed.data.email,
+            subject: "Welcome to the Car Doctors Family!",
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <div style="background-color: #C41E3A; padding: 20px; text-align: center;">
+                  <h1 style="color: white; margin: 0;">Car Doctors Collision Center</h1>
+                </div>
+                <div style="padding: 30px; background-color: #f9f9f9;">
+                  <h2 style="color: #1a365d;">Welcome to the Family!</h2>
+                  <p style="color: #333; font-size: 16px; line-height: 1.6;">
+                    Thank you for joining the Car Doctors Collision Center newsletter!
+                  </p>
+                  <p style="color: #333; font-size: 16px; line-height: 1.6;">
+                    Here's what you can expect from us:
+                  </p>
+                  <ul style="color: #333; font-size: 16px; line-height: 1.8;">
+                    <li><strong>Exclusive offers</strong> – Special discounts just for subscribers</li>
+                    <li><strong>Car care tips</strong> – Simple ways to keep your vehicle looking great</li>
+                    <li><strong>Seasonal reminders</strong> – Important maintenance tips for Florida weather</li>
+                    <li><strong>News & updates</strong> – What's happening at the shop</li>
+                  </ul>
+                  <p style="color: #333; font-size: 16px; line-height: 1.6;">
+                    We won't spam you – just helpful info and occasional deals.
+                  </p>
+                  <p style="color: #333; font-size: 16px; line-height: 1.6;">
+                    Thanks for being part of our community!
+                  </p>
+                </div>
+                <div style="background-color: #1a365d; padding: 20px; text-align: center;">
+                  <p style="color: white; margin: 0 0 10px 0; font-weight: bold;">Car Doctors Collision Center</p>
+                  <p style="color: #ccc; margin: 0; font-size: 14px;">(954) 907-2869</p>
+                  <p style="color: #ccc; margin: 5px 0 0 0; font-size: 14px;">204 Margate Court, Margate, FL 33063</p>
+                </div>
+              </div>
+            `,
+          });
+          console.log("Welcome email sent to:", parsed.data.email);
+        } catch (emailError) {
+          console.error("Failed to send welcome email:", emailError);
+        }
+      }
+      
+      res.status(201).json({ message: "Thanks for subscribing! Check your inbox for a welcome email." });
     } catch (error: any) {
       if (error.code === '23505') {
         return res.status(400).json({ message: "This email is already subscribed!" });
