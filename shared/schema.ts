@@ -61,6 +61,7 @@ export type GalleryItem = typeof galleryItems.$inferSelect;
 export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
+  phone: text("phone"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

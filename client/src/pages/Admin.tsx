@@ -266,8 +266,8 @@ function SubscribersManager({ token }: { token: string }) {
 
   const exportCSV = () => {
     if (!subscribers?.length) return;
-    const csv = "Email,Subscribed Date\n" + subscribers.map(s => 
-      `${s.email},${s.createdAt ? new Date(s.createdAt).toLocaleDateString() : "N/A"}`
+    const csv = "Email,Phone,Subscribed Date\n" + subscribers.map(s => 
+      `${s.email},${s.phone || ""},${s.createdAt ? new Date(s.createdAt).toLocaleDateString() : "N/A"}`
     ).join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -313,9 +313,17 @@ function SubscribersManager({ token }: { token: string }) {
             <div className="divide-y">
               {subscribers.map((subscriber) => (
                 <div key={subscriber.id} className="flex flex-wrap justify-between items-center gap-2 p-4" data-testid={`row-subscriber-${subscriber.id}`}>
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-muted-foreground" />
-                    <span>{subscriber.email}</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                    <div className="flex items-center gap-2">
+                      <Mail className="h-4 w-4 text-muted-foreground" />
+                      <span>{subscriber.email}</span>
+                    </div>
+                    {subscriber.phone && (
+                      <div className="flex items-center gap-2">
+                        <Phone className="h-4 w-4 text-muted-foreground" />
+                        <span className="text-muted-foreground">{subscriber.phone}</span>
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-sm text-muted-foreground">
