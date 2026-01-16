@@ -251,7 +251,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
                 <div style="background-color: #C41E3A; padding: 20px; text-align: center;">
-                  <h1 style="color: white; margin: 0;">Car Doctors Collision Center</h1>
+                  <img src="https://cardoctorsmargate.com/attached_assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png" alt="Car Doctors Collision Center" style="max-height: 80px; width: auto;" />
                 </div>
                 <div style="padding: 30px; background-color: #f9f9f9;">
                   <h2 style="color: #1a365d;">Welcome to the Family!</h2>
