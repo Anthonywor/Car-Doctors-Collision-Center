@@ -63,8 +63,8 @@ export default function NewsletterBar() {
             <>
               <div className="flex items-center gap-2 text-sm">
                 <Mail className="h-4 w-4 text-primary" />
-                <span className="hidden sm:inline">Get exclusive offers & updates:</span>
-                <span className="sm:hidden">Get offers:</span>
+                <span className="hidden sm:inline">Join our newsletter for exclusive offers & updates:</span>
+                <span className="sm:hidden">Newsletter:</span>
               </div>
               <form onSubmit={handleSubmit} className="flex gap-2">
                 <Input
