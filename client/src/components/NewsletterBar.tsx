@@ -73,7 +73,7 @@ export default function NewsletterBar() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="h-10 w-56 text-sm bg-white text-foreground"
+                  className="h-10 w-56 text-sm bg-white text-foreground text-center placeholder:text-center sm:text-left sm:placeholder:text-left"
                   data-testid="input-newsletter-bar-email"
                 />
                 <Button
