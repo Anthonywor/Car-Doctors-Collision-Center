@@ -6,6 +6,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
 import ContactSection from "@/components/ContactSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import NewsletterBar from "@/components/NewsletterBar";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <NewsletterBar />
         <WhyChooseUs />
         <Services />
         <Testimonials />
