@@ -1,49 +1,52 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Wrench, Paintbrush, Hammer, FileText, Sparkles, Settings } from "lucide-react";
-
-const services = [
-  {
-    icon: Wrench,
-    title: "Collision Repair",
-    description: "Complete collision repair services using state-of-the-art equipment and certified techniques to restore your vehicle to pre-accident condition."
-  },
-  {
-    icon: Paintbrush,
-    title: "Auto Painting",
-    description: "Expert color matching and professional paint application in our climate-controlled booth for a flawless, factory-quality finish."
-  },
-  {
-    icon: Hammer,
-    title: "Paintless Dent Removal",
-    description: "Quick and affordable dent repair that preserves your original paint, perfect for hail damage and minor dents."
-  },
-  {
-    icon: Settings,
-    title: "Frame Straightening",
-    description: "Precision frame and unibody repair using computerized measuring systems to ensure proper alignment and safety."
-  },
-  {
-    icon: FileText,
-    title: "Insurance Claims",
-    description: "We work directly with all major insurance companies to streamline your claim process and minimize your out-of-pocket costs."
-  },
-  {
-    icon: Sparkles,
-    title: "Detailing Services",
-    description: "Professional interior and exterior detailing to make your vehicle look showroom-new after repairs are complete."
-  }
-];
+import { useLanguage } from "@/lib/language-context";
 
 export default function Services() {
+  const { t } = useLanguage();
+  
+  const services = [
+    {
+      icon: Wrench,
+      title: t.services.collisionRepair,
+      description: t.services.collisionRepairDesc
+    },
+    {
+      icon: Paintbrush,
+      title: t.services.autoPainting,
+      description: t.services.autoPaintingDesc
+    },
+    {
+      icon: Hammer,
+      title: t.services.dentRemoval,
+      description: t.services.dentRemovalDesc
+    },
+    {
+      icon: Settings,
+      title: t.services.frameRepair,
+      description: t.services.frameRepairDesc
+    },
+    {
+      icon: FileText,
+      title: t.whyChooseUs.insurance,
+      description: t.whyChooseUs.insuranceDesc
+    },
+    {
+      icon: Sparkles,
+      title: t.services.detailing,
+      description: t.services.detailingDesc
+    }
+  ];
+
   return (
     <section id="services" className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-foreground mb-4" data-testid="text-services-title">
-            Our Services
+            {t.services.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-services-subtitle">
-            Comprehensive auto body repair solutions backed by certified technicians and lifetime warranty
+            {t.services.subtitle}
           </p>
         </div>
 

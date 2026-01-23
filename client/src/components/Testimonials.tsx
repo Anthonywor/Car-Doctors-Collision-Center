@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
 import { SiGoogle } from "react-icons/si";
+import { useLanguage } from "@/lib/language-context";
 
 const testimonials = [
   {
@@ -39,12 +40,14 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const { t, language } = useLanguage();
+  
   return (
     <section className="py-20 bg-muted/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-foreground mb-4" data-testid="text-testimonials-title">
-            What Our Customers Say
+            {t.testimonials.title}
           </h2>
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="flex">
@@ -53,7 +56,7 @@ export default function Testimonials() {
               ))}
             </div>
             <span className="text-lg font-semibold">5.0</span>
-            <span className="text-muted-foreground">on Google</span>
+            <span className="text-muted-foreground">{language === "es" ? "en Google" : "on Google"}</span>
           </div>
           <a
             href="https://www.google.com/search?q=Car+Doctors+Collision+Center+Margate+FL+reviews"
@@ -63,7 +66,7 @@ export default function Testimonials() {
             data-testid="link-google-reviews"
           >
             <SiGoogle className="w-4 h-4" />
-            See all reviews on Google
+            {language === "es" ? "Ver todas las reseñas en Google" : "See all reviews on Google"}
           </a>
         </div>
 

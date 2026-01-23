@@ -1,8 +1,11 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function Footer() {
+  const { t } = useLanguage();
+  
   return (
     <footer className="bg-card border-t">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -10,7 +13,7 @@ export default function Footer() {
           <div>
             <h3 className="font-heading font-bold text-lg mb-4">Car Doctors Collision Center</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Professional auto body repair and collision services with over 20 years of excellence.
+              {t.footer.description}
             </p>
             <div className="flex gap-3">
               <a 
@@ -41,33 +44,33 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-semibold mb-4">{t.footer.quickLinks}</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="#services" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-services">
-                  Services
+                  {t.nav.services}
                 </a>
               </li>
               <li>
                 <a href="#gallery" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-gallery">
-                  Gallery
+                  {t.gallery.title}
                 </a>
               </li>
               <li>
                 <a href="/about" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-about">
-                  About Us
+                  {t.nav.about}
                 </a>
               </li>
               <li>
                 <a href="#contact" className="text-muted-foreground hover:text-foreground hover-elevate px-1 py-0.5 rounded-sm inline-block" data-testid="link-footer-contact">
-                  Contact
+                  {t.nav.contact}
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Contact Us</h4>
+            <h4 className="font-semibold mb-4">{t.footer.contactInfo}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground" data-testid="link-footer-address">
@@ -91,19 +94,19 @@ export default function Footer() {
         <div className="pt-8 border-t space-y-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-              © {new Date().getFullYear()} Car Doctors Collision Center. All rights reserved. | Licensed & Insured
+              © {new Date().getFullYear()} Car Doctors Collision Center. {t.footer.allRights}
             </p>
             <div className="flex gap-4 text-sm">
               <a href="/privacy" className="text-muted-foreground hover:text-foreground" data-testid="link-privacy">
-                Privacy Policy
+                {t.footer.privacy}
               </a>
               <a href="/accessibility" className="text-muted-foreground hover:text-foreground" data-testid="link-accessibility">
-                Accessibility
+                {t.footer.accessibility}
               </a>
             </div>
           </div>
           <p className="text-center text-xs text-muted-foreground">
-            Website by{" "}
+            {t.footer.madeBy}{" "}
             <a 
               href="https://www.brandgenmarketing.com" 
               target="_blank" 

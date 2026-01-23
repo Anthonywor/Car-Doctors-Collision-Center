@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Mail, CheckCircle, X } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
 
 export default function NewsletterBar() {
   const [email, setEmail] = useState("");
@@ -11,6 +12,7 @@ export default function NewsletterBar() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const subscribeMutation = useMutation({
     mutationFn: async (data: { email: string; phone?: string }) => {
@@ -25,19 +27,19 @@ export default function NewsletterBar() {
       }
       return result;
     },
-    onSuccess: (data) => {
+    onSuccess: () => {
       setIsSubscribed(true);
       setEmail("");
       setPhone("");
       toast({
-        title: "Subscribed!",
-        description: data.message,
+        title: t.newsletter.subscribed,
+        description: t.newsletter.checkInbox,
       });
     },
-    onError: (error: Error) => {
+    onError: () => {
       toast({
-        title: "Error",
-        description: error.message,
+        title: t.contact.errorTitle,
+        description: t.contact.errorMessage,
         variant: "destructive",
       });
     },
@@ -62,20 +64,20 @@ export default function NewsletterBar() {
           {isSubscribed ? (
             <div className="flex items-center gap-2 text-base text-primary-foreground font-medium">
               <CheckCircle className="h-5 w-5" />
-              <span>You're subscribed!</span>
+              <span>{t.newsletter.subscribed}</span>
             </div>
           ) : (
             <>
               <div className="flex items-center gap-2 text-primary-foreground">
                 <Mail className="h-5 w-5" />
-                <span className="hidden sm:inline font-medium text-base">Get exclusive offers via email & text:</span>
-                <span className="sm:hidden font-medium">Get offers:</span>
+                <span className="hidden sm:inline font-medium text-base">{t.newsletter.getExclusive}</span>
+                <span className="sm:hidden font-medium">{t.newsletter.getOffers}</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <form onSubmit={handleSubmit} className="flex flex-wrap justify-center gap-2">
                   <Input
                     type="email"
-                    placeholder="Your email"
+                    placeholder={t.newsletter.emailPlaceholder}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -84,7 +86,7 @@ export default function NewsletterBar() {
                   />
                   <Input
                     type="tel"
-                    placeholder="Phone (optional)"
+                    placeholder={t.newsletter.phoneOptional}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="h-10 w-36 sm:w-40 text-sm bg-white text-foreground text-center placeholder:text-center sm:text-left sm:placeholder:text-left"
@@ -99,7 +101,7 @@ export default function NewsletterBar() {
                     {subscribeMutation.isPending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      "Subscribe"
+                      t.newsletter.subscribe
                     )}
                   </Button>
                 </form>
@@ -113,7 +115,7 @@ export default function NewsletterBar() {
                 </button>
               </div>
               <p className="text-xs text-primary-foreground/70 text-center">
-                By signing up, you agree to receive marketing emails & SMS. Msg rates may apply.
+                {t.newsletter.consent}
               </p>
             </>
           )}

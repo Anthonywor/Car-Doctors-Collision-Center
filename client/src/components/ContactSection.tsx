@@ -11,11 +11,13 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
+import { useLanguage } from "@/lib/language-context";
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function ContactSection() {
   const { toast } = useToast();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -45,8 +47,8 @@ export default function ContactSection() {
         label: "Contact Form"
       });
       toast({
-        title: "Request Sent!",
-        description: "We'll contact you within 2 hours to discuss your repair needs.",
+        title: t.contact.successTitle,
+        description: t.contact.successMessage,
       });
       setFormData({
         name: "",
@@ -60,8 +62,8 @@ export default function ContactSection() {
     },
     onError: () => {
       toast({
-        title: "Error",
-        description: "Failed to submit your request. Please try again or call us directly.",
+        title: t.contact.errorTitle,
+        description: t.contact.errorMessage,
         variant: "destructive",
       });
     }
@@ -77,23 +79,23 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-foreground mb-4" data-testid="text-contact-title">
-            Get Your Free Estimate
+            {t.contact.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-contact-subtitle">
-            Fill out the form below and we'll get back to you within 2 hours
+            {t.contact.subtitle}
           </p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
           <Card className="lg:col-span-2">
             <CardHeader>
-              <CardTitle>Request an Estimate</CardTitle>
+              <CardTitle>{language === "es" ? "Solicitar Cotización" : "Request an Estimate"}</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
+                    <Label htmlFor="name">{t.contact.name}</Label>
                     <Input
                       id="name"
                       value={formData.name}
@@ -105,7 +107,7 @@ export default function ContactSection() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t.contact.email}</Label>
                     <Input
                       id="email"
                       type="email"
@@ -121,7 +123,7 @@ export default function ContactSection() {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
+                    <Label htmlFor="phone">{t.contact.phone}</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -134,7 +136,7 @@ export default function ContactSection() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="vehicle">Vehicle (Year/Make/Model)</Label>
+                    <Label htmlFor="vehicle">{language === "es" ? "Vehículo (Año/Marca/Modelo)" : "Vehicle (Year/Make/Model)"}</Label>
                     <Input
                       id="vehicle"
                       value={formData.vehicle}
@@ -148,33 +150,33 @@ export default function ContactSection() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="service">Service Needed</Label>
+                  <Label htmlFor="service">{language === "es" ? "Servicio Necesario" : "Service Needed"}</Label>
                   <Select 
                     value={formData.service} 
                     onValueChange={(value) => setFormData({ ...formData, service: value })}
                     disabled={submitMutation.isPending}
                   >
                     <SelectTrigger id="service" data-testid="select-service">
-                      <SelectValue placeholder="Select a service" />
+                      <SelectValue placeholder={language === "es" ? "Seleccione un servicio" : "Select a service"} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="collision">Collision Repair</SelectItem>
-                      <SelectItem value="painting">Auto Painting</SelectItem>
-                      <SelectItem value="dent">Paintless Dent Removal</SelectItem>
-                      <SelectItem value="frame">Frame Straightening</SelectItem>
-                      <SelectItem value="insurance">Insurance Claim</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
+                      <SelectItem value="collision">{t.services.collisionRepair}</SelectItem>
+                      <SelectItem value="painting">{t.services.autoPainting}</SelectItem>
+                      <SelectItem value="dent">{t.services.dentRemoval}</SelectItem>
+                      <SelectItem value="frame">{t.services.frameRepair}</SelectItem>
+                      <SelectItem value="insurance">{t.whyChooseUs.insurance}</SelectItem>
+                      <SelectItem value="other">{language === "es" ? "Otro" : "Other"}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message">Damage Description</Label>
+                  <Label htmlFor="message">{language === "es" ? "Descripción del Daño" : "Damage Description"}</Label>
                   <Textarea
                     id="message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Please describe the damage to your vehicle..."
+                    placeholder={language === "es" ? "Por favor describa el daño a su vehículo..." : "Please describe the damage to your vehicle..."}
                     rows={4}
                     required
                     disabled={submitMutation.isPending}
@@ -183,7 +185,7 @@ export default function ContactSection() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Photos of Damage (Optional)</Label>
+                  <Label>{t.contact.uploadPhotos}</Label>
                   <PhotoUploader
                     maxFiles={5}
                     onImagesChange={setUploadedImages}
@@ -202,10 +204,10 @@ export default function ContactSection() {
                   {submitMutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Sending...
+                      {t.contact.sending}
                     </>
                   ) : (
-                    "Request Free Estimate"
+                    language === "es" ? "Solicitar Cotización Gratis" : "Request Free Estimate"
                   )}
                 </Button>
               </form>
@@ -215,13 +217,13 @@ export default function ContactSection() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Contact Information</CardTitle>
+                <CardTitle className="text-lg">{t.footer.contactInfo}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex gap-3">
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-sm">Address</p>
+                    <p className="font-semibold text-sm">{t.common.address}</p>
                     <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline" data-testid="link-address">
                       204 Margate Court<br />
                       Margate, FL 33063
@@ -232,7 +234,7 @@ export default function ContactSection() {
                 <div className="flex gap-3">
                   <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-sm">Phone</p>
+                    <p className="font-semibold text-sm">{t.common.phone}</p>
                     <a href="tel:954-907-2869" className="text-sm text-primary hover:underline" data-testid="text-phone">
                       (954) 907-2869
                     </a>
@@ -242,7 +244,7 @@ export default function ContactSection() {
                 <div className="flex gap-3">
                   <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-sm">Email</p>
+                    <p className="font-semibold text-sm">{t.common.email}</p>
                     <a href="mailto:cardoctorscc@gmail.com" className="text-sm text-primary hover:underline" data-testid="text-email">
                       cardoctorscc@gmail.com
                     </a>
@@ -252,11 +254,11 @@ export default function ContactSection() {
                 <div className="flex gap-3">
                   <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-sm">Business Hours</p>
+                    <p className="font-semibold text-sm">{t.footer.hours}</p>
                     <div className="text-sm text-muted-foreground" data-testid="text-hours">
-                      <p>Mon-Fri: 8:00 AM - 5:00 PM</p>
-                      <p>Saturday: 9:00 AM - 1:00 PM</p>
-                      <p>Sunday: Closed</p>
+                      <p>{t.footer.hoursWeekday}</p>
+                      <p>{t.footer.hoursSaturday}</p>
+                      <p>{t.footer.hoursSunday}</p>
                     </div>
                   </div>
                 </div>
@@ -265,11 +267,11 @@ export default function ContactSection() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">We Accept</CardTitle>
+                <CardTitle className="text-lg">{language === "es" ? "Aceptamos" : "We Accept"}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-3">
-                  We work with all major insurance providers
+                  {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <span className="text-xs px-3 py-1 bg-muted rounded-full">State Farm</span>
@@ -283,7 +285,7 @@ export default function ContactSection() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Find Us</CardTitle>
+                <CardTitle className="text-lg">{language === "es" ? "Encuéntrenos" : "Find Us"}</CardTitle>
               </CardHeader>
               <CardContent className="p-0 overflow-hidden rounded-b-lg">
                 <iframe

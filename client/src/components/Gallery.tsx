@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/language-context";
 
 const before2 = "/attached_assets/2018-Toyota-Camry-Collision-Repair_1764809855426.jpg";
 const after2 = "/attached_assets/2018-toyota-camry-collision-repair-margate-florida_1764810047822.jpg";
@@ -30,6 +31,7 @@ const galleryItems = [
 export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [showBefore, setShowBefore] = useState(true);
+  const { t } = useLanguage();
 
   const openLightbox = (index: number) => {
     setSelectedImage(index);
@@ -59,10 +61,10 @@ export default function Gallery() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-foreground mb-4" data-testid="text-gallery-title">
-            Before & After Gallery
+            {t.gallery.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-gallery-subtitle">
-            See the quality of our work through real customer transformations
+            {t.gallery.subtitle}
           </p>
         </div>
 
@@ -129,7 +131,7 @@ export default function Gallery() {
                     onClick={() => setShowBefore(true)}
                     data-testid="button-show-before"
                   >
-                    Before
+                    {t.gallery.before}
                   </Button>
                   <Button
                     variant={!showBefore ? "default" : "secondary"}
@@ -137,7 +139,7 @@ export default function Gallery() {
                     onClick={() => setShowBefore(false)}
                     data-testid="button-show-after"
                   >
-                    After
+                    {t.gallery.after}
                   </Button>
                 </div>
               </div>

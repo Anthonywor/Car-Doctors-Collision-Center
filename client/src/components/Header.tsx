@@ -3,12 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import logoImage from "@assets/C29FD969-40ED-4AEC-B830-CEAAE7E3B850_1766150828952.png";
+import LanguageToggle from "./LanguageToggle";
+import { useLanguage } from "@/lib/language-context";
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location, setLocation] = useLocation();
+  const { t } = useLanguage();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -68,26 +71,29 @@ export default function Header() {
           
           <nav className={`${isMenuOpen ? 'flex absolute top-24 left-0 right-0 bg-background border-b p-4 z-50' : 'hidden'} sm:flex sm:static sm:bg-transparent sm:border-0 sm:p-0 flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-1`} data-testid="nav-main">
             <Link href="/" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
-              Home
+              {t.nav.home}
             </Link>
             <Link href="/services" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
-              Services
+              {t.nav.services}
             </Link>
             <a href="/#gallery" onClick={(e) => scrollToSection(e, "gallery")} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-gallery">
-              Gallery
+              {t.gallery.title}
             </a>
             <Link href="/about" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
-              About
+              {t.nav.about}
             </Link>
             <Link href="/blog" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-blog">
-              Blog
+              {t.nav.blog}
             </Link>
             <Link href="/faq" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-faq">
-              FAQ
+              {t.nav.faq}
             </Link>
             <a href="/#contact" onClick={(e) => scrollToSection(e, "contact")} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
-              Contact
+              {t.nav.contact}
             </a>
+            <div className="sm:ml-2 sm:pl-2 sm:border-l border-border">
+              <LanguageToggle />
+            </div>
           </nav>
         </div>
         
