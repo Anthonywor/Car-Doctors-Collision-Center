@@ -64,10 +64,13 @@ export default function Header() {
             </div>
           </div>
           
-          <Button variant="ghost" className="sm:hidden flex items-center gap-2" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-toggle">
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            <span className="text-sm font-medium">Menu</span>
-          </Button>
+          <div className="flex items-center gap-2">
+            <LanguageToggle />
+            <Button variant="ghost" className="sm:hidden flex items-center gap-2" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-toggle">
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <span className="text-sm font-medium">Menu</span>
+            </Button>
+          </div>
           
           <nav className={`${isMenuOpen ? 'flex absolute top-24 left-0 right-0 bg-background border-b p-4 z-50' : 'hidden'} sm:flex sm:static sm:bg-transparent sm:border-0 sm:p-0 flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-1`} data-testid="nav-main">
             <Link href="/" onClick={() => { window.scrollTo(0, 0); closeMenu(); }} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
@@ -91,9 +94,6 @@ export default function Header() {
             <a href="/#contact" onClick={(e) => scrollToSection(e, "contact")} className="text-sm text-foreground hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
               {t.nav.contact}
             </a>
-            <div className="sm:ml-2 sm:pl-2 sm:border-l border-border">
-              <LanguageToggle />
-            </div>
           </nav>
         </div>
         
