@@ -2,45 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
 import { SiGoogle } from "react-icons/si";
 import { useLanguage } from "@/lib/language-context";
-
-const testimonials = [
-  {
-    name: "Edward Bryant",
-    rating: 5,
-    text: "Chris has been repairing my personal and business vehicles for over 10 years. He is always fair and generous with his estimates. His work is excellent and his attention to detail is very sharp. He has my business for life!",
-  },
-  {
-    name: "Christopher Ramdath",
-    rating: 5,
-    text: "The owner of this shop, Chris, is definitely one of the most caring, honest and hard working individuals I have ever met. Chris not only ensured to getting my car fixed in an amazingly quick period, but was open and honest about the cost. He made me feel as if I was his own family and his customer service skills is extraordinary. I would recommend this shop to anyone!",
-  },
-  {
-    name: "Richard R.",
-    rating: 5,
-    text: "I have used Chris at Car Doctors several times to repair my car and my kid's car. He is absolutely fantastic. He does an amazing job; he does it quick, and he does it at really fair price. I had taken my car to AutoNation collision center first for an estimate, and Chris did the repairs for almost half the price. I will definitely use him again.",
-    isLocalGuide: true,
-  },
-  {
-    name: "Larry Moonilal",
-    rating: 5,
-    text: "Chris went above and beyond on my repair, highly recommend.",
-    isLocalGuide: true,
-  },
-  {
-    name: "Dorian Mathis",
-    rating: 5,
-    text: "I am a repeat customer and I will never take my vehicles to anyone else. The level of professionalism and attention to detail is amazing. Chris has open lines of communication and treats you like family. Thank you again Chris!!!",
-  },
-  {
-    name: "Erika Leiba",
-    rating: 5,
-    text: "I'm surprised to not see more reviews for this company because they truly deserve them. I brought my brand new Genesis G70, 2026 in after it was scratched by another vehicle while parked. Since the color is Silver with a shimmer finish, I wasn't sure if the paint match would be exact. But Chris and his team exceeded my expectations! The repair came out beautiful and the color match is flawless and literally no difference at all. I'm so pleased with the results. Thank you Chris and everyone at the shop!",
-    isLocalGuide: true,
-  },
-];
+import { testimonialsData } from "@/lib/translations";
 
 export default function Testimonials() {
   const { t, language } = useLanguage();
+  const testimonials = testimonialsData[language];
   
   return (
     <section className="py-20 bg-muted/30">
@@ -91,7 +57,7 @@ export default function Testimonials() {
                   <div>
                     <p className="font-semibold text-sm" data-testid={`text-reviewer-${index}`}>{testimonial.name}</p>
                     {testimonial.isLocalGuide && (
-                      <p className="text-xs text-muted-foreground">Local Guide</p>
+                      <p className="text-xs text-muted-foreground">{language === "es" ? "Guía Local" : "Local Guide"}</p>
                     )}
                   </div>
                 </div>
