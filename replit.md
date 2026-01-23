@@ -35,7 +35,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 5. **Admin Panel**: Password-protected at `/admin` for managing content with photo previews
 6. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
 7. **Google Analytics 4**: Tracks page views and form submissions for monthly client reporting (Measurement ID: G-SV1FPXVJ1L)
-8. **Bilingual Support (English/Spanish)**: Language toggle in header, translations for all main homepage sections
+8. **Bilingual Support (English/Spanish)**: Complete website translation - all pages switch between English and Spanish
 9. **Newsletter Signup**: Collects email and phone numbers for marketing campaigns (Brevo/SMS integration pending)
 
 ## Environment Variables
@@ -46,8 +46,9 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
-- January 2026: Added bilingual support (English/Español) with language toggle in header
-- January 2026: Created comprehensive Spanish translations for all main homepage sections
+- January 2026: Complete bilingual support - ALL pages now fully translated (FAQ, About, Services, Blog, Privacy, Accessibility)
+- January 2026: Spanish translations for all 6 Google customer testimonials/reviews
+- January 2026: Language toggle always visible in header next to menu button
 - January 2026: Language preference persisted in localStorage for returning visitors
 - December 2024: Added BrandGen Marketing & Media Group agency credit in footer with link to brandgenmarketing.com
 - December 2024: Added customer testimonials section with 5 five-star Google reviews (5.0 rating)
@@ -62,10 +63,18 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 
 ## Bilingual System
 - **Language Context**: `client/src/lib/language-context.tsx` - React Context provider with localStorage persistence
-- **Translations**: `client/src/lib/translations.ts` - English and Spanish translation objects
-- **Language Toggle**: `client/src/components/LanguageToggle.tsx` - Dropdown selector with globe icon
-- **Translated Components**: Hero, Services, Gallery, WhyChooseUs, Testimonials, ContactSection, NewsletterSignup, NewsletterBar, Footer, Header navigation
-- **English-only Pages**: FAQ, About, Blog articles (custom content not yet translated)
+- **Translations**: `client/src/lib/translations.ts` - English and Spanish translation objects with extended content:
+  - `translations` - Core UI strings for both languages
+  - `faqContent` - All 12 FAQ questions/answers in both languages
+  - `privacyContent` - Complete Privacy Policy in both languages
+  - `accessibilityContent` - Complete Accessibility Statement in both languages
+  - `servicesPageContent` - All 7 services with descriptions/features in both languages
+  - `blogPageContent` - Blog UI and all 6 post titles/excerpts in both languages
+  - `aboutPageContent` - Owner story, family business, promise sections in both languages
+  - `testimonialsData` - All 6 Google customer reviews translated to Spanish
+- **Language Toggle**: `client/src/components/LanguageToggle.tsx` - Always visible dropdown in header with globe icon
+- **Fully Translated Pages**: Homepage (all sections), FAQ, About, Services, Blog, Privacy Policy, Accessibility Statement, Testimonials
+- **Not Translated**: Company logo "Car Doctors Collision Center", individual blog article content
 
 ## Design Preferences
 - Industrial-modern aesthetic
