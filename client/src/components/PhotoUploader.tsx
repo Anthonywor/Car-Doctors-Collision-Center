@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Camera, X, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/lib/language-context";
 
 interface PhotoUploaderProps {
   maxFiles?: number;
@@ -18,6 +19,7 @@ export function PhotoUploader({
   disabled = false,
   uploadedImages = [],
 }: PhotoUploaderProps) {
+  const { language } = useLanguage();
   const [images, setImages] = useState<string[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -168,16 +170,21 @@ export function PhotoUploader({
           {uploading ? (
             <>
               <Loader2 className="h-8 w-8 text-primary animate-spin" />
-              <span className="text-sm font-medium">Uploading photos...</span>
+              <span className="text-sm font-medium">
+                {language === "es" ? "Subiendo fotos..." : "Uploading photos..."}
+              </span>
             </>
           ) : (
             <>
               <Camera className="h-8 w-8 text-muted-foreground" />
               <span className="text-sm font-medium">
-                Click to upload photos of the damage
+                {language === "es" ? "Haga clic para subir fotos del daño" : "Click to upload photos of the damage"}
               </span>
               <span className="text-xs text-muted-foreground">
-                {images.length}/{maxFiles} photos added (max 8MB each)
+                {language === "es" 
+                  ? `${images.length}/${maxFiles} fotos añadidas (máx 8MB cada una)`
+                  : `${images.length}/${maxFiles} photos added (max 8MB each)`
+                }
               </span>
             </>
           )}
