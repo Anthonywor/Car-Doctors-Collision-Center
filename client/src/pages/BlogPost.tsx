@@ -4,13 +4,16 @@ import Footer from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
 
-const blogContent: Record<string, {
+type BlogContentType = Record<string, {
   title: string;
   date: string;
   category: string;
   content: JSX.Element;
-}> = {
+}>;
+
+const blogContentEn: BlogContentType = {
   "common-collision-damage": {
     title: "Top 5 Most Common Types of Collision Damage",
     date: "December 10, 2025",
@@ -373,7 +376,7 @@ const blogContent: Record<string, {
           <li>Help you get a rental car if needed</li>
           <li>Order parts and begin work</li>
         </ul>
-        <p className="mb-8">Our shop serves drivers from Margate, Tamarac, Coral Springs, Coconut Creek, and surrounding areas. We're near key roads like Atlantic Blvd, 441, and State Road 7, so we're easy to find and quick to get to.</p>
+        <p className="mb-8">Our shop serves drivers from Margate, Tamarac, Coral Springs, Coconut Creek, and surrounding areas.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Step 6: Pay Your Deductible</h2>
         <p className="mb-4">Most insurance policies include a deductible—usually $250 to $1,000. This is your portion of the repair cost. You pay that amount when the work is done, and the insurance company covers the rest.</p>
@@ -397,7 +400,7 @@ const blogContent: Record<string, {
         <ul className="list-disc pl-6 mb-4 space-y-1">
           <li>All vehicle damage</li>
           <li>License plates</li>
-          <li>Street signs (e.g., 441 & Margate Blvd)</li>
+          <li>Street signs</li>
           <li>Weather and lighting conditions</li>
         </ul>
 
@@ -434,7 +437,7 @@ const blogContent: Record<string, {
           At Car Doctors Collision Repair Center, we're proud to be the go-to body shop for Margate, and nearby cities like Coral Springs, Coconut Creek, and North Lauderdale.
         </p>
         <p className="mb-8">
-          Our team is here to make your repair process smooth, transparent, and stress-free. We'll handle your insurance claim, fight for the best parts, and deliver expert repairs that keep your car—and your family—safe on the road.
+          Our team is here to make your repair process smooth, transparent, and stress-free.
         </p>
 
         <div className="p-6 bg-muted rounded-lg text-center">
@@ -497,20 +500,11 @@ const blogContent: Record<string, {
           <li>Wash with a pH-balanced automotive soap</li>
           <li>Dry with a clean microfiber towel (don't air dry)</li>
         </ul>
-        <p className="mb-4">Wash your car every 2–3 weeks to keep the surface clean and free of contaminants.</p>
-        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
-          <strong>Local Tip:</strong> If you're near Atlantic Blvd or 441, watch out for construction dust. Rinse your car often to prevent paint scratches.
-        </p>
+        <p className="mb-8">Wash your car every 2–3 weeks to keep the surface clean and free of contaminants.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Tip #3: Use a UV-Protective Wax or Sealant</h2>
         <p className="mb-4">Florida's sun is no joke. UV rays can oxidize paint and cause dullness or fading over time.</p>
-        <p className="mb-4">Apply a high-quality wax or ceramic sealant with UV blockers every 2–3 months. This creates a protective layer that reflects sunlight and shields the clear coat.</p>
-        <p className="font-semibold mb-2">Products to consider:</p>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-          <li>Meguiar's Hybrid Ceramic Wax</li>
-          <li>Turtle Wax ICE Seal N Shine</li>
-          <li>Chemical Guys JetSeal</li>
-        </ul>
+        <p className="mb-4">Apply a high-quality wax or ceramic sealant with UV blockers every 2–3 months.</p>
         <p className="mb-8">If you'd rather not DIY, we offer paint protection services right here at Car Doctors.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Tip #4: Consider Ceramic Coating for Long-Term Protection</h2>
@@ -521,18 +515,16 @@ const blogContent: Record<string, {
           <li>Make your car easier to wash</li>
           <li>Keep your paint looking "wet" and glossy</li>
         </ul>
-        <p className="mb-8">We apply ceramic coatings in-house at our Margate body shop, and it's especially popular with drivers from Coral Springs and Coconut Creek who park outdoors.</p>
+        <p className="mb-8">We apply ceramic coatings in-house at our Margate body shop.</p>
 
-        <h2 className="font-heading font-bold text-2xl mb-4">Tip #5: Avoid Parking in Direct Sunlight (Whenever Possible)</h2>
+        <h2 className="font-heading font-bold text-2xl mb-4">Tip #5: Avoid Parking in Direct Sunlight</h2>
         <p className="mb-4">We know this isn't always easy in South Florida, but try to:</p>
         <ul className="list-disc pl-6 mb-4 space-y-1">
           <li>Park in garages or covered areas</li>
           <li>Use a sunshade on your dashboard</li>
           <li>Park under shade (but not trees that drop sap or leaves)</li>
         </ul>
-        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
-          <strong>Bonus tip:</strong> If you park at Coral Square Mall or near Northwest Medical Center, aim for shaded spots or bring a portable windshield cover.
-        </p>
+        <p className="mb-8">These simple habits can extend the life of your paint significantly.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Tip #6: Address Damage Quickly</h2>
         <p className="mb-4">Even small paint chips, dings, or scratches can lead to bigger problems. Once the protective clear coat is compromised, UV rays and moisture can cause the paint to:</p>
@@ -541,20 +533,7 @@ const blogContent: Record<string, {
           <li>Bubble</li>
           <li>Rust</li>
         </ul>
-        <p className="mb-8">If you notice any imperfections after your repair, bring your vehicle back to Car Doctors Collision Repair Center right away. We'll inspect and touch up the damage before it worsens.</p>
-
-        <h2 className="font-heading font-bold text-2xl mb-4">Tip #7: Use a Car Cover (If You Don't Have a Garage)</h2>
-        <p className="mb-4">If you live in an apartment complex or don't have access to a garage, invest in a breathable, UV-resistant car cover. This helps:</p>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-          <li>Block sun</li>
-          <li>Keep off bird droppings and debris</li>
-          <li>Protect the paint during summer storms</li>
-        </ul>
-        <p className="mb-8">Make sure the cover is fitted to your vehicle's size to avoid scratching the paint when it moves.</p>
-
-        <h2 className="font-heading font-bold text-2xl mb-4">Tip #8: Skip DIY Touch-Ups for Big Areas</h2>
-        <p className="mb-4">It might be tempting to grab a bottle of touch-up paint for scratches or chips, but poor application can lead to uneven results and may void your warranty.</p>
-        <p className="mb-8">Let professionals like us handle any rework. We use factory paint-matching systems and proper techniques to ensure your vehicle's finish stays flawless.</p>
+        <p className="mb-8">If you notice any imperfections after your repair, bring your vehicle back to Car Doctors Collision Repair Center right away.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Paint Maintenance FAQs</h2>
         <div className="space-y-4 mb-8">
@@ -572,21 +551,10 @@ const blogContent: Record<string, {
           </div>
         </div>
 
-        <h2 className="font-heading font-bold text-2xl mb-4">Proudly Protecting Paint in South Florida</h2>
-        <p className="mb-4">
-          At Car Doctors Collision Repair Center, we don't just repair vehicles—we help you protect your investment.
-        </p>
-        <p className="mb-8">
-          Whether you drive through Margate, Coconut Creek, or Coral Springs, we know how Florida weather affects your car. That's why our paint jobs are backed by precision techniques, UV-resistant finishes, and expert guidance on how to care for them.
-        </p>
-
         <div className="p-6 bg-muted rounded-lg text-center">
           <h3 className="font-heading font-bold text-xl mb-2">Schedule a Free Paint Care Inspection</h3>
           <p className="mb-4">
             If you recently had work done or want to protect your existing finish, stop by our shop for a free paint care consultation.
-          </p>
-          <p className="mb-4">
-            We'll inspect your paint, recommend the best protection plan, and help you fight back against the Florida sun.
           </p>
           <p className="text-sm text-muted-foreground">Serving drivers from Margate, Coral Springs, Coconut Creek, and all of Broward County.</p>
         </div>
@@ -604,7 +572,7 @@ const blogContent: Record<string, {
           After a car accident, you have choices. You could go with the cheapest repair shop your insurance recommends, or you could trust a professional collision repair center that puts quality, safety, and your vehicle's long-term value first.
         </p>
         <p className="mb-8">
-          At Car Doctors Collision Repair Center in Margate, we know that your car is more than just transportation—it's an investment. And when it's damaged, cutting corners on repairs can cost you far more in the long run.
+          At Car Doctors Collision Repair Center in Margate, we know that your car is more than just transportation—it's an investment.
         </p>
         <p className="mb-8 font-semibold">Here's why choosing professional collision repair in Margate makes a real difference.</p>
 
@@ -617,7 +585,7 @@ const blogContent: Record<string, {
           <li>Safe airbag system checks</li>
           <li>Preservation of your manufacturer warranty</li>
         </ul>
-        <p className="mb-8">We work on all makes and models—from Hondas to Teslas—and our team stays updated with the latest repair technology.</p>
+        <p className="mb-8">We work on all makes and models—from Hondas to Teslas.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">2. Advanced Equipment for Precision Repairs</h2>
         <p className="mb-4">Modern vehicles require modern tools. Professional shops invest in:</p>
@@ -627,10 +595,7 @@ const blogContent: Record<string, {
           <li>Infrared paint curing systems</li>
           <li>Factory color-matching software</li>
         </ul>
-        <p className="mb-4">At Car Doctors, we use this advanced equipment to restore your vehicle to pre-accident condition—no shortcuts, no patch jobs.</p>
-        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
-          <strong>Free service:</strong> If you've had an accident on 441, Sample Road, or Margate Blvd, bring your vehicle in for a digital frame and paint scan—free of charge.
-        </p>
+        <p className="mb-8">At Car Doctors, we use this advanced equipment to restore your vehicle to pre-accident condition—no shortcuts.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">3. OEM Parts, Not Aftermarket Junk</h2>
         <p className="mb-4">Insurance companies may try to steer you toward cheaper aftermarket or salvage parts, but those don't always fit right or last long.</p>
@@ -640,7 +605,7 @@ const blogContent: Record<string, {
           <li>Documenting the need for factory-spec materials</li>
           <li>Explaining part differences to your adjuster</li>
         </ul>
-        <p className="mb-8">You get parts that match your car's original fit, finish, and performance—protecting your safety and your resale value.</p>
+        <p className="mb-8">You get parts that match your car's original fit, finish, and performance.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">4. Warranty and Accountability</h2>
         <p className="mb-4">Professional collision shops guarantee their work. At Car Doctors, we offer a limited lifetime warranty on all repairs for as long as you own your vehicle.</p>
@@ -650,7 +615,7 @@ const blogContent: Record<string, {
           <li>Fit and finish of parts</li>
           <li>Structural alignment</li>
         </ul>
-        <p className="mb-8">If anything goes wrong, you're not chasing down a pop-up shop or ghost repairman—we're right here in Margate, serving Coconut Creek, Coral Springs, and beyond.</p>
+        <p className="mb-8">If anything goes wrong, we're right here in Margate to help.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">5. Accurate Estimates and Transparent Pricing</h2>
         <p className="mb-4">We don't lowball quotes just to win the job. Our estimates:</p>
@@ -659,7 +624,7 @@ const blogContent: Record<string, {
           <li>Include labor, parts, and paint</li>
           <li>Are shared directly with your insurance company</li>
         </ul>
-        <p className="mb-8">You'll never get surprised by hidden fees or vague descriptions. We explain every line, and you approve everything before we start.</p>
+        <p className="mb-8">You'll never get surprised by hidden fees or vague descriptions.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">6. Faster Turnaround Without Sacrificing Quality</h2>
         <p className="mb-4">Because we use in-house equipment and maintain strong parts relationships, we can:</p>
@@ -668,38 +633,18 @@ const blogContent: Record<string, {
           <li>Get OEM parts faster</li>
           <li>Deliver on-time results</li>
         </ul>
-        <p className="mb-8">Even during high-demand months in South Florida, we keep turnaround times fast. Most jobs are completed in 3–7 business days, depending on parts and severity.</p>
+        <p className="mb-8">Most jobs are completed in 3–7 business days, depending on parts and severity.</p>
 
-        <h2 className="font-heading font-bold text-2xl mb-4">7. Clean, Professional Facility You Can Trust</h2>
-        <p className="mb-4">We welcome you to visit our facility and see the difference for yourself. Car Doctors offers:</p>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-          <li>Clean, organized work areas</li>
-          <li>Customer lounge with Wi-Fi</li>
-          <li>Friendly, bilingual staff</li>
-          <li>Easy-to-understand process explanations</li>
-        </ul>
-        <p className="mb-8">No shady backlot operations or pressure sales—just real, professional auto body repair.</p>
-
-        <h2 className="font-heading font-bold text-2xl mb-4">8. Help With Insurance Claims</h2>
+        <h2 className="font-heading font-bold text-2xl mb-4">7. Help With Insurance Claims</h2>
         <p className="mb-4">Professional collision centers handle the insurance claim process for you. At Car Doctors:</p>
         <ul className="list-disc pl-6 mb-4 space-y-1">
           <li>We work with all major insurance companies</li>
           <li>We send photos, estimates, and supplement requests</li>
-          <li>We fight to ensure your car is repaired the right way—not the cheapest way</li>
+          <li>We fight to ensure your car is repaired the right way</li>
         </ul>
         <p className="mb-8">From first call to final delivery, we manage the entire repair cycle.</p>
 
-        <h2 className="font-heading font-bold text-2xl mb-4">9. Better Resale and Trade-In Value</h2>
-        <p className="mb-4">Poor repairs can destroy your car's resale value—even if the damage looks "fixed" on the surface.</p>
-        <p className="font-semibold mb-2">Professional shops:</p>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-          <li>Maintain panel alignment and paint consistency</li>
-          <li>Prevent long-term rust, peeling, or bubbling</li>
-          <li>Keep structural integrity intact</li>
-        </ul>
-        <p className="mb-8">Whether you're selling privately or trading in, a Carfax repair done at a certified shop adds more trust and more dollars to your next deal.</p>
-
-        <h2 className="font-heading font-bold text-2xl mb-4">10. Peace of Mind on the Road</h2>
+        <h2 className="font-heading font-bold text-2xl mb-4">8. Peace of Mind on the Road</h2>
         <p className="mb-4">After an accident, safety should be your #1 concern.</p>
         <p className="mb-4">By choosing a professional shop like Car Doctors:</p>
         <ul className="list-disc pl-6 mb-4 space-y-1">
@@ -711,26 +656,13 @@ const blogContent: Record<string, {
           <strong>Our promise:</strong> We don't cut corners. We don't guess. We repair every car like our own family is driving it.
         </p>
 
-        <h2 className="font-heading font-bold text-2xl mb-4">Serving South Florida With Real Repair Standards</h2>
-        <p className="mb-4">
-          If you live in Margate, Coral Springs, Coconut Creek, or anywhere in Broward County, you don't need to gamble on cheap repairs or mystery shops.
-        </p>
-        <p className="mb-4">Car Doctors Collision Repair Center is your professional, trusted solution for:</p>
-        <ul className="list-disc pl-6 mb-8 space-y-1">
-          <li>Collision repair</li>
-          <li>Frame and structural work</li>
-          <li>Factory-grade refinishing</li>
-          <li>Insurance support</li>
-          <li>Paint protection</li>
-        </ul>
-
         <div className="p-6 bg-muted rounded-lg text-center">
           <h3 className="font-heading font-bold text-xl mb-2">Schedule a Free Estimate Today</h3>
           <p className="mb-4">
             Need help after an accident? Don't leave your vehicle's future to chance.
           </p>
           <p className="mb-4">
-            Call Car Doctors Collision Repair Center or schedule an estimate online. We'll give you honest answers, quality repairs, and real peace of mind.
+            Call Car Doctors Collision Repair Center or schedule an estimate online.
           </p>
           <p className="text-sm text-muted-foreground">Serving Margate and surrounding cities with expert auto body repair.</p>
         </div>
@@ -751,7 +683,7 @@ const blogContent: Record<string, {
           At Car Doctors Collision Repair Center in Margate, we see it all the time—customers who drive in thinking the damage is minor, only to find the collision compromised the structural integrity of their car.
         </p>
         <p className="mb-8 p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive">
-          <strong>Important:</strong> Frame damage is serious. It affects safety, alignment, tire wear, and even resale value. Here's what every South Florida driver should know about frame damage, how we find it, and how we fix it right.
+          <strong>Important:</strong> Frame damage is serious. It affects safety, alignment, tire wear, and even resale value.
         </p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">What Is Frame Damage?</h2>
@@ -770,8 +702,7 @@ const blogContent: Record<string, {
         <p className="mb-8">Frame damage occurs when the impact of a crash bends, twists, or cracks any part of this structural foundation.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Signs of Frame Damage After a Crash</h2>
-        <p className="mb-4">Not all frame damage is obvious. In fact, some of the most serious cases we see happen after a low-speed crash near Sample Road or 441, where there's minimal visible damage.</p>
-        <p className="font-semibold mb-2">Here are some warning signs:</p>
+        <p className="mb-4">Not all frame damage is obvious. Here are some warning signs:</p>
         <ul className="list-disc pl-6 mb-4 space-y-1">
           <li>Uneven gaps between body panels or doors</li>
           <li>Car pulls to one side when driving</li>
@@ -789,7 +720,6 @@ const blogContent: Record<string, {
           <li><strong>Misaligned suspension</strong> – causes steering issues and faster tire wear</li>
           <li><strong>Poor fuel economy</strong> – misalignment increases rolling resistance</li>
           <li><strong>Reduced resale value</strong> – shows up on Carfax and lowers trade-in offers</li>
-          <li><strong>Failed inspections</strong> – frame misalignment can prevent your car from passing basic checks</li>
         </ul>
         <p className="mb-8">In South Florida, where stop-and-go traffic and frequent rain increase the risk of accidents, making sure your frame is solid is critical.</p>
 
@@ -801,7 +731,7 @@ const blogContent: Record<string, {
           <li>Cross measurements</li>
           <li>Body mounting points</li>
         </ul>
-        <p className="mb-8">Unlike visual inspections alone, our system generates a digital report that shows exactly where your vehicle is out of spec. This ensures nothing is missed—and your safety isn't left to chance.</p>
+        <p className="mb-8">Our system generates a digital report that shows exactly where your vehicle is out of spec.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">How We Repair Frame Damage</h2>
         <p className="mb-4">Once we confirm frame issues, our technicians use:</p>
@@ -810,7 +740,7 @@ const blogContent: Record<string, {
           <li>Welding equipment to repair or replace sections</li>
           <li>OEM specifications to ensure exact alignment</li>
         </ul>
-        <p className="mb-8">We check and re-check your frame before, during, and after repair to confirm accuracy. If your car was hit on Margate Blvd, near Lakeside Drive, or anywhere in Coconut Creek, we'll restore the structure back to how it rolled off the factory line.</p>
+        <p className="mb-8">We check and re-check your frame before, during, and after repair to confirm accuracy.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">How Long Does Frame Repair Take?</h2>
         <p className="mb-4">It depends on the severity of the damage and parts availability. In most cases:</p>
@@ -831,7 +761,7 @@ const blogContent: Record<string, {
         <p className="mb-8">We'll always give you a clear estimate and timeline before starting any work.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">Does Insurance Cover Frame Damage?</h2>
-        <p className="mb-4">Yes—if you have collision coverage, your insurer will usually pay for frame repairs. It's considered part of the structural repair process.</p>
+        <p className="mb-4">Yes—if you have collision coverage, your insurer will usually pay for frame repairs.</p>
         <p className="mb-4">At Car Doctors, we:</p>
         <ul className="list-disc pl-6 mb-4 space-y-1">
           <li>Work with all major insurance companies</li>
@@ -840,29 +770,6 @@ const blogContent: Record<string, {
           <li>Fight to use OEM parts when possible</li>
         </ul>
         <p className="mb-8">You don't have to deal with the paperwork. We've got you covered.</p>
-
-        <h2 className="font-heading font-bold text-2xl mb-4">Can My Car Still Be Totaled?</h2>
-        <p className="mb-4">Yes. If the cost of repairs exceeds the value of your vehicle, your insurer may declare it a total loss.</p>
-        <p className="mb-4">That's more likely if:</p>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-          <li>The frame is badly warped or cracked</li>
-          <li>Airbags deployed</li>
-          <li>Multiple major systems are damaged</li>
-        </ul>
-        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
-          <strong>Important:</strong> Many vehicles with frame damage can and should be repaired—especially if done right. Don't let your insurer push you toward a total loss until a qualified shop inspects it.
-        </p>
-
-        <h2 className="font-heading font-bold text-2xl mb-4">Why Choose Car Doctors for Frame Repair?</h2>
-        <p className="mb-4">We're not a backlot body shop or a discount chain. We're a local, certified collision repair center that handles structural work with care and precision.</p>
-        <ul className="list-disc pl-6 mb-8 space-y-1">
-          <li>Certified Technicians</li>
-          <li>Advanced Frame Machines</li>
-          <li>OEM Specs and Measurements</li>
-          <li>Insurance Claim Help</li>
-          <li>Lifetime Warranty</li>
-        </ul>
-        <p className="mb-8">We serve Margate, Coral Springs, Coconut Creek, and surrounding areas with expert frame repair and honest advice.</p>
 
         <h2 className="font-heading font-bold text-2xl mb-4">FAQs: Frame Damage and Collision Repair</h2>
         <div className="space-y-4 mb-8">
@@ -886,7 +793,7 @@ const blogContent: Record<string, {
             Think your vehicle might have hidden frame damage? Don't guess—get a professional check from Car Doctors.
           </p>
           <p className="mb-4">
-            Call us or schedule a free digital frame scan online. We'll give you honest answers and the safest repair possible.
+            Call us or schedule a free digital frame scan online.
           </p>
           <p className="text-sm text-muted-foreground">Proudly serving Margate, Coral Springs, Coconut Creek, and all of South Florida.</p>
         </div>
@@ -895,9 +802,777 @@ const blogContent: Record<string, {
   }
 };
 
+const blogContentEs: BlogContentType = {
+  "common-collision-damage": {
+    title: "Los 5 Tipos Más Comunes de Daños por Colisión",
+    date: "10 de Diciembre, 2025",
+    category: "Consejos de Reparación",
+    content: (
+      <>
+        <p className="text-lg text-muted-foreground mb-6">
+          Si recientemente ha tenido un accidente en Margate o en cualquier lugar del Sur de Florida, no está solo. En Car Doctors Collision Repair Center, vemos cientos de vehículos cada año con todo tipo de daños. Desde rasguños leves hasta reparaciones completas de chasis, nuestro equipo certificado lo maneja todo.
+        </p>
+        <p className="mb-6">
+          En esta publicación, desglosaremos los cinco tipos más comunes de daños por colisión que reparamos en nuestro taller de Margate—y qué esperar cuando le suceda a su auto.
+        </p>
+        <p className="mb-8">
+          Ya sea que haya ocurrido en la 441 cerca de Coconut Creek o saliendo de un estacionamiento en Coral Springs, lo tenemos cubierto.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">1. Daño Frontal</h2>
+        <h3 className="font-semibold text-lg mb-2">Por qué sucede:</h3>
+        <p className="mb-4">
+          Las colisiones frontales son el tipo más común de accidente, generalmente causadas por chocar por detrás a otro vehículo o golpear un objeto (como un poste, cerca u otro auto). Estos ocurren frecuentemente en semáforos o durante tráfico pesado en carreteras como Atlantic Blvd o State Road 7.
+        </p>
+        <h3 className="font-semibold text-lg mb-2">Qué se daña:</h3>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Parachoques</li>
+          <li>Parrilla</li>
+          <li>Faros delanteros</li>
+          <li>Radiador</li>
+          <li>Capó</li>
+        </ul>
+        <h3 className="font-semibold text-lg mb-2">Cómo lo reparamos:</h3>
+        <p className="mb-4">
+          Evaluamos tanto el daño cosmético como el estructural, reemplazamos paneles dañados y verificamos la alineación. Si los airbags se desplegaron, inspeccionamos todo el sistema de seguridad. Se utilizan partes OEM para reemplazos, asegurando que su auto mantenga la calidad de fábrica.
+        </p>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Consejo profesional:</strong> Siempre revise daños ocultos—lo que parece un parachoques rayado podría significar rieles del chasis doblados debajo.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">2. Daño Trasero</h2>
+        <h3 className="font-semibold text-lg mb-2">Por qué sucede:</h3>
+        <p className="mb-4">
+          Este es el segundo tipo más común de accidente, especialmente durante la hora pico en carreteras como Sample Road o cerca de Coral Springs High School. El daño trasero puede ser menor—o puede empujar su maletero como una lata de refresco aplastada.
+        </p>
+        <h3 className="font-semibold text-lg mb-2">Qué se daña:</h3>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Maletero</li>
+          <li>Parachoques trasero</li>
+          <li>Luces traseras</li>
+          <li>Paneles laterales</li>
+          <li>Sistema de escape</li>
+        </ul>
+        <h3 className="font-semibold text-lg mb-2">Cómo lo reparamos:</h3>
+        <p className="mb-8">
+          Usamos herramientas de precisión para volver a colocar los paneles en su lugar, o los reemplazamos si es necesario. Nuestro sistema de igualación de pintura combina las reparaciones perfectamente con el acabado original de fábrica.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">3. Daño de Chasis</h2>
+        <h3 className="font-semibold text-lg mb-2">Por qué sucede:</h3>
+        <p className="mb-4">
+          Colisiones mayores—como las de un impacto lateral en una intersección—pueden causar desalineación o doblado del chasis de su auto. Esto puede afectar todo, desde la alineación de las ruedas hasta cómo cierran las puertas.
+        </p>
+        <h3 className="font-semibold text-lg mb-2">Qué se daña:</h3>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Chasis estructural</li>
+          <li>Suspensión</li>
+          <li>Travesaños</li>
+        </ul>
+        <h3 className="font-semibold text-lg mb-2">Cómo lo reparamos:</h3>
+        <p className="mb-4">
+          En Car Doctors, usamos sistemas computarizados de medición de chasis para identificar daños hasta el milímetro. Nuestros técnicos luego enderezan el chasis usando hidráulica y miden nuevamente hasta que esté 100% en especificación.
+        </p>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Dato curioso:</strong> Un chasis desalineado puede acortar la vida útil de sus neumáticos y reducir el rendimiento de combustible. Arréglelo rápido.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">4. Rasguños de Pintura y Daño Superficial</h2>
+        <h3 className="font-semibold text-lg mb-2">Por qué sucede:</h3>
+        <p className="mb-4">
+          Incluso accidentes menores—como rozar un poste en un centro comercial de Margate—pueden dejar rasguños y marcas antiestéticas. El daño de pintura es más que cosmético. Si no se trata, puede causar óxido y corrosión, especialmente en el clima húmedo del Sur de Florida.
+        </p>
+        <h3 className="font-semibold text-lg mb-2">Qué se daña:</h3>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Capa transparente</li>
+          <li>Capa base de pintura</li>
+          <li>Paneles metálicos debajo</li>
+        </ul>
+        <h3 className="font-semibold text-lg mb-2">Cómo lo reparamos:</h3>
+        <p className="mb-8">
+          Lijamos, imprimamos y repintamos las áreas afectadas usando códigos de pintura que coinciden con la fábrica. Para rasguños más profundos, podemos rellenar y resuperficiar el panel antes de pintar. Nuestro objetivo es un acabado que parezca recién salido del concesionario.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">5. Daño de Vidrios y Luces</h2>
+        <h3 className="font-semibold text-lg mb-2">Por qué sucede:</h3>
+        <p className="mb-4">
+          Un parabrisas agrietado, faro roto o luz trasera destruida a menudo resulta de escombros o impacto directo durante un choque.
+        </p>
+        <h3 className="font-semibold text-lg mb-2">Qué se daña:</h3>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Parabrisas</li>
+          <li>Ventanas laterales</li>
+          <li>Faros delanteros/luces traseras</li>
+          <li>Espejos</li>
+        </ul>
+        <h3 className="font-semibold text-lg mb-2">Cómo lo reparamos:</h3>
+        <p className="mb-8">
+          Reemplazamos vidrios rotos y probamos todas las luces para su funcionamiento. Para faros, también ofrecemos opciones de restauración si los lentes están empañados u oxidados. La visibilidad es seguridad—nunca escatimamos en iluminación.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Por Qué Lo Local Importa</h2>
+        <p className="mb-8">
+          Como taller local en Margate, entendemos las condiciones únicas de manejo del Sur de Florida—desde lluvias repentinas hasta intersecciones congestionadas. Por eso adaptamos cada reparación a las necesidades reales de nuestros vecinos en Margate, Coral Springs, Coconut Creek y Tamarac.
+        </p>
+        <p className="mb-8">
+          No tiene que conducir lejos. No tiene que esperar semanas. No tiene que adivinar qué le pasa a su auto. Estamos aquí mismo, listos para ayudar.
+        </p>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">¿Necesita Reparación de Daños por Colisión en Margate?</h3>
+          <p className="mb-4">Si ha experimentado alguno de los anteriores, no espere.</p>
+          <p className="mb-4">
+            Llame a Car Doctors Collision Repair Center hoy o programe una cotización gratis en línea.
+            Déjenos devolver la vida a su auto—con reparación experta, entrega rápida y servicio amable.
+          </p>
+          <p className="text-sm text-muted-foreground">Sirviendo a Margate, Coral Springs y todo el Sur de Florida.</p>
+        </div>
+      </>
+    )
+  },
+  "after-accident-guide": {
+    title: "Qué Hacer Inmediatamente Después de un Accidente de Auto",
+    date: "10 de Diciembre, 2025",
+    category: "Seguridad",
+    content: (
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">Mantenga la Calma. Esto Es Lo Que Debe Hacer.</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          Un accidente de auto puede sacudir a cualquiera. Ya sea un golpe menor en Margate o un choque más serio en el Turnpike cerca de Coconut Creek, los momentos justo después del impacto son estresantes. Pero saber qué hacer después de un accidente de auto en Florida puede proteger su seguridad, sus derechos y su vehículo.
+        </p>
+        <p className="mb-6">
+          En Car Doctors Collision Repair Center, ayudamos a conductores del Sur de Florida todos los días que hacen la misma pregunta:
+        </p>
+        <p className="mb-8 text-xl font-semibold italic text-center">"Tuve un accidente... ¿qué hago ahora?"</p>
+        <p className="mb-8">
+          Esta guía paso a paso le mostrará qué hacer después de un accidente de auto en Florida—desde llamar a la policía hasta obtener reparaciones de calidad.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 1: Revise si Hay Lesiones</h2>
+        <p className="mb-4">Antes que nada, asegúrese de que usted y sus pasajeros estén a salvo.</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Si alguien está herido, llame al 911 inmediatamente</li>
+          <li>No mueva a una persona herida a menos que sea absolutamente necesario</li>
+          <li>Encienda las luces de emergencia para alertar a otros conductores</li>
+        </ul>
+        <p className="mb-8">Si el choque ocurrió en carreteras transitadas como la 441, Sample Road o Atlantic Blvd, tenga extra precaución con el tráfico.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 2: Muévase a un Lugar Seguro (Si Puede)</h2>
+        <p className="mb-4">Si su vehículo puede moverse, la ley de Florida le permite sacarlo del flujo del tráfico. Esto previene accidentes secundarios.</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Estacione en un lote, hombro o calle lateral</li>
+          <li>Permanezca cerca de la escena</li>
+          <li>No se vaya—eso se considera fuga</li>
+        </ul>
+        <p className="mb-8">En Margate, los oficiales pueden llegar rápidamente, especialmente si está cerca de una intersección importante como Royal Palm Blvd y Rock Island Rd.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 3: Llame a las Autoridades</h2>
+        <p className="mb-4">El Estatuto de Florida 316.066 requiere que reporte accidentes que involucren:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Lesiones</li>
+          <li>Muerte</li>
+          <li>Daños a la propiedad superiores a $500</li>
+        </ul>
+        <p className="mb-4">Eso significa que casi todos los choques deben reportarse. Marque 911 o la línea de policía no emergencia en el Condado de Broward.</p>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Importante:</strong> Asegúrese de obtener un reporte del accidente—lo necesitará para reclamos de seguro y reparaciones.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 4: Intercambie Información</h2>
+        <p className="mb-4">Mientras espera a la policía:</p>
+        <p className="font-semibold mb-2">Obtenga del otro conductor:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Nombre</li>
+          <li>Número de teléfono</li>
+          <li>Información del seguro</li>
+          <li>Placa</li>
+        </ul>
+        <p className="font-semibold mb-2">Tome fotos de:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Ambos vehículos</li>
+          <li>Alrededores</li>
+          <li>Cualquier lesión visible</li>
+        </ul>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Consejo adicional:</strong> Anote los nombres de las calles (como Margate Blvd, Lyons Road, etc.) para ayudar a documentar la escena después.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 5: No Admita Culpa</h2>
+        <p className="mb-4">Incluso si cree que el accidente fue su culpa, evite hacer declaraciones como "Lo siento" o "No lo vi".</p>
+        <p className="mb-8">Apéguese a los hechos cuando hable con los oficiales. Deje que la investigación y los ajustadores del seguro determinen la culpa.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 6: Presente un Reporte del Accidente (Si Es Necesario)</h2>
+        <p className="mb-4">Si la policía no responde a la escena, Florida requiere que usted presente un reporte.</p>
+        <p className="mb-8">
+          Presente un reporte de accidente en línea dentro de 10 días en:{" "}
+          <a href="https://www.flhsmv.gov/traffic-crash-reports" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+            flhsmv.gov/traffic-crash-reports
+          </a>
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 7: Busque Atención Médica</h2>
+        <p className="mb-4">Incluso si se siente bien, hágase revisar. Florida es un estado sin culpa, lo que significa que su propio seguro cubre beneficios de protección contra lesiones personales (PIP) hasta $10,000.</p>
+        <p className="mb-8 p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive">
+          <strong>Crítico:</strong> Debe ver a un doctor dentro de 14 días o pierde su cobertura PIP.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 8: Notifique a Su Compañía de Seguros</h2>
+        <p className="mb-4">Contacte a su aseguradora lo antes posible. Esté listo para proporcionar:</p>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li>El número del reporte policial</li>
+          <li>Fotos del daño</li>
+          <li>Nombres de todas las partes involucradas</li>
+        </ul>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 9: Elija un Taller de Reparación de Colisiones de Confianza en Margate</h2>
+        <p className="mb-4 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Conozca sus derechos:</strong> La ley de Florida le da el derecho de elegir su propio taller de carrocería. No tiene que ir donde su seguro sugiere.
+        </p>
+        <p className="mb-4">Ahí es donde entra Car Doctors Collision Repair Center.</p>
+        <p className="mb-4">Somos de confianza para conductores de todo:</p>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li>Margate</li>
+          <li>Coral Springs</li>
+          <li>Coconut Creek</li>
+          <li>Tamarac</li>
+          <li>North Lauderdale</li>
+        </ul>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">¿Por Qué Elegir Car Doctors Después de un Accidente?</h2>
+        <ul className="list-disc pl-6 mb-8 space-y-1">
+          <li><strong>Cotizaciones Gratis</strong> (Le ayudamos a iniciar el proceso de reclamo)</li>
+          <li><strong>Trabajamos con Todas las Aseguradoras Principales</strong></li>
+          <li><strong>Técnicos Certificados</strong></li>
+          <li><strong>Pintura y Partes que Igualan la Fábrica</strong></li>
+          <li><strong>Entrega Rápida</strong></li>
+        </ul>
+        <p className="mb-8">
+          Ya sea que le chocaron por detrás cerca de Coral Square Mall o tuvo un golpe menor en Atlantic Blvd, devolveremos su auto a condición pre-accidente—y lo mantendremos informado en cada paso.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Preguntas Frecuentes: Lo Que Más Preguntan los Conductores de Florida</h2>
+        <div className="space-y-4 mb-8">
+          <div>
+            <p className="font-semibold">¿Necesito un abogado después de un accidente de auto?</p>
+            <p className="text-muted-foreground">Solo si hay lesiones involucradas o se disputa la responsabilidad.</p>
+          </div>
+          <div>
+            <p className="font-semibold">¿Puedo obtener un auto de alquiler?</p>
+            <p className="text-muted-foreground">Sí, si su póliza lo cubre o la otra parte tiene la culpa. Le ayudaremos a organizarlo.</p>
+          </div>
+          <div>
+            <p className="font-semibold">¿Cuánto tiempo toma la reparación?</p>
+            <p className="text-muted-foreground">Daños menores toman 3–5 días. Reparaciones mayores pueden tomar más tiempo dependiendo de las partes y pintura.</p>
+          </div>
+        </div>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Palabra Final: Actúe Temprano</h2>
+        <p className="mb-8">
+          Cuanto antes reporte su accidente, obtenga ayuda médica y traiga su auto para una inspección, mejor será el resultado.
+        </p>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">¿Listo para Reparar Su Auto?</h3>
+          <p className="mb-4">
+            Llame a Car Doctors Collision Repair Center hoy o use nuestro sitio web para programar una cotización gratis, sin presión.
+          </p>
+          <p className="mb-4">
+            Estamos orgullosos de servir a la comunidad local con reparaciones honestas, respuestas reales y servicio rápido.
+          </p>
+          <p className="font-semibold text-primary">Su auto. Su elección. Elija Car Doctors.</p>
+        </div>
+      </>
+    )
+  },
+  "insurance-claims": {
+    title: "Entendiendo los Reclamos de Seguro para Reparación de Colisiones",
+    date: "10 de Diciembre, 2025",
+    category: "Seguros",
+    content: (
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">Los Reclamos de Seguro No Tienen que Ser un Dolor de Cabeza</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          Si ha tenido un accidente de auto en Margate o en cualquier lugar del Sur de Florida, probablemente se está preguntando:
+        </p>
+        <ul className="list-disc pl-6 mb-6 space-y-2 italic">
+          <li>"¿Cómo presento un reclamo de seguro para reparación de carrocería?"</li>
+          <li>"¿Mi seguro cubrirá este daño?"</li>
+          <li>"¿Puedo elegir mi propio taller de reparación?"</li>
+        </ul>
+        <p className="mb-8">
+          En Car Doctors Collision Repair Center, hemos ayudado a miles de conductores locales a navegar el proceso de reclamos de seguro sin estrés ni confusión. Trabajamos directamente con todos los principales proveedores de seguros.
+        </p>
+        <p className="mb-8">
+          Esta guía le mostrará el proceso de reclamos de seguro de carrocería, responderá las preguntas más comunes y compartirá nuestros mejores consejos para que su vehículo sea reparado correctamente.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 1: Entienda Qué Cubre Su Póliza</h2>
+        <p className="mb-4">Su póliza de seguro de auto determina qué tipo de daño está cubierto. La mayoría de los conductores del Sur de Florida tienen:</p>
+        <div className="space-y-4 mb-8">
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Cobertura de Responsabilidad</p>
+            <p className="text-muted-foreground">Cubre daños que usted cause a vehículos de otras personas. No cubre el suyo.</p>
+          </div>
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Cobertura de Colisión</p>
+            <p className="text-muted-foreground">Cubre daños a su auto por un choque—sin importar quién tuvo la culpa.</p>
+          </div>
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Cobertura Comprensiva</p>
+            <p className="text-muted-foreground">Cubre daños por eventos que no son colisiones como robo, vandalismo, objetos que caen o inundaciones.</p>
+          </div>
+        </div>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Recomendación:</strong> Si vive en Margate, Coconut Creek o Coral Springs, recomendamos tener cobertura de colisión y comprensiva debido al alto tráfico y clima impredecible.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 2: Reporte el Accidente a Su Compañía de Seguros</h2>
+        <p className="mb-4">Una vez que esté seguro y tenga un reporte policial (si se requiere), contacte a su aseguradora. Le pedirán:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Fecha y ubicación del accidente</li>
+          <li>Información del otro conductor</li>
+          <li>Fotos del daño</li>
+          <li>Número del reporte policial</li>
+          <li>Descripción de lo que pasó</li>
+        </ul>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Consejo:</strong> Si no está seguro de qué decir, podemos guiarlo durante el proceso de reclamo desde nuestro taller.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 3: Obtenga una Cotización de un Taller Local de Confianza</h2>
+        <p className="mb-4 font-semibold">Tiene el derecho legal en Florida de elegir su taller de reparación—incluso si su aseguradora recomienda otro.</p>
+        <p className="mb-4">En Car Doctors Collision Repair Center en Margate, proporcionamos:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Cotizaciones gratis</li>
+          <li>Fotos digitales y documentación para su reclamo</li>
+          <li>Comunicación directa con su ajustador</li>
+        </ul>
+        <p className="mb-8">Hemos manejado reclamos de State Farm, GEICO, Progressive, Allstate y más.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 4: Su Ajustador Inspecciona el Daño</h2>
+        <p className="mb-4">Su compañía de seguros puede enviar un ajustador para:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Inspeccionar el vehículo en nuestra ubicación</li>
+          <li>Aprobar o ajustar la cotización de reparación</li>
+          <li>Confirmar costos de partes y mano de obra</li>
+        </ul>
+        <p className="mb-8">Manejamos todo el ir y venir para que usted no tenga que hacerlo. También abogamos por partes OEM apropiadas, no alternativas genéricas baratas.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 5: Apruebe las Reparaciones y Programe el Trabajo</h2>
+        <p className="mb-4">Una vez que su reclamo sea aprobado:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Programaremos sus reparaciones</li>
+          <li>Le ayudaremos a obtener un auto de alquiler si es necesario</li>
+          <li>Ordenaremos partes y comenzaremos el trabajo</li>
+        </ul>
+        <p className="mb-8">Nuestro taller sirve a conductores de Margate, Tamarac, Coral Springs, Coconut Creek y áreas circundantes.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 6: Pague Su Deducible</h2>
+        <p className="mb-4">La mayoría de las pólizas de seguro incluyen un deducible—generalmente $250 a $1,000. Esta es su porción del costo de reparación. Usted paga esa cantidad cuando el trabajo esté terminado, y la compañía de seguros cubre el resto.</p>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Consejo profesional:</strong> Algunas pólizas ofrecen opciones de "deducible exento" dependiendo de quién tiene la culpa. Pregunte a su agente o déjenos revisar su póliza con usted.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Paso 7: Recoja Su Vehículo Reparado</h2>
+        <p className="mb-4">Una vez que las reparaciones estén completas:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Haremos una inspección completa post-reparación</li>
+          <li>Limpiaremos su vehículo por dentro y por fuera</li>
+          <li>Revisaremos las reparaciones con usted en persona</li>
+        </ul>
+        <p className="mb-8">También recibirá documentación de todo el trabajo realizado—lo que ayuda a preservar el valor de reventa.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Los 5 Mejores Consejos de Reclamos de Seguro de Car Doctors</h2>
+        
+        <h3 className="font-semibold text-lg mb-2">1. Documente Todo Inmediatamente</h3>
+        <p className="mb-2">Tome fotos de:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Todo el daño del vehículo</li>
+          <li>Placas</li>
+          <li>Señales de calle</li>
+          <li>Condiciones del clima e iluminación</li>
+        </ul>
+
+        <h3 className="font-semibold text-lg mb-2">2. No Espere para Presentar un Reclamo</h3>
+        <p className="mb-4">Florida recomienda presentar un reclamo lo antes posible—idealmente dentro de 24 horas del accidente.</p>
+
+        <h3 className="font-semibold text-lg mb-2">3. Elija Su Propio Taller de Reparación</h3>
+        <p className="mb-4">No está obligado a usar el "taller preferido" de la compañía de seguros. A menudo, esos talleres priorizan el ahorro de costos sobre la calidad. Nosotros no.</p>
+
+        <h3 className="font-semibold text-lg mb-2">4. Pregunte Sobre Partes OEM</h3>
+        <p className="mb-4">Muchas aseguradoras usan por defecto partes genéricas o reacondicionadas más baratas. Nosotros siempre solicitamos partes del fabricante original primero.</p>
+
+        <h3 className="font-semibold text-lg mb-2">5. Revise la Cotización Final Cuidadosamente</h3>
+        <p className="mb-8">Le explicaremos su plan de reparación, cada cargo, y le mostraremos fotos de antes y después. Sin sorpresas.</p>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Déjenos Manejar el Papeleo—Usted Enfóquese en Recuperarse</h3>
+          <p className="mb-4">
+            Si está lidiando con daños por colisión y un reclamo de seguro, deje que Car Doctors le quite la presión.
+          </p>
+          <p className="mb-4">
+            Llámenos hoy o programe una cotización gratis en línea. Manejaremos la parte difícil, para que pueda volver a la carretera rápido—con confianza.
+          </p>
+        </div>
+      </>
+    )
+  },
+  "paint-maintenance": {
+    title: "Cómo Mantener la Pintura de Su Vehículo Después de la Reparación",
+    date: "10 de Diciembre, 2025",
+    category: "Mantenimiento",
+    content: (
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">No Deje que el Sol de Florida Arruine Su Nuevo Trabajo de Pintura</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          Acaba de recoger su vehículo de un taller de reparación de colisiones en Margate. La pintura se ve impecable, las líneas de la carrocería están suaves y se siente como nuevo otra vez. Pero en el intenso calor y sol del Sur de Florida, ese brillo puede desvanecerse rápido si no tiene cuidado.
+        </p>
+        <p className="mb-8">
+          En Car Doctors Collision Repair Center, no nos detenemos en reparar daños por colisión—le ayudamos a mantener su vehículo luciendo genial mucho después de que salga de nuestro taller.
+        </p>
+        <p className="mb-8">
+          En esta guía, le daremos consejos respaldados por expertos, fáciles de seguir, para mantener la pintura de su vehículo después de la reparación, especialmente bajo el sol ardiente de Florida.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Por Qué la Protección de Pintura Importa en Florida</h2>
+        <p className="mb-4">El clima del Sur de Florida es caliente, húmedo y soleado casi todo el año. Eso significa que su auto está constantemente expuesto a:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li><strong>Rayos UV</strong>, que pueden desvanecer y oxidar la pintura</li>
+          <li><strong>Calor</strong>, que puede debilitar la capa transparente</li>
+          <li><strong>Aire salado</strong>, especialmente más cerca de la costa</li>
+          <li><strong>Lluvia frecuente</strong>, que deja depósitos minerales y rayas</li>
+          <li><strong>Savia de árbol, excrementos de pájaros e insectos</strong>, que corroen las capas de pintura</li>
+        </ul>
+        <p className="mb-8 p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive">
+          <strong>Advertencia:</strong> Sin protección, su nuevo trabajo de pintura podría comenzar a desvanecerse, decolorarse o pelarse—deshaciendo el trabajo por el que pagó.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Consejo #1: Espere Antes de Lavar Después de un Trabajo de Pintura</h2>
+        <p className="mb-4">Si recientemente tuvo trabajo de reparación de colisión, incluyendo nueva pintura o capa transparente, espere al menos 14 días antes de lavar su auto. Esto le da tiempo a la pintura para curarse completamente.</p>
+        <p className="font-semibold mb-2">Qué evitar durante este tiempo:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Nada de lavados de autos (especialmente los automáticos)</li>
+          <li>Nada de cera o pulido</li>
+          <li>Evite estacionarse bajo árboles donde pueda caer savia u hojas</li>
+        </ul>
+        <p className="mb-8">Después de 2 semanas, puede comenzar una rutina de limpieza regular—pero sea gentil.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Consejo #2: Lave a Mano Solamente (Al Menos al Principio)</h2>
+        <p className="mb-4">Una vez que su pintura se haya curado, evite los lavados automáticos agresivos. Los cepillos giratorios pueden causar micro-rayones y marcas de remolino en la pintura fresca.</p>
+        <p className="font-semibold mb-2">En su lugar:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Use un guante de microfibra suave</li>
+          <li>Lave con jabón automotriz de pH balanceado</li>
+          <li>Seque con una toalla de microfibra limpia (no deje secar al aire)</li>
+        </ul>
+        <p className="mb-8">Lave su auto cada 2–3 semanas para mantener la superficie limpia y libre de contaminantes.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Consejo #3: Use una Cera o Sellador con Protección UV</h2>
+        <p className="mb-4">El sol de Florida no es broma. Los rayos UV pueden oxidar la pintura y causar opacidad o desvanecimiento con el tiempo.</p>
+        <p className="mb-4">Aplique una cera de alta calidad o sellador cerámico con bloqueadores UV cada 2–3 meses.</p>
+        <p className="mb-8">Si prefiere no hacerlo usted mismo, ofrecemos servicios de protección de pintura aquí en Car Doctors.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Consejo #4: Considere Recubrimiento Cerámico para Protección a Largo Plazo</h2>
+        <p className="mb-4">Para protección seria y duradera, los recubrimientos cerámicos valen la inversión. Estos recubrimientos de grado profesional:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Duran hasta 2–5 años</li>
+          <li>Repelen agua, suciedad y rayos UV</li>
+          <li>Hacen su auto más fácil de lavar</li>
+          <li>Mantienen su pintura luciendo "mojada" y brillante</li>
+        </ul>
+        <p className="mb-8">Aplicamos recubrimientos cerámicos en nuestro taller de Margate.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Consejo #5: Evite Estacionarse en Luz Solar Directa</h2>
+        <p className="mb-4">Sabemos que esto no siempre es fácil en el Sur de Florida, pero intente:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Estacionar en garajes o áreas cubiertas</li>
+          <li>Usar un parasol en su tablero</li>
+          <li>Estacionar bajo sombra (pero no bajo árboles que dejan caer savia u hojas)</li>
+        </ul>
+        <p className="mb-8">Estos simples hábitos pueden extender significativamente la vida de su pintura.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Consejo #6: Atienda los Daños Rápidamente</h2>
+        <p className="mb-4">Incluso pequeñas astillas de pintura, abolladuras o rasguños pueden llevar a problemas mayores. Una vez que la capa transparente protectora está comprometida, los rayos UV y la humedad pueden causar que la pintura:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Se pele</li>
+          <li>Forme burbujas</li>
+          <li>Se oxide</li>
+        </ul>
+        <p className="mb-8">Si nota alguna imperfección después de su reparación, traiga su vehículo de vuelta a Car Doctors Collision Repair Center de inmediato.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Preguntas Frecuentes sobre Mantenimiento de Pintura</h2>
+        <div className="space-y-4 mb-8">
+          <div>
+            <p className="font-semibold">¿Cuánto dura la pintura del auto en Florida?</p>
+            <p className="text-muted-foreground">Sin protección—solo unos años. Con encerado regular o recubrimiento cerámico, puede mantenerse vibrante por 5–10+ años.</p>
+          </div>
+          <div>
+            <p className="font-semibold">¿Sigue siendo necesario encerar si tengo recubrimiento cerámico?</p>
+            <p className="text-muted-foreground">No, pero puede aplicar un producto potenciador para brillo adicional cada pocos meses.</p>
+          </div>
+          <div>
+            <p className="font-semibold">¿Cómo quito residuos de insectos sin arruinar la pintura?</p>
+            <p className="text-muted-foreground">Use un removedor de insectos y alquitrán de inmediato. Dejar insectos puede causar grabado permanente en su capa transparente.</p>
+          </div>
+        </div>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Programe una Inspección Gratis de Cuidado de Pintura</h3>
+          <p className="mb-4">
+            Si recientemente tuvo trabajo hecho o quiere proteger su acabado existente, pase por nuestro taller para una consulta gratis de cuidado de pintura.
+          </p>
+          <p className="text-sm text-muted-foreground">Sirviendo a conductores de Margate, Coral Springs, Coconut Creek y todo el Condado de Broward.</p>
+        </div>
+      </>
+    )
+  },
+  "professional-repair-benefits": {
+    title: "Los Beneficios de la Reparación Profesional de Colisiones",
+    date: "10 de Diciembre, 2025",
+    category: "Perspectivas de la Industria",
+    content: (
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">No Todos los Talleres de Carrocería Son Iguales</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          Después de un accidente de auto, tiene opciones. Podría ir con el taller de reparación más barato que su seguro recomienda, o podría confiar en un centro profesional de reparación de colisiones que pone la calidad, seguridad y el valor a largo plazo de su vehículo primero.
+        </p>
+        <p className="mb-8">
+          En Car Doctors Collision Repair Center en Margate, sabemos que su auto es más que solo transporte—es una inversión.
+        </p>
+        <p className="mb-8 font-semibold">He aquí por qué elegir reparación profesional de colisiones en Margate hace una diferencia real.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">1. Técnicos Certificados = Trabajo de Calidad</h2>
+        <p className="mb-4">Talleres profesionales como Car Doctors solo contratan técnicos capacitados y certificados. Nuestro equipo sigue procedimientos de reparación OEM (Fabricante de Equipo Original), lo que significa que su auto es reparado usando guías de fábrica—no adivinanzas.</p>
+        <p className="font-semibold mb-2">Por qué eso importa:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Diagnóstico preciso de daños ocultos</li>
+          <li>Soldadura, pintura y alineación estructural apropiadas</li>
+          <li>Verificaciones seguras del sistema de airbags</li>
+          <li>Preservación de la garantía del fabricante</li>
+        </ul>
+        <p className="mb-8">Trabajamos en todas las marcas y modelos—desde Hondas hasta Teslas.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">2. Equipo Avanzado para Reparaciones de Precisión</h2>
+        <p className="mb-4">Los vehículos modernos requieren herramientas modernas. Los talleres profesionales invierten en:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Máquinas de enderezado de chasis</li>
+          <li>Sistemas de medición digital</li>
+          <li>Sistemas de curado de pintura por infrarrojo</li>
+          <li>Software de igualación de color de fábrica</li>
+        </ul>
+        <p className="mb-8">En Car Doctors, usamos este equipo avanzado para restaurar su vehículo a condición pre-accidente—sin atajos.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">3. Partes OEM, No Basura Genérica</h2>
+        <p className="mb-4">Las compañías de seguros pueden tratar de dirigirlo hacia partes genéricas o de salvamento más baratas, pero esas no siempre ajustan bien o duran mucho.</p>
+        <p className="font-semibold mb-2">Luchamos por su vehículo al:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Solicitar partes OEM para sus reparaciones</li>
+          <li>Documentar la necesidad de materiales de especificación de fábrica</li>
+          <li>Explicar las diferencias de partes a su ajustador</li>
+        </ul>
+        <p className="mb-8">Obtiene partes que igualan el ajuste, acabado y rendimiento original de su auto.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">4. Garantía y Responsabilidad</h2>
+        <p className="mb-4">Los talleres profesionales de colisiones garantizan su trabajo. En Car Doctors, ofrecemos una garantía limitada de por vida en todas las reparaciones mientras usted sea dueño del vehículo.</p>
+        <p className="font-semibold mb-2">Esto incluye:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Calidad y durabilidad de pintura</li>
+          <li>Ajuste y acabado de partes</li>
+          <li>Alineación estructural</li>
+        </ul>
+        <p className="mb-8">Si algo sale mal, estamos aquí mismo en Margate para ayudar.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">5. Cotizaciones Precisas y Precios Transparentes</h2>
+        <p className="mb-4">No bajamos cotizaciones solo para ganar el trabajo. Nuestras cotizaciones:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Reflejan el costo real de una reparación apropiada</li>
+          <li>Incluyen mano de obra, partes y pintura</li>
+          <li>Se comparten directamente con su compañía de seguros</li>
+        </ul>
+        <p className="mb-8">Nunca será sorprendido por cargos ocultos o descripciones vagas.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">6. Entrega Más Rápida Sin Sacrificar Calidad</h2>
+        <p className="mb-4">Porque usamos equipo interno y mantenemos fuertes relaciones con proveedores de partes, podemos:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Comenzar reparaciones más rápido</li>
+          <li>Obtener partes OEM más rápido</li>
+          <li>Entregar resultados a tiempo</li>
+        </ul>
+        <p className="mb-8">La mayoría de los trabajos se completan en 3–7 días hábiles, dependiendo de partes y severidad.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">7. Ayuda con Reclamos de Seguro</h2>
+        <p className="mb-4">Los centros profesionales de colisiones manejan el proceso de reclamos de seguro por usted. En Car Doctors:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Trabajamos con todas las compañías de seguros principales</li>
+          <li>Enviamos fotos, cotizaciones y solicitudes suplementarias</li>
+          <li>Luchamos para asegurar que su auto sea reparado de la manera correcta</li>
+        </ul>
+        <p className="mb-8">Desde la primera llamada hasta la entrega final, manejamos todo el ciclo de reparación.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">8. Tranquilidad en la Carretera</h2>
+        <p className="mb-4">Después de un accidente, la seguridad debe ser su preocupación #1.</p>
+        <p className="mb-4">Al elegir un taller profesional como Car Doctors:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Sabe que el chasis, sensores y sistemas de airbags de su auto están restaurados correctamente</li>
+          <li>Evita atajos riesgosos que podrían fallar en un choque futuro</li>
+          <li>Se va con confianza</li>
+        </ul>
+        <p className="mb-8 p-4 bg-primary/10 rounded-lg border-l-4 border-primary">
+          <strong>Nuestra promesa:</strong> No tomamos atajos. No adivinamos. Reparamos cada auto como si nuestra propia familia lo fuera a conducir.
+        </p>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Programe una Cotización Gratis Hoy</h3>
+          <p className="mb-4">
+            ¿Necesita ayuda después de un accidente? No deje el futuro de su vehículo al azar.
+          </p>
+          <p className="mb-4">
+            Llame a Car Doctors Collision Repair Center o programe una cotización en línea.
+          </p>
+          <p className="text-sm text-muted-foreground">Sirviendo a Margate y ciudades cercanas con reparación experta de carrocería.</p>
+        </div>
+      </>
+    )
+  },
+  "frame-damage-guide": {
+    title: "Daño de Chasis: Lo Que Necesita Saber",
+    date: "10 de Diciembre, 2025",
+    category: "Técnico",
+    content: (
+      <>
+        <h2 className="font-heading font-bold text-2xl mb-4">No Todo el Daño Es Visible — Los Problemas de Chasis Pueden Esconderse Bajo la Superficie</h2>
+        <p className="text-lg text-muted-foreground mb-6">
+          Después de un accidente, su vehículo podría verse bien por fuera. El parachoques está agrietado. Quizás una luz trasera está rota. ¿Pero qué pasa si el chasis está doblado?
+        </p>
+        <p className="mb-8">
+          En Car Doctors Collision Repair Center en Margate, lo vemos todo el tiempo—clientes que llegan pensando que el daño es menor, solo para descubrir que la colisión comprometió la integridad estructural de su auto.
+        </p>
+        <p className="mb-8 p-4 bg-destructive/10 rounded-lg border-l-4 border-destructive">
+          <strong>Importante:</strong> El daño de chasis es serio. Afecta la seguridad, alineación, desgaste de neumáticos, e incluso el valor de reventa.
+        </p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">¿Qué Es el Daño de Chasis?</h2>
+        <p className="mb-4">El chasis de su vehículo es el esqueleto que soporta todo—desde el motor hasta las puertas. Absorbe el impacto de un choque y mantiene la cabina segura.</p>
+        <p className="mb-4">Hay dos tipos principales de chasis:</p>
+        <div className="space-y-4 mb-4">
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Monocasco (la mayoría de autos y crossovers)</p>
+            <p className="text-muted-foreground">Chasis y carrocería están integrados</p>
+          </div>
+          <div className="p-4 bg-muted rounded-lg">
+            <p className="font-semibold">Carrocería sobre chasis (camionetas y algunos SUVs)</p>
+            <p className="text-muted-foreground">La carrocería está montada sobre un chasis separado</p>
+          </div>
+        </div>
+        <p className="mb-8">El daño de chasis ocurre cuando el impacto de un choque dobla, tuerce o agrieta cualquier parte de esta base estructural.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Señales de Daño de Chasis Después de un Choque</h2>
+        <p className="mb-4">No todo el daño de chasis es obvio. Aquí hay algunas señales de advertencia:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Espacios desiguales entre paneles de carrocería o puertas</li>
+          <li>El auto jala hacia un lado cuando conduce</li>
+          <li>Los neumáticos se desgastan desigualmente</li>
+          <li>La dirección se siente rara o torcida</li>
+          <li>Los airbags se despliegan incluso en choques menores</li>
+          <li>El capó o maletero no cierra correctamente</li>
+        </ul>
+        <p className="mb-8">Si nota alguna de estas, visite un taller profesional como Car Doctors para una inspección digital de chasis.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Por Qué el Daño de Chasis Es Peligroso</h2>
+        <p className="mb-4">Conducir con daño de chasis sin resolver puede llevar a:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li><strong>Seguridad de choque comprometida</strong> – impactos futuros no absorberán la fuerza correctamente</li>
+          <li><strong>Suspensión desalineada</strong> – causa problemas de dirección y desgaste más rápido de neumáticos</li>
+          <li><strong>Pobre economía de combustible</strong> – la desalineación aumenta la resistencia al rodaje</li>
+          <li><strong>Valor de reventa reducido</strong> – aparece en Carfax y baja ofertas de intercambio</li>
+        </ul>
+        <p className="mb-8">En el Sur de Florida, donde el tráfico para-y-arranca y la lluvia frecuente aumentan el riesgo de accidentes, asegurarse de que su chasis esté sólido es crítico.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Cómo Detectamos Daño de Chasis en Car Doctors</h2>
+        <p className="mb-4">Usamos sistemas computarizados de medición de chasis que pueden detectar daño estructural hasta el milímetro. Este equipo verifica:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Ancho y alto del chasis</li>
+          <li>Torsión, hundimiento o balanceo</li>
+          <li>Mediciones cruzadas</li>
+          <li>Puntos de montaje de carrocería</li>
+        </ul>
+        <p className="mb-8">Nuestro sistema genera un reporte digital que muestra exactamente dónde su vehículo está fuera de especificación.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Cómo Reparamos el Daño de Chasis</h2>
+        <p className="mb-4">Una vez que confirmamos problemas de chasis, nuestros técnicos usan:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Máquinas hidráulicas de chasis para jalar la estructura de vuelta a especificaciones de fábrica</li>
+          <li>Equipo de soldadura para reparar o reemplazar secciones</li>
+          <li>Especificaciones OEM para asegurar alineación exacta</li>
+        </ul>
+        <p className="mb-8">Verificamos y re-verificamos su chasis antes, durante y después de la reparación para confirmar precisión.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">¿Cuánto Tiempo Toma la Reparación de Chasis?</h2>
+        <p className="mb-4">Depende de la severidad del daño y disponibilidad de partes. En la mayoría de los casos:</p>
+        <div className="space-y-2 mb-4">
+          <div className="flex justify-between p-3 bg-muted rounded-lg">
+            <span className="font-semibold">Jalones menores de chasis</span>
+            <span>2–3 días</span>
+          </div>
+          <div className="flex justify-between p-3 bg-muted rounded-lg">
+            <span className="font-semibold">Reparaciones moderadas</span>
+            <span>4–6 días</span>
+          </div>
+          <div className="flex justify-between p-3 bg-muted rounded-lg">
+            <span className="font-semibold">Daño pesado con reemplazo de partes</span>
+            <span>7–10+ días</span>
+          </div>
+        </div>
+        <p className="mb-8">Siempre le daremos una cotización clara y cronograma antes de comenzar cualquier trabajo.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">¿El Seguro Cubre el Daño de Chasis?</h2>
+        <p className="mb-4">Sí—si tiene cobertura de colisión, su aseguradora usualmente pagará por reparaciones de chasis.</p>
+        <p className="mb-4">En Car Doctors:</p>
+        <ul className="list-disc pl-6 mb-4 space-y-1">
+          <li>Trabajamos con todas las compañías de seguros principales</li>
+          <li>Proporcionamos reportes digitales y fotos para su reclamo</li>
+          <li>Manejamos toda la comunicación con el ajustador</li>
+          <li>Luchamos por usar partes OEM cuando es posible</li>
+        </ul>
+        <p className="mb-8">No tiene que lidiar con el papeleo. Lo tenemos cubierto.</p>
+
+        <h2 className="font-heading font-bold text-2xl mb-4">Preguntas Frecuentes: Daño de Chasis y Reparación de Colisiones</h2>
+        <div className="space-y-4 mb-8">
+          <div>
+            <p className="font-semibold">¿El daño de chasis siempre es reparable?</p>
+            <p className="text-muted-foreground">No siempre. Si es demasiado severo o está en zonas de absorción de impacto clave, puede ser inseguro reparar. Pero muchos tipos pueden corregirse de manera segura.</p>
+          </div>
+          <div>
+            <p className="font-semibold">¿Mi auto será seguro de conducir después de la reparación de chasis?</p>
+            <p className="text-muted-foreground">Sí—si se repara correctamente usando especificaciones OEM e inspección post-reparación. Lo garantizamos.</p>
+          </div>
+          <div>
+            <p className="font-semibold">¿Puedo vender o intercambiar mi auto después de una reparación de chasis?</p>
+            <p className="text-muted-foreground">Sí, pero revele la reparación. Un taller de calidad como Car Doctors mejora el valor de reventa al hacer el trabajo bien.</p>
+          </div>
+        </div>
+
+        <div className="p-6 bg-muted rounded-lg text-center">
+          <h3 className="font-heading font-bold text-xl mb-2">Obtenga una Inspección Gratis de Chasis Hoy</h3>
+          <p className="mb-4">
+            ¿Cree que su vehículo podría tener daño de chasis oculto? No adivine—obtenga una revisión profesional de Car Doctors.
+          </p>
+          <p className="mb-4">
+            Llámenos o programe un escaneo digital de chasis gratis en línea.
+          </p>
+          <p className="text-sm text-muted-foreground">Orgullosamente sirviendo a Margate, Coral Springs, Coconut Creek y todo el Sur de Florida.</p>
+        </div>
+      </>
+    )
+  }
+};
+
 export default function BlogPost() {
   const params = useParams();
+  const { language, t } = useLanguage();
   const slug = params.slug as string;
+  
+  const blogContent = language === "es" ? blogContentEs : blogContentEn;
   const post = blogContent[slug];
 
   if (!post) {
@@ -905,10 +1580,16 @@ export default function BlogPost() {
       <div className="min-h-screen">
         <Header />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-          <h1 className="font-heading font-bold text-3xl mb-4">Article Not Found</h1>
-          <p className="text-muted-foreground mb-6">The blog post you're looking for doesn't exist.</p>
+          <h1 className="font-heading font-bold text-3xl mb-4">
+            {language === "es" ? "Artículo No Encontrado" : "Article Not Found"}
+          </h1>
+          <p className="text-muted-foreground mb-6">
+            {language === "es" 
+              ? "La publicación del blog que busca no existe."
+              : "The blog post you're looking for doesn't exist."}
+          </p>
           <Link href="/blog">
-            <Button>Back to Blog</Button>
+            <Button>{language === "es" ? "Volver al Blog" : "Back to Blog"}</Button>
           </Link>
         </main>
         <Footer />
@@ -923,7 +1604,7 @@ export default function BlogPost() {
         <Link href="/blog">
           <Button variant="ghost" className="mb-6" data-testid="button-back-blog">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Blog
+            {language === "es" ? "Volver al Blog" : "Back to Blog"}
           </Button>
         </Link>
 
@@ -947,7 +1628,7 @@ export default function BlogPost() {
           <Link href="/blog">
             <Button variant="outline" data-testid="button-more-articles">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              More Articles
+              {language === "es" ? "Más Artículos" : "More Articles"}
             </Button>
           </Link>
         </div>

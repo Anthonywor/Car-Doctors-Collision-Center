@@ -73,8 +73,15 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
   - `aboutPageContent` - Owner story, family business, promise sections in both languages
   - `testimonialsData` - All 6 Google customer reviews translated to Spanish
 - **Language Toggle**: `client/src/components/LanguageToggle.tsx` - Always visible dropdown in header with globe icon
-- **Fully Translated Pages**: Homepage (all sections), FAQ, About, Services, Blog, Privacy Policy, Accessibility Statement, Testimonials
-- **Not Translated**: Company logo "Car Doctors Collision Center", individual blog article content
+- **Fully Translated Pages**: Homepage (all sections), FAQ, About, Services, Blog (listing AND all 6 individual articles), Privacy Policy, Accessibility Statement, Testimonials
+- **Blog Article Translations**: `client/src/pages/BlogPost.tsx` - Contains `blogContentEn` and `blogContentEs` objects with complete translations for all 6 articles:
+  - "Top 5 Most Common Types of Collision Damage" / "Los 5 Tipos Más Comunes de Daños por Colisión"
+  - "What to Do Immediately After a Car Accident" / "Qué Hacer Inmediatamente Después de un Accidente de Auto"
+  - "Understanding Insurance Claims for Collision Repair" / "Entendiendo los Reclamos de Seguro para Reparación de Colisiones"
+  - "How to Maintain Your Vehicle's Paint After Repair" / "Cómo Mantener la Pintura de Su Vehículo Después de la Reparación"
+  - "The Benefits of Professional Collision Repair" / "Los Beneficios de la Reparación Profesional de Colisiones"
+  - "Frame Damage: What You Need to Know" / "Daño de Chasis: Lo Que Necesita Saber"
+- **Not Translated**: Company logo "Car Doctors Collision Center" (business name stays in English)
 
 ## Design Preferences
 - Industrial-modern aesthetic
