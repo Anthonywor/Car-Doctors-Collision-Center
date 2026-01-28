@@ -418,7 +418,7 @@ export const faqContent = {
     },
     {
       question: "Can I get a free estimate?",
-      answer: "Absolutely! We offer free estimates for all collision repairs. You can bring your vehicle to our shop at 204 Margate Court, Margate, FL 33063, or submit photos through our website contact form for a preliminary estimate. Call us at (954) 907-2869 to schedule an appointment."
+      answer: "Absolutely! We offer free estimates for all collision repairs. You can bring your vehicle to our shop at 206 Margate Court, Suite 204, Margate, FL 33063, or submit photos through our website contact form for a preliminary estimate. Call us at (954) 907-2869 to schedule an appointment."
     },
     {
       question: "Do you offer rental car assistance?",
@@ -442,7 +442,7 @@ export const faqContent = {
     },
     {
       question: "What are your business hours?",
-      answer: "We're open Monday through Friday from 8:00 AM to 5:00 PM, and Saturday from 9:00 AM to 1:00 PM. We're closed on Sundays. Feel free to call us at (954) 907-2869 or stop by our shop at 204 Margate Court, Margate, FL 33063."
+      answer: "We're open Monday through Friday from 8:00 AM to 5:00 PM, and Saturday from 9:00 AM to 1:00 PM. We're closed on Sundays. Feel free to call us at (954) 907-2869 or stop by our shop at 206 Margate Court, Suite 204, Margate, FL 33063."
     },
     {
       question: "Do you provide towing services?",
@@ -468,7 +468,7 @@ export const faqContent = {
     },
     {
       question: "¿Puedo obtener una cotización gratis?",
-      answer: "¡Absolutamente! Ofrecemos cotizaciones gratis para todas las reparaciones de colisión. Puede traer su vehículo a nuestro taller en 204 Margate Court, Margate, FL 33063, o enviar fotos a través del formulario de contacto de nuestro sitio web para una cotización preliminar. Llámenos al (954) 907-2869 para programar una cita."
+      answer: "¡Absolutamente! Ofrecemos cotizaciones gratis para todas las reparaciones de colisión. Puede traer su vehículo a nuestro taller en 206 Margate Court, Suite 204, Margate, FL 33063, o enviar fotos a través del formulario de contacto de nuestro sitio web para una cotización preliminar. Llámenos al (954) 907-2869 para programar una cita."
     },
     {
       question: "¿Ofrecen asistencia con auto de alquiler?",
@@ -492,7 +492,7 @@ export const faqContent = {
     },
     {
       question: "¿Cuáles son sus horarios de atención?",
-      answer: "Estamos abiertos de lunes a viernes de 8:00 AM a 5:00 PM, y sábados de 9:00 AM a 1:00 PM. Estamos cerrados los domingos. Siéntase libre de llamarnos al (954) 907-2869 o visitarnos en nuestro taller en 204 Margate Court, Margate, FL 33063."
+      answer: "Estamos abiertos de lunes a viernes de 8:00 AM a 5:00 PM, y sábados de 9:00 AM a 1:00 PM. Estamos cerrados los domingos. Siéntase libre de llamarnos al (954) 907-2869 o visitarnos en nuestro taller en 206 Margate Court, Suite 204, Margate, FL 33063."
     },
     {
       question: "¿Proporcionan servicios de grúa?",
@@ -767,7 +767,7 @@ export const accessibilityContent = {
       items: [
         { label: "Call Us", text: "(954) 907-2869 - Our team is available Monday-Friday 8:00 AM - 5:00 PM, Saturday 9:00 AM - 1:00 PM" },
         { label: "Email Us", text: "cardoctorscc@gmail.com - We typically respond within 2 hours during business hours" },
-        { label: "Visit Us", text: "204 Margate Court, Margate, FL 33063 - Our physical location is wheelchair accessible" }
+        { label: "Visit Us", text: "206 Margate Court, Suite 204, Margate, FL 33063 - Our physical location is wheelchair accessible" }
       ]
     },
     feedback: {
@@ -814,7 +814,7 @@ export const accessibilityContent = {
       items: [
         { label: "Llámenos", text: "(954) 907-2869 - Nuestro equipo está disponible Lunes-Viernes 8:00 AM - 5:00 PM, Sábado 9:00 AM - 1:00 PM" },
         { label: "Envíenos un Correo", text: "cardoctorscc@gmail.com - Típicamente respondemos dentro de 2 horas durante horario laboral" },
-        { label: "Visítenos", text: "204 Margate Court, Margate, FL 33063 - Nuestra ubicación física es accesible para sillas de ruedas" }
+        { label: "Visítenos", text: "206 Margate Court, Suite 204, Margate, FL 33063 - Nuestra ubicación física es accesible para sillas de ruedas" }
       ]
     },
     feedback: {

@@ -6,7 +6,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 ## Business Information
 - **Name**: Car Doctors Collision Center
 - **Phone**: (954) 907-2869
-- **Address**: 204 Margate Court, Margate, FL 33063
+- **Address**: 206 Margate Court, Suite 204, Margate, FL 33063
 - **Email**: cardoctorscc@gmail.com
 - **Hours**: Mon-Fri 8:00 AM - 5:00 PM, Saturday 9:00 AM - 1:00 PM, Sunday Closed
 

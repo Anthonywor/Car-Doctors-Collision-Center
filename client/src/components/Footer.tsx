@@ -74,7 +74,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground" data-testid="link-footer-address">
-                  204 Margate Court<br />Margate, FL 33063
+                  206 Margate Court, Suite 204<br />Margate, FL 33063
                 </a>
               </li>
               <li>

@@ -277,7 +277,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 <div style="background-color: #1a365d; padding: 20px; text-align: center;">
                   <p style="color: white; margin: 0 0 10px 0; font-weight: bold;">Car Doctors Collision Center</p>
                   <p style="color: #ccc; margin: 0; font-size: 14px;">(954) 907-2869</p>
-                  <p style="color: #ccc; margin: 5px 0 0 0; font-size: 14px;">204 Margate Court, Margate, FL 33063</p>
+                  <p style="color: #ccc; margin: 5px 0 0 0; font-size: 14px;">206 Margate Court, Suite 204, Margate, FL 33063</p>
                 </div>
               </div>
             `,
