@@ -64,8 +64,16 @@ export default function Header() {
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
+          {/* Mobile: Language toggle centered between logo and menu */}
+          <div className="sm:hidden">
             <LanguageToggle />
+          </div>
+          
+          <div className="flex items-center gap-2">
+            {/* Desktop: Language toggle next to nav */}
+            <div className="hidden sm:block">
+              <LanguageToggle />
+            </div>
             <Button variant="ghost" className="sm:hidden flex items-center gap-2" onClick={() => setIsMenuOpen(!isMenuOpen)} data-testid="button-menu-toggle">
               {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               <span className="text-sm font-medium">Menu</span>
