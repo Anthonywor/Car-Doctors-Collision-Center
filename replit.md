@@ -33,7 +33,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 3. **Email Notifications**: Sends email to cardoctorscc@gmail.com when contact form is submitted (via Resend)
 4. **Gallery**: Before/after images with vehicle year/make/model
 5. **Admin Panel**: Password-protected at `/admin` for managing content with photo previews
-6. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema
+6. **SEO**: Comprehensive meta tags, JSON-LD structured data, local business schema, sitemap.xml, robots.txt
 7. **Google Analytics 4**: Tracks page views and form submissions for monthly client reporting (Measurement ID: G-SV1FPXVJ1L)
 8. **Bilingual Support (English/Spanish)**: Complete website translation - all pages switch between English and Spanish
 9. **Newsletter Signup**: Collects email and phone numbers for marketing campaigns (Brevo/SMS integration pending)
@@ -46,6 +46,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
+- February 2026: Added sitemap.xml and robots.txt for Google crawling/indexing
 - February 2026: Added new SEO blog article "Florida Weather and Your Car's Paint: Protection Tips" (fully bilingual)
 - January 2026: Complete bilingual support - ALL pages now fully translated (FAQ, About, Services, Blog, Privacy, Accessibility)
 - January 2026: Spanish translations for all 6 Google customer testimonials/reviews

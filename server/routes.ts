@@ -52,6 +52,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.status(200).json({ status: "ok" });
   });
 
+  // Sitemap.xml for SEO
+  app.get("/sitemap.xml", (_req, res) => {
+    const baseUrl = "https://cardoctorsmargate.com";
+    const today = new Date().toISOString().split('T')[0];
+    
+    const blogSlugs = [
+      "florida-weather-paint-protection",
+      "common-collision-damage",
+      "after-accident-guide",
+      "insurance-claims",
+      "paint-maintenance",
+      "professional-repair-benefits",
+      "frame-damage-guide"
+    ];
+
+    const staticPages = [
+      { url: "/", priority: "1.0", changefreq: "weekly" },
+      { url: "/about", priority: "0.8", changefreq: "monthly" },
+      { url: "/services", priority: "0.9", changefreq: "monthly" },
+      { url: "/blog", priority: "0.8", changefreq: "weekly" },
+      { url: "/faq", priority: "0.7", changefreq: "monthly" },
+      { url: "/privacy", priority: "0.3", changefreq: "yearly" },
+      { url: "/accessibility", priority: "0.3", changefreq: "yearly" }
+    ];
+
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${staticPages.map(page => `  <url>
+    <loc>${baseUrl}${page.url}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`).join('\n')}
+${blogSlugs.map(slug => `  <url>
+    <loc>${baseUrl}/blog/${slug}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>`).join('\n')}
+</urlset>`;
+
+    res.header("Content-Type", "application/xml");
+    res.send(sitemap);
+  });
+
+  // Robots.txt for SEO
+  app.get("/robots.txt", (_req, res) => {
+    const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: https://cardoctorsmargate.com/sitemap.xml`;
+    res.header("Content-Type", "text/plain");
+    res.send(robotsTxt);
+  });
+
   // Serve static files from attached_assets
   app.use("/attached_assets", express.static(path.resolve(import.meta.dirname, "..", "attached_assets")));
 
