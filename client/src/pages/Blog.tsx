@@ -21,11 +21,15 @@ export default function Blog() {
   const { language } = useLanguage();
   const content = blogPageContent[language];
 
+  const blogDates = language === 'en' 
+    ? ["February 1, 2026", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025"]
+    : ["1 de Febrero, 2026", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025"];
+
   const blogPosts = content.posts.map((post, index) => ({
     id: index + 1,
     title: post.title,
     excerpt: post.excerpt,
-    date: "December 10, 2025",
+    date: blogDates[index] || blogDates[blogDates.length - 1],
     category: post.category,
     slug: blogSlugs[index]
   }));
