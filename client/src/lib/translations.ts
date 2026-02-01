@@ -119,7 +119,7 @@ export const translations = {
       privacy: "Privacy Policy",
       accessibility: "Accessibility",
       allRights: "All rights reserved.",
-      madeBy: "Made by",
+      madeBy: "Webdesign by",
     },
     // About Page
     about: {
@@ -318,7 +318,7 @@ export const translations = {
       privacy: "Política de Privacidad",
       accessibility: "Accesibilidad",
       allRights: "Todos los derechos reservados.",
-      madeBy: "Hecho por",
+      madeBy: "Diseño web por",
     },
     // About Page
     about: {
