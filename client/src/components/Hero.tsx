@@ -1,22 +1,23 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Shield, Award, Clock } from "lucide-react";
-import heroImage from "@assets/IMG_1901_1764508964310.jpeg";
 import heroVideo from "@/assets/videos/hero-background.mp4";
 import { useLanguage } from "@/lib/language-context";
 
 export default function Hero() {
   const { t, language } = useLanguage();
+  const [videoLoaded, setVideoLoaded] = useState(false);
   
   return (
-    <section className="relative h-[80vh] min-h-[600px] flex items-start justify-center pt-20 overflow-hidden">
+    <section className="relative h-[80vh] min-h-[600px] flex items-start justify-center pt-20 overflow-hidden bg-black">
       <video
         autoPlay
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-        poster={heroImage}
+        onCanPlay={() => setVideoLoaded(true)}
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${videoLoaded ? 'opacity-100' : 'opacity-0'}`}
       >
         <source src={heroVideo} type="video/mp4" />
       </video>
