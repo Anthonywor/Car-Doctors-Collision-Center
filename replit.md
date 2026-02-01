@@ -46,6 +46,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
+- February 2026: Added new SEO blog article "Florida Weather and Your Car's Paint: Protection Tips" (fully bilingual)
 - January 2026: Complete bilingual support - ALL pages now fully translated (FAQ, About, Services, Blog, Privacy, Accessibility)
 - January 2026: Spanish translations for all 6 Google customer testimonials/reviews
 - January 2026: Language toggle always visible in header next to menu button
@@ -69,12 +70,13 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
   - `privacyContent` - Complete Privacy Policy in both languages
   - `accessibilityContent` - Complete Accessibility Statement in both languages
   - `servicesPageContent` - All 7 services with descriptions/features in both languages
-  - `blogPageContent` - Blog UI and all 6 post titles/excerpts in both languages
+  - `blogPageContent` - Blog UI and all 7 post titles/excerpts in both languages
   - `aboutPageContent` - Owner story, family business, promise sections in both languages
   - `testimonialsData` - All 6 Google customer reviews translated to Spanish
 - **Language Toggle**: `client/src/components/LanguageToggle.tsx` - Always visible dropdown in header with globe icon
-- **Fully Translated Pages**: Homepage (all sections), FAQ, About, Services, Blog (listing AND all 6 individual articles), Privacy Policy, Accessibility Statement, Testimonials
-- **Blog Article Translations**: `client/src/pages/BlogPost.tsx` - Contains `blogContentEn` and `blogContentEs` objects with complete translations for all 6 articles:
+- **Fully Translated Pages**: Homepage (all sections), FAQ, About, Services, Blog (listing AND all 7 individual articles), Privacy Policy, Accessibility Statement, Testimonials
+- **Blog Article Translations**: `client/src/pages/BlogPost.tsx` - Contains `blogContentEn` and `blogContentEs` objects with complete translations for all 7 articles:
+  - "Florida Weather and Your Car's Paint: Protection Tips" / "El Clima de Florida y la Pintura de Su Auto: Consejos de Protección" (NEW - February 2026)
   - "Top 5 Most Common Types of Collision Damage" / "Los 5 Tipos Más Comunes de Daños por Colisión"
   - "What to Do Immediately After a Car Accident" / "Qué Hacer Inmediatamente Después de un Accidente de Auto"
   - "Understanding Insurance Claims for Collision Repair" / "Entendiendo los Reclamos de Seguro para Reparación de Colisiones"
