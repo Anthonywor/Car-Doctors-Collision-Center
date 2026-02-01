@@ -27,9 +27,10 @@ export default function ContactSection() {
     message: ""
   });
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+  const [vinImage, setVinImage] = useState<string[]>([]);
 
   const submitMutation = useMutation({
-    mutationFn: async (data: typeof formData & { images: string[] }) => {
+    mutationFn: async (data: typeof formData & { images: string[]; vinImage: string | null }) => {
       return apiRequest("POST", "/api/contact", {
         name: data.name,
         email: data.email,
@@ -37,7 +38,8 @@ export default function ContactSection() {
         vehicle: data.vehicle,
         service: data.service,
         message: data.message,
-        images: data.images
+        images: data.images,
+        vinImage: data.vinImage
       });
     },
     onSuccess: () => {
@@ -59,6 +61,7 @@ export default function ContactSection() {
         message: ""
       });
       setUploadedImages([]);
+      setVinImage([]);
     },
     onError: () => {
       toast({
@@ -71,7 +74,11 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    submitMutation.mutate({ ...formData, images: uploadedImages });
+    submitMutation.mutate({ 
+      ...formData, 
+      images: uploadedImages, 
+      vinImage: vinImage.length > 0 ? vinImage[0] : null 
+    });
   };
 
   return (
@@ -181,6 +188,17 @@ export default function ContactSection() {
                     required
                     disabled={submitMutation.isPending}
                     data-testid="input-message"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label>{t.contact.uploadVin}</Label>
+                  <p className="text-sm text-muted-foreground">{t.contact.uploadVinDesc}</p>
+                  <PhotoUploader
+                    maxFiles={1}
+                    onImagesChange={setVinImage}
+                    disabled={submitMutation.isPending}
+                    uploadedImages={vinImage}
                   />
                 </div>
 

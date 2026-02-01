@@ -148,9 +148,15 @@ Sitemap: https://cardoctorsmargate.com/sitemap.xml`;
       if (resend) {
         try {
           const images = parsed.data.images || [];
+          const vinImage = parsed.data.vinImage;
           const baseUrl = 'https://cardoctorsmargate.com';
+          
+          const vinImageHtml = vinImage 
+            ? `<p><strong>VIN Photo:</strong> <a href="${baseUrl}${vinImage}">View VIN Photo</a></p>`
+            : '';
+          
           const imageLinksHtml = images.length > 0 
-            ? `<p><strong>Uploaded Photos:</strong></p><ul>${images.map((img: string, i: number) => `<li><a href="${baseUrl}${img}">Photo ${i + 1}</a></li>`).join('')}</ul>`
+            ? `<p><strong>Damage Photos:</strong></p><ul>${images.map((img: string, i: number) => `<li><a href="${baseUrl}${img}">Photo ${i + 1}</a></li>`).join('')}</ul>`
             : '';
           
           await resend.emails.send({
@@ -166,6 +172,7 @@ Sitemap: https://cardoctorsmargate.com/sitemap.xml`;
               <p><strong>Service Needed:</strong> ${parsed.data.service || "Not specified"}</p>
               <p><strong>Damage Description:</strong></p>
               <p>${parsed.data.message}</p>
+              ${vinImageHtml}
               ${imageLinksHtml}
               <hr>
               <p><small>This message was sent from the Car Doctors Collision Center website contact form.</small></p>

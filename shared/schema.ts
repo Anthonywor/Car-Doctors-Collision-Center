@@ -26,6 +26,7 @@ export const contactSubmissions = pgTable("contact_submissions", {
   service: text("service"),
   message: text("message").notNull(),
   images: text("images").array().default([]),
+  vinImage: text("vin_image"),
   read: boolean("read").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });

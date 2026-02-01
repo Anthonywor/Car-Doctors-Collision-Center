@@ -180,11 +180,32 @@ function ContactSubmissions({ token }: { token: string }) {
                   </div>
                 )}
                 <p className="text-sm whitespace-pre-wrap">{submission.message}</p>
+                {submission.vinImage && (
+                  <div className="mt-3">
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
+                      <Image className="h-3 w-3" />
+                      <span>VIN Photo</span>
+                    </div>
+                    <a
+                      href={submission.vinImage}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      <img
+                        src={submission.vinImage}
+                        alt="VIN number"
+                        className="w-32 h-24 object-cover rounded-md border hover:opacity-80 transition-opacity"
+                        data-testid={`img-vin-${submission.id}`}
+                      />
+                    </a>
+                  </div>
+                )}
                 {submission.images && submission.images.length > 0 && (
                   <div className="mt-3">
                     <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
                       <Image className="h-3 w-3" />
-                      <span>Uploaded Photos ({submission.images.length})</span>
+                      <span>Damage Photos ({submission.images.length})</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {submission.images.map((img, index) => (
