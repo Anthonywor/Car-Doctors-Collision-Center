@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/language-context";
 import { blogPageContent } from "@/lib/translations";
 
 const blogSlugs = [
+  "florida-weather-paint-protection",
   "common-collision-damage",
   "after-accident-guide",
   "insurance-claims",

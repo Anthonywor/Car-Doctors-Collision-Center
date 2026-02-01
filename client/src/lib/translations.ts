@@ -950,6 +950,7 @@ export const blogPageContent = {
     comingSoon: "More Content Coming Soon",
     comingSoonText: "We regularly publish new articles about collision repair, maintenance tips, and industry updates. Check back often for the latest content.",
     posts: [
+      { title: "Florida Weather and Your Car's Paint: Protection Tips", excerpt: "Learn how to protect your vehicle's paint from Florida's intense sun, salt air, humidity, and hurricane season.", category: "Maintenance" },
       { title: "Top 5 Most Common Types of Collision Damage", excerpt: "Learn about the most frequent types of collision damage we see at Car Doctors and how we repair them.", category: "Repair Tips" },
       { title: "What to Do Immediately After a Car Accident", excerpt: "A step-by-step guide to help you respond correctly after a collision and protect your vehicle.", category: "Safety" },
       { title: "Understanding Insurance Claims for Collision Repair", excerpt: "A step-by-step guide to filing auto body insurance claims in Florida, plus tips for getting quality repairs.", category: "Insurance" },
@@ -965,6 +966,7 @@ export const blogPageContent = {
     comingSoon: "Más Contenido Próximamente",
     comingSoonText: "Regularmente publicamos nuevos artículos sobre reparación de colisiones, consejos de mantenimiento y actualizaciones de la industria. Vuelva a menudo para ver el contenido más reciente.",
     posts: [
+      { title: "El Clima de Florida y la Pintura de Su Auto: Consejos de Protección", excerpt: "Aprenda cómo proteger la pintura de su vehículo del intenso sol, aire salado, humedad y temporada de huracanes de Florida.", category: "Mantenimiento" },
       { title: "Los 5 Tipos Más Comunes de Daños por Colisión", excerpt: "Conozca los tipos más frecuentes de daños por colisión que vemos en Car Doctors y cómo los reparamos.", category: "Consejos de Reparación" },
       { title: "Qué Hacer Inmediatamente Después de un Accidente", excerpt: "Una guía paso a paso para ayudarle a responder correctamente después de una colisión y proteger su vehículo.", category: "Seguridad" },
       { title: "Entendiendo los Reclamos de Seguro para Reparación de Colisiones", excerpt: "Una guía paso a paso para presentar reclamos de seguro de carrocería en Florida, más consejos para obtener reparaciones de calidad.", category: "Seguros" },
