@@ -316,13 +316,13 @@ export default function ContactSection() {
                       href={insurer.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center p-4 bg-white rounded-lg border border-border hover:shadow-md transition-shadow"
+                      className="flex items-center justify-center hover:shadow-md transition-shadow"
                       data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        className="h-16 sm:h-20 w-auto object-contain"
+                        className="h-28 sm:h-32 w-auto object-contain bg-white p-4 rounded-lg border border-border"
                       />
                     </a>
                   ))}
