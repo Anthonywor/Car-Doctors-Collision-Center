@@ -309,20 +309,20 @@ export default function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-6">
+                <div className="flex flex-wrap items-center justify-center gap-4">
                   {insurers.map((insurer) => (
                     <a
                       key={insurer.name}
                       href={insurer.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="opacity-80 hover:opacity-100 transition-opacity"
+                      className="hover:scale-105 transition-transform"
                       data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
                     >
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        className="h-10 w-auto object-contain"
+                        className="h-12 sm:h-14 w-auto object-contain bg-white p-1 rounded"
                       />
                     </a>
                   ))}
