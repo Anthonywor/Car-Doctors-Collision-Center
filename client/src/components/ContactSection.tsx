@@ -309,22 +309,21 @@ export default function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   {insurers.map((insurer) => (
                     <a
                       key={insurer.name}
                       href={insurer.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative flex items-center justify-center h-32 sm:h-36 rounded-lg border border-border overflow-hidden hover:shadow-md transition-shadow"
-                      style={{ backgroundColor: '#ffffff' }}
+                      className="flex items-center justify-center py-8 px-6 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow"
                       data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
                     >
-                      <div className="absolute inset-0 bg-white" />
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        className="relative z-10 h-24 sm:h-28 w-auto object-contain mix-blend-multiply"
+                        className="h-16 w-auto object-contain"
+                        style={{ mixBlendMode: 'multiply' }}
                       />
                     </a>
                   ))}
