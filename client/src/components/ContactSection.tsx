@@ -309,7 +309,7 @@ export default function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3">
                   {insurers.map((insurer) => (
                     <a
                       key={insurer.name}
