@@ -290,9 +290,6 @@ export default function ContactSection() {
                 <CardTitle className="text-lg">{language === "es" ? "Aceptamos" : "We Accept"}</CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
-                <p className="text-sm text-muted-foreground mb-4 text-center">
-                  {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
-                </p>
                 <img
                   src={allInsurersImage}
                   alt="Insurance partners: State Farm, GEICO, Progressive, Allstate, USAA, Farmers, Ocean Harbor"
