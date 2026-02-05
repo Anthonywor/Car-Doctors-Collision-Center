@@ -352,4 +352,27 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+
+  /* Insurance logo responsive sizing */
+  .insurance-logo {
+    height: 60px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+
+  @media (min-width: 640px) {
+    .insurance-logo {
+      height: 70px !important;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .insurance-logo {
+      height: 80px !important;
+    }
+    .insurance-grid {
+      gap: 32px !important;
+    }
+  }
 }

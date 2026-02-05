@@ -305,28 +305,33 @@ export default function ContactSection() {
               <CardHeader>
                 <CardTitle className="text-lg">{language === "es" ? "Aceptamos" : "We Accept"}</CardTitle>
               </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 items-center">
-                  {insurers.map((insurer) => (
-                    <a
-                      key={insurer.name}
-                      href={insurer.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center hover:opacity-70 transition-opacity"
-                      data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
-                    >
-                      <img
-                        src={insurer.logo}
-                        alt={`${insurer.name} logo`}
-                        style={{ height: '60px', width: 'auto' }}
-                        className="sm:!h-[70px] md:!h-[80px] w-auto object-contain max-w-none"
-                      />
-                    </a>
-                  ))}
+              <CardContent className="p-0">
+                <div 
+                  className="w-full mx-auto"
+                  style={{ maxWidth: '1100px', padding: '32px 16px' }}
+                >
+                  <p className="text-sm text-muted-foreground mb-6 text-center">
+                    {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
+                  </p>
+                  <div className="insurance-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 md:gap-8">
+                    {insurers.map((insurer) => (
+                      <a
+                        key={insurer.name}
+                        href={insurer.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center hover:opacity-70 transition-opacity"
+                        style={{ minHeight: '110px' }}
+                        data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
+                        <img
+                          src={insurer.logo}
+                          alt={`${insurer.name} logo`}
+                          className="insurance-logo"
+                        />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </CardContent>
             </Card>
