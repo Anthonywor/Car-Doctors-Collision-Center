@@ -13,6 +13,24 @@ import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 import { useLanguage } from "@/lib/language-context";
 
+import stateFarmLogo from "@/assets/insurance-logos/state-farm.jpg";
+import geicoLogo from "@/assets/insurance-logos/geico.jpg";
+import progressiveLogo from "@/assets/insurance-logos/progressive.jpg";
+import allstateLogo from "@/assets/insurance-logos/allstate.jpg";
+import usaaLogo from "@/assets/insurance-logos/usaa.jpg";
+import farmersLogo from "@/assets/insurance-logos/farmers.jpg";
+import oceanHarborLogo from "@/assets/insurance-logos/ocean-harbor.jpg";
+
+const insurers = [
+  { name: "State Farm", logo: stateFarmLogo, url: "https://www.statefarm.com" },
+  { name: "Geico", logo: geicoLogo, url: "https://www.geico.com" },
+  { name: "Progressive", logo: progressiveLogo, url: "https://www.progressive.com" },
+  { name: "Allstate", logo: allstateLogo, url: "https://www.allstate.com" },
+  { name: "USAA", logo: usaaLogo, url: "https://www.usaa.com" },
+  { name: "Farmers", logo: farmersLogo, url: "https://www.farmers.com" },
+  { name: "Ocean Harbor", logo: oceanHarborLogo, url: "https://www.oceanharbor.com" },
+];
+
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
 export default function ContactSection() {
@@ -288,15 +306,26 @@ export default function ContactSection() {
                 <CardTitle className="text-lg">{language === "es" ? "Aceptamos" : "We Accept"}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
+                <p className="text-sm text-muted-foreground mb-4">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="text-xs px-3 py-1 bg-muted rounded-full">State Farm</span>
-                  <span className="text-xs px-3 py-1 bg-muted rounded-full">Geico</span>
-                  <span className="text-xs px-3 py-1 bg-muted rounded-full">Progressive</span>
-                  <span className="text-xs px-3 py-1 bg-muted rounded-full">Allstate</span>
-                  <span className="text-xs px-3 py-1 bg-muted rounded-full">USAA</span>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                  {insurers.map((insurer) => (
+                    <a
+                      key={insurer.name}
+                      href={insurer.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center p-2 bg-white dark:bg-muted rounded-md border hover-elevate transition-all"
+                      data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      <img
+                        src={insurer.logo}
+                        alt={`${insurer.name} logo`}
+                        className="h-10 max-h-12 w-auto object-contain"
+                      />
+                    </a>
+                  ))}
                 </div>
               </CardContent>
             </Card>
