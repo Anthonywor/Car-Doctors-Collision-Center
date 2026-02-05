@@ -309,7 +309,7 @@ export default function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-4">
+                <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-10">
                   {insurers.map((insurer) => (
                     <a
                       key={insurer.name}
@@ -322,7 +322,7 @@ export default function ContactSection() {
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        className="h-12 sm:h-14 w-auto object-contain bg-white p-1 rounded"
+                        className="h-16 sm:h-20 md:h-24 w-auto object-contain"
                       />
                     </a>
                   ))}
