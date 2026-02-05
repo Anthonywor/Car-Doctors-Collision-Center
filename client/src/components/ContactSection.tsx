@@ -13,22 +13,14 @@ import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 import { useLanguage } from "@/lib/language-context";
 
-import stateFarmLogo from "@/assets/insurance-logos/state-farm.jpg";
-import geicoLogo from "@/assets/insurance-logos/geico.jpg";
-import progressiveLogo from "@/assets/insurance-logos/progressive.jpg";
-import allstateLogo from "@/assets/insurance-logos/allstate.jpg";
-import usaaLogo from "@/assets/insurance-logos/usaa.jpg";
-import farmersLogo from "@/assets/insurance-logos/farmers.jpg";
-import oceanHarborLogo from "@/assets/insurance-logos/ocean-harbor.jpg";
-
 const insurers = [
-  { name: "State Farm", logo: stateFarmLogo, url: "https://www.statefarm.com" },
-  { name: "Geico", logo: geicoLogo, url: "https://www.geico.com" },
-  { name: "Progressive", logo: progressiveLogo, url: "https://www.progressive.com" },
-  { name: "Allstate", logo: allstateLogo, url: "https://www.allstate.com" },
-  { name: "USAA", logo: usaaLogo, url: "https://www.usaa.com" },
-  { name: "Farmers", logo: farmersLogo, url: "https://www.farmers.com" },
-  { name: "Ocean Harbor", logo: oceanHarborLogo, url: "https://www.oceanharbor.com" },
+  { name: "State Farm", url: "https://www.statefarm.com", color: "bg-red-600" },
+  { name: "GEICO", url: "https://www.geico.com", color: "bg-blue-600" },
+  { name: "Progressive", url: "https://www.progressive.com", color: "bg-blue-500" },
+  { name: "Allstate", url: "https://www.allstate.com", color: "bg-blue-700" },
+  { name: "USAA", url: "https://www.usaa.com", color: "bg-blue-800" },
+  { name: "Farmers", url: "https://www.farmers.com", color: "bg-red-700" },
+  { name: "Ocean Harbor", url: "https://www.oceanharbor.com", color: "bg-cyan-600" },
 ];
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
@@ -309,21 +301,17 @@ export default function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                   {insurers.map((insurer) => (
                     <a
                       key={insurer.name}
                       href={insurer.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center p-2 bg-white dark:bg-muted rounded-md border hover-elevate transition-all"
+                      className={`flex items-center justify-center px-3 py-2 ${insurer.color} text-white text-xs font-semibold rounded-md hover-elevate transition-all text-center`}
                       data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
                     >
-                      <img
-                        src={insurer.logo}
-                        alt={`${insurer.name} logo`}
-                        className="h-10 max-h-12 w-auto object-contain"
-                      />
+                      {insurer.name}
                     </a>
                   ))}
                 </div>
