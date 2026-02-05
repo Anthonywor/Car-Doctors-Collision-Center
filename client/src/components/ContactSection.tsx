@@ -322,7 +322,7 @@ export default function ContactSection() {
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        style={{ height: '50px', width: 'auto', objectFit: 'contain' }}
+                        style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
                       />
                     </a>
                   ))}
