@@ -13,23 +13,7 @@ import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 import { useLanguage } from "@/lib/language-context";
 
-import stateFarmLogo from "@/assets/insurance-logos/state-farm.png";
-import geicoLogo from "@/assets/insurance-logos/geico.png";
-import progressiveLogo from "@/assets/insurance-logos/progressive.png";
-import allstateLogo from "@/assets/insurance-logos/allstate.png";
-import usaaLogo from "@/assets/insurance-logos/usaa.png";
-import farmersLogo from "@/assets/insurance-logos/farmers.png";
-import oceanHarborLogo from "@/assets/insurance-logos/ocean-harbor.png";
-
-const insurers = [
-  { name: "State Farm", logo: stateFarmLogo, url: "https://www.statefarm.com" },
-  { name: "GEICO", logo: geicoLogo, url: "https://www.geico.com" },
-  { name: "Progressive", logo: progressiveLogo, url: "https://www.progressive.com" },
-  { name: "Allstate", logo: allstateLogo, url: "https://www.allstate.com" },
-  { name: "USAA", logo: usaaLogo, url: "https://www.usaa.com" },
-  { name: "Farmers", logo: farmersLogo, url: "https://www.farmers.com" },
-  { name: "Ocean Harbor", logo: oceanHarborLogo, url: "https://www.oceanharbor.com" },
-];
+import allInsurersImage from "@/assets/insurance-logos/all-insurers.png";
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
@@ -309,24 +293,12 @@ export default function ContactSection() {
                 <p className="text-sm text-muted-foreground mb-4 text-center">
                   {language === "es" ? "Trabajamos con todas las compañías de seguros principales" : "We work with all major insurance providers"}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                  {insurers.map((insurer) => (
-                    <a
-                      key={insurer.name}
-                      href={insurer.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center p-2 hover:opacity-70 transition-opacity"
-                      data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
-                    >
-                      <img
-                        src={insurer.logo}
-                        alt={`${insurer.name} logo`}
-                        style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
-                      />
-                    </a>
-                  ))}
-                </div>
+                <img
+                  src={allInsurersImage}
+                  alt="Insurance partners: State Farm, GEICO, Progressive, Allstate, USAA, Farmers, Ocean Harbor"
+                  className="w-full"
+                  data-testid="img-insurance-logos"
+                />
               </CardContent>
             </Card>
 
