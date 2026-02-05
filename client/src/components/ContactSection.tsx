@@ -322,7 +322,7 @@ export default function ContactSection() {
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        className="h-16 sm:h-20 w-auto object-contain"
+                        className="h-24 sm:h-32 w-auto object-contain"
                       />
                     </a>
                   ))}
