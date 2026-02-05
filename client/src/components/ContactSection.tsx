@@ -316,7 +316,7 @@ export default function ContactSection() {
                       href={insurer.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative flex items-center justify-center h-24 sm:h-28 rounded-lg border border-border overflow-hidden hover:shadow-md transition-shadow"
+                      className="relative flex items-center justify-center h-32 sm:h-36 rounded-lg border border-border overflow-hidden hover:shadow-md transition-shadow"
                       style={{ backgroundColor: '#ffffff' }}
                       data-testid={`link-insurance-${insurer.name.toLowerCase().replace(/\s+/g, "-")}`}
                     >
@@ -324,7 +324,7 @@ export default function ContactSection() {
                       <img
                         src={insurer.logo}
                         alt={`${insurer.name} logo`}
-                        className="relative z-10 h-20 sm:h-24 w-auto object-contain mix-blend-multiply"
+                        className="relative z-10 h-24 sm:h-28 w-auto object-contain mix-blend-multiply"
                       />
                     </a>
                   ))}
