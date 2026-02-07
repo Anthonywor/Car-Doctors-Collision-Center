@@ -13,7 +13,6 @@ import { PhotoUploader } from "./PhotoUploader";
 import ReactGA from "react-ga4";
 import { useLanguage } from "@/lib/language-context";
 
-import allInsurersImage from "@/assets/insurance-logos/all-insurers.png";
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=204+Margate+Court+Margate+FL+33063";
 
@@ -282,20 +281,6 @@ export default function ContactSection() {
                     </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">{language === "es" ? "Aceptamos" : "We Accept"}</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <img
-                  src={allInsurersImage}
-                  alt="Insurance partners: State Farm, GEICO, Progressive, Allstate, USAA, Farmers, Ocean Harbor"
-                  className="w-full"
-                  data-testid="img-insurance-logos"
-                />
               </CardContent>
             </Card>
 
