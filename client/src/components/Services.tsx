@@ -3,6 +3,7 @@ import { Wrench, Paintbrush, Hammer, FileText, Sparkles, Settings } from "lucide
 import { useLanguage } from "@/lib/language-context";
 import collisionImg from "../assets/svc-collision.png";
 import paintingImg from "../assets/svc-painting.png";
+import dentImg from "../assets/svc-dent.png";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -26,8 +27,8 @@ export default function Services() {
       icon: Hammer,
       title: t.services.dentRemoval,
       description: t.services.dentRemovalDesc,
-      image: null as string | null,
-      position: "object-center"
+      image: dentImg,
+      position: "object-[center_30%]"
     },
     {
       icon: Settings,
