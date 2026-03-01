@@ -1,6 +1,7 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Wrench, Paintbrush, Hammer, FileText, Sparkles, Settings } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import collisionImg from "../assets/svc-collision.png";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -9,32 +10,44 @@ export default function Services() {
     {
       icon: Wrench,
       title: t.services.collisionRepair,
-      description: t.services.collisionRepairDesc
+      description: t.services.collisionRepairDesc,
+      image: collisionImg,
+      position: "object-[center_30%]"
     },
     {
       icon: Paintbrush,
       title: t.services.autoPainting,
-      description: t.services.autoPaintingDesc
+      description: t.services.autoPaintingDesc,
+      image: null as string | null,
+      position: "object-center"
     },
     {
       icon: Hammer,
       title: t.services.dentRemoval,
-      description: t.services.dentRemovalDesc
+      description: t.services.dentRemovalDesc,
+      image: null as string | null,
+      position: "object-center"
     },
     {
       icon: Settings,
       title: t.services.frameRepair,
-      description: t.services.frameRepairDesc
+      description: t.services.frameRepairDesc,
+      image: null as string | null,
+      position: "object-center"
     },
     {
       icon: FileText,
       title: t.whyChooseUs.insurance,
-      description: t.whyChooseUs.insuranceDesc
+      description: t.whyChooseUs.insuranceDesc,
+      image: null as string | null,
+      position: "object-center"
     },
     {
       icon: Sparkles,
       title: t.services.detailing,
-      description: t.services.detailingDesc
+      description: t.services.detailingDesc,
+      image: null as string | null,
+      position: "object-center"
     }
   ];
 
@@ -52,7 +65,17 @@ export default function Services() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <Card key={index} className="hover-elevate" data-testid={`card-service-${index}`}>
+            <Card key={index} className="hover-elevate overflow-hidden" data-testid={`card-service-${index}`}>
+              {service.image && (
+                <div className="w-full h-40 overflow-hidden">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className={`w-full h-full object-cover ${service.position}`}
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <CardHeader className="gap-2">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-2">
                   <service.icon className="w-6 h-6 text-primary" />
