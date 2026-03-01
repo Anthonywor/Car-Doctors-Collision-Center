@@ -14,25 +14,29 @@ export default function WhyChooseUs() {
       icon: Award,
       title: t.whyChooseUs.certified,
       description: t.whyChooseUs.certifiedDesc,
-      image: certifiedImg
+      image: certifiedImg,
+      position: "object-[center_30%]"
     },
     {
       icon: Shield,
       title: t.whyChooseUs.warranty,
       description: t.whyChooseUs.warrantyDesc,
-      image: warrantyImg
+      image: warrantyImg,
+      position: "object-[center_30%]"
     },
     {
       icon: Clock,
       title: t.whyChooseUs.quality,
       description: t.whyChooseUs.qualityDesc,
-      image: qualityImg
+      image: qualityImg,
+      position: "object-[center_20%]"
     },
     {
       icon: Zap,
       title: t.whyChooseUs.insurance,
       description: t.whyChooseUs.insuranceDesc,
-      image: insuranceImg
+      image: insuranceImg,
+      position: "object-[center_30%]"
     }
   ];
 
@@ -55,7 +59,7 @@ export default function WhyChooseUs() {
                 <img
                   src={feature.image}
                   alt={feature.title}
-                  className="w-full h-full object-cover object-[center_30%]"
+                  className={`w-full h-full object-cover ${feature.position}`}
                   loading="lazy"
                 />
               </div>
