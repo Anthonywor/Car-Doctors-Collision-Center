@@ -4,6 +4,7 @@ import { useLanguage } from "@/lib/language-context";
 import collisionImg from "../assets/svc-collision.png";
 import paintingImg from "../assets/svc-painting.png";
 import dentImg from "../assets/svc-dent.png";
+import frameImg from "../assets/svc-frame.png";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -34,8 +35,8 @@ export default function Services() {
       icon: Settings,
       title: t.services.frameRepair,
       description: t.services.frameRepairDesc,
-      image: null as string | null,
-      position: "object-center"
+      image: frameImg,
+      position: "object-[center_30%]"
     },
     {
       icon: FileText,
