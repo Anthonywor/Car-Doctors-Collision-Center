@@ -5,6 +5,7 @@ import collisionImg from "../assets/svc-collision.png";
 import paintingImg from "../assets/svc-painting.png";
 import dentImg from "../assets/svc-dent.png";
 import frameImg from "../assets/svc-frame.png";
+import insuranceImg from "../assets/svc-insurance.png";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -42,8 +43,8 @@ export default function Services() {
       icon: FileText,
       title: t.whyChooseUs.insurance,
       description: t.whyChooseUs.insuranceDesc,
-      image: null as string | null,
-      position: "object-center"
+      image: insuranceImg,
+      position: "object-[center_30%]"
     },
     {
       icon: Sparkles,
