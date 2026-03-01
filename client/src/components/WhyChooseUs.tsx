@@ -29,7 +29,7 @@ export default function WhyChooseUs() {
       title: t.whyChooseUs.quality,
       description: t.whyChooseUs.qualityDesc,
       image: qualityImg,
-      position: "object-[center_40%]"
+      position: "object-[center_55%]"
     },
     {
       icon: Zap,
