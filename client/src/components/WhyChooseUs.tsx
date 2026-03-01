@@ -55,7 +55,7 @@ export default function WhyChooseUs() {
                 <img
                   src={feature.image}
                   alt={feature.title}
-                  className="w-full h-full object-cover object-bottom"
+                  className="w-full h-full object-cover object-[center_30%]"
                   loading="lazy"
                 />
               </div>
