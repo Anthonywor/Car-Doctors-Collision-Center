@@ -4,7 +4,7 @@ import { useLanguage } from "@/lib/language-context";
 import certifiedImg from "../assets/why-certified.png";
 import warrantyImg from "../assets/why-warranty.png";
 import qualityImg from "../assets/why-quality.png";
-import insuranceImg from "../assets/why-insurance.jpg";
+import insuranceImg from "../assets/why-insurance.png";
 
 export default function WhyChooseUs() {
   const { t } = useLanguage();
