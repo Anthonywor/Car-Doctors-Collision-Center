@@ -6,6 +6,7 @@ import paintingImg from "../assets/svc-painting.png";
 import dentImg from "../assets/svc-dent.png";
 import frameImg from "../assets/svc-frame.png";
 import insuranceImg from "../assets/svc-insurance.png";
+import detailingImg from "../assets/svc-detailing.png";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -50,8 +51,8 @@ export default function Services() {
       icon: Sparkles,
       title: t.services.detailing,
       description: t.services.detailingDesc,
-      image: null as string | null,
-      position: "object-center"
+      image: detailingImg,
+      position: "object-[center_30%]"
     }
   ];
 
