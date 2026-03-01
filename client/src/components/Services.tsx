@@ -52,7 +52,7 @@ export default function Services() {
       title: t.services.detailing,
       description: t.services.detailingDesc,
       image: detailingImg,
-      position: "object-[center_30%]"
+      position: "object-[center_45%]"
     }
   ];
 
