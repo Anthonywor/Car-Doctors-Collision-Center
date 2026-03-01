@@ -5,6 +5,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/language-context";
+import BeforeAfterSlider from "./BeforeAfterSlider";
 
 const before2 = "/attached_assets/2018-Toyota-Camry-Collision-Repair_1764809855426.jpg";
 const after2 = "/attached_assets/2018-toyota-camry-collision-repair-margate-florida_1764810047822.jpg";
@@ -30,12 +31,10 @@ const galleryItems = [
 
 export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [showBefore, setShowBefore] = useState(true);
   const { t } = useLanguage();
 
   const openLightbox = (index: number) => {
     setSelectedImage(index);
-    setShowBefore(true);
   };
 
   const closeLightbox = () => {
@@ -45,14 +44,12 @@ export default function Gallery() {
   const nextImage = () => {
     if (selectedImage !== null) {
       setSelectedImage((selectedImage + 1) % galleryItems.length);
-      setShowBefore(true);
     }
   };
 
   const prevImage = () => {
     if (selectedImage !== null) {
       setSelectedImage((selectedImage - 1 + galleryItems.length) % galleryItems.length);
-      setShowBefore(true);
     }
   };
 
@@ -77,18 +74,15 @@ export default function Gallery() {
               data-testid={`card-gallery-${index}`}
             >
               <div className="relative aspect-[4/3]">
-                <img 
-                  src={item.before} 
-                  alt={`Before ${item.service}`}
-                  className="w-full h-full object-cover"
+                <BeforeAfterSlider
+                  beforeSrc={item.before}
+                  afterSrc={item.after}
+                  beforeLabel={t.gallery.before}
+                  afterLabel={t.gallery.after}
+                  className="w-full h-full"
                 />
-                <div className="absolute top-3 left-3">
+                <div className="absolute top-3 left-3 z-10 pointer-events-none">
                   <Badge variant="secondary" data-testid={`badge-service-${index}`}>{item.service}</Badge>
-                </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                  <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity font-semibold">
-                    Click to view repair
-                  </span>
                 </div>
               </div>
               <div className="p-4">
@@ -114,38 +108,22 @@ export default function Gallery() {
               </Button>
 
               <div className="relative aspect-[4/3]">
-                <img 
-                  src={showBefore ? galleryItems[selectedImage].before : galleryItems[selectedImage].after}
-                  alt={showBefore ? "Before repair" : "After repair"}
-                  className="w-full h-full object-cover"
+                <BeforeAfterSlider
+                  beforeSrc={galleryItems[selectedImage].before}
+                  afterSrc={galleryItems[selectedImage].after}
+                  beforeLabel={t.gallery.before}
+                  afterLabel={t.gallery.after}
+                  className="w-full h-full"
                 />
-                <div className="absolute top-4 left-4">
+                <div className="absolute top-4 left-4 z-10 pointer-events-none">
                   <Badge variant="secondary" className="text-sm" data-testid="badge-lightbox-service">
                     {galleryItems[selectedImage].service}
                   </Badge>
                 </div>
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                  <Button
-                    variant={showBefore ? "default" : "secondary"}
-                    size="sm"
-                    onClick={() => setShowBefore(true)}
-                    data-testid="button-show-before"
-                  >
-                    {t.gallery.before}
-                  </Button>
-                  <Button
-                    variant={!showBefore ? "default" : "secondary"}
-                    size="sm"
-                    onClick={() => setShowBefore(false)}
-                    data-testid="button-show-after"
-                  >
-                    {t.gallery.after}
-                  </Button>
-                </div>
               </div>
 
               <div className="p-4 bg-card border-t">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <p className="font-semibold" data-testid="text-lightbox-vehicle">{galleryItems[selectedImage].vehicle}</p>
                     <p className="text-sm text-muted-foreground">
