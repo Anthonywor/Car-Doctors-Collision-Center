@@ -15,7 +15,7 @@ export default function WhyChooseUs() {
       title: t.whyChooseUs.certified,
       description: t.whyChooseUs.certifiedDesc,
       image: certifiedImg,
-      position: "object-[center_45%]"
+      position: "object-[center_35%]"
     },
     {
       icon: Shield,
