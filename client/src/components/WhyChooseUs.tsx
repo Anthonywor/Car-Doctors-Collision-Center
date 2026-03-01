@@ -2,7 +2,7 @@ import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/ca
 import { Award, Shield, Clock, Zap } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import certifiedImg from "../assets/why-certified.png";
-import warrantyImg from "../assets/why-warranty.jpg";
+import warrantyImg from "../assets/why-warranty.png";
 import qualityImg from "../assets/why-quality.png";
 import insuranceImg from "../assets/why-insurance.jpg";
 
