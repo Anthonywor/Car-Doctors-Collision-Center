@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/language-context";
 import { blogPageContent } from "@/lib/translations";
 
 const blogSlugs = [
+  "hidden-damage-fender-bender",
   "florida-weather-paint-protection",
   "common-collision-damage",
   "after-accident-guide",
@@ -22,8 +23,8 @@ export default function Blog() {
   const content = blogPageContent[language];
 
   const blogDates = language === 'en' 
-    ? ["February 1, 2026", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025"]
-    : ["1 de Febrero, 2026", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025"];
+    ? ["March 1, 2026", "February 1, 2026", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025", "December 10, 2025"]
+    : ["1 de Marzo, 2026", "1 de Febrero, 2026", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025", "10 de Diciembre, 2025"];
 
   const blogPosts = content.posts.map((post, index) => ({
     id: index + 1,
