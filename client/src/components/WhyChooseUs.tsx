@@ -1,10 +1,10 @@
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Award, Shield, Clock, Zap } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import certifiedImg from "@assets/why-certified.jpg";
-import warrantyImg from "@assets/why-warranty.jpg";
-import qualityImg from "@assets/why-quality.jpg";
-import insuranceImg from "@assets/why-insurance.jpg";
+import certifiedImg from "../assets/why-certified.jpg";
+import warrantyImg from "../assets/why-warranty.jpg";
+import qualityImg from "../assets/why-quality.jpg";
+import insuranceImg from "../assets/why-insurance.jpg";
 
 export default function WhyChooseUs() {
   const { t } = useLanguage();
