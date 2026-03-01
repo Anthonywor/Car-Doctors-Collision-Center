@@ -22,7 +22,7 @@ export default function WhyChooseUs() {
       title: t.whyChooseUs.warranty,
       description: t.whyChooseUs.warrantyDesc,
       image: warrantyImg,
-      position: "object-[center_45%]"
+      position: "object-[center_55%]"
     },
     {
       icon: Clock,
