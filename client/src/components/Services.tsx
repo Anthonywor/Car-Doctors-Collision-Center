@@ -2,6 +2,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Wrench, Paintbrush, Hammer, FileText, Sparkles, Settings } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import collisionImg from "../assets/svc-collision.png";
+import paintingImg from "../assets/svc-painting.png";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -18,8 +19,8 @@ export default function Services() {
       icon: Paintbrush,
       title: t.services.autoPainting,
       description: t.services.autoPaintingDesc,
-      image: null as string | null,
-      position: "object-center"
+      image: paintingImg,
+      position: "object-[center_30%]"
     },
     {
       icon: Hammer,
