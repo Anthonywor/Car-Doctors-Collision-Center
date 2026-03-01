@@ -20,7 +20,7 @@ export default function Services() {
       title: t.services.autoPainting,
       description: t.services.autoPaintingDesc,
       image: paintingImg,
-      position: "object-[center_30%]"
+      position: "object-[center_45%]"
     },
     {
       icon: Hammer,
