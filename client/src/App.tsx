@@ -15,6 +15,7 @@ import Admin from "@/pages/Admin";
 import Privacy from "@/pages/Privacy";
 import Accessibility from "@/pages/Accessibility";
 import FAQ from "@/pages/FAQ";
+import ServiceDetail from "@/pages/ServiceDetail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/services" component={Services} />
+      <Route path="/services/:slug" component={ServiceDetail} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:slug" component={BlogPost} />
       <Route path="/admin" component={Admin} />

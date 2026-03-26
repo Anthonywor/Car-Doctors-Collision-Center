@@ -46,6 +46,8 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
+- March 2026: Added 7 individual service detail pages with SEO-optimized URLs, full bilingual content, FAQs, process steps, and CTAs
+- March 2026: Added services dropdown menu in header navigation (desktop hover + mobile expandable)
 - March 2026: Added new SEO blog article "Signs of Hidden Damage After a Fender Bender" (fully bilingual)
 - March 2026: Added before/after image comparison slider to gallery (drag to compare)
 - March 2026: Added photos to all 6 Services cards and 4 Why Choose Us cards

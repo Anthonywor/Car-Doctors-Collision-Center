@@ -18,13 +18,13 @@ import { servicesPageContent } from "@/lib/translations";
 
 const serviceIcons = [Car, Wrench, Paintbrush, CircleDot, Shield, Lightbulb, FileCheck];
 const serviceLinks = [
-  "/blog/common-collision-damage",
-  "/blog/frame-damage-guide",
-  "/blog/paint-maintenance",
-  "/blog/common-collision-damage",
-  "/blog/common-collision-damage",
-  "/blog/common-collision-damage",
-  "/blog/insurance-claims"
+  "/services/collision-repair",
+  "/services/frame-straightening",
+  "/services/auto-painting",
+  "/services/dent-repair",
+  "/services/bumper-repair",
+  "/services/glass-replacement",
+  "/services/insurance-claims"
 ];
 
 export default function Services() {
