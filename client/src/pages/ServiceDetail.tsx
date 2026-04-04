@@ -673,10 +673,69 @@ export default function ServiceDetail() {
         canonical.setAttribute("href", `https://cardoctorsmargate.com/services/${slug}`);
       }
 
+      document.getElementById("service-schema")?.remove();
+      document.getElementById("service-faq-schema")?.remove();
+
+      const enContent = serviceDetailContent.en[slug!];
+      const serviceSchema = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": enContent.title,
+        "description": enContent.intro,
+        "url": `https://cardoctorsmargate.com/services/${slug}`,
+        "provider": {
+          "@type": "AutoBodyShop",
+          "@id": "https://cardoctorsmargate.com/#organization",
+          "name": "Car Doctors Collision Center",
+          "telephone": "+1-954-907-2869",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "206 Margate Court, Suite 204",
+            "addressLocality": "Margate",
+            "addressRegion": "FL",
+            "postalCode": "33063",
+            "addressCountry": "US"
+          }
+        },
+        "areaServed": {
+          "@type": "GeoCircle",
+          "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 26.2445, "longitude": -80.2065 },
+          "geoRadius": "30"
+        },
+        "serviceType": enContent.title
+      };
+
+      const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": enContent.faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a
+          }
+        }))
+      };
+
+      const serviceScript = document.createElement("script");
+      serviceScript.type = "application/ld+json";
+      serviceScript.id = "service-schema";
+      serviceScript.text = JSON.stringify(serviceSchema);
+      document.head.appendChild(serviceScript);
+
+      const faqScript = document.createElement("script");
+      faqScript.type = "application/ld+json";
+      faqScript.id = "service-faq-schema";
+      faqScript.text = JSON.stringify(faqSchema);
+      document.head.appendChild(faqScript);
+
       return () => {
         document.title = originalTitle;
         if (metaDesc) metaDesc.setAttribute("content", originalDesc);
         if (canonical) canonical.setAttribute("href", originalCanonical);
+        document.getElementById("service-schema")?.remove();
+        document.getElementById("service-faq-schema")?.remove();
       };
     }
   }, [content, slug]);
