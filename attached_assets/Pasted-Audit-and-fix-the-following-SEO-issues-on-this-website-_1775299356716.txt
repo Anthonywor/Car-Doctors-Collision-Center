@@ -1,0 +1,25 @@
+Audit and fix the following SEO issues on this website:
+1. Unique Meta Descriptions
+Every page currently has the same or very similar meta description. Write and assign a unique, keyword-rich meta description (150–160 characters) for each page: homepage, services (and all individual service pages), blog, contact, and any other pages that exist.
+2. LocalBusiness + AutoRepair Schema Markup
+Add JSON-LD structured data to the homepage <head>. Use both LocalBusiness and AutoRepair schema types. Include:
+	∙	Business name: Car Doctors Collision Center
+	∙	Address: Margate, FL
+	∙	Phone: (954) 907-2869
+	∙	Service area: Margate, FL and surrounding Broward County
+	∙	Opening hours if available
+	∙	URL: https://cardoctorsmargate.com
+3. Unique Page Titles
+Audit all page <title> tags. Each page should have a unique title following this format: [Service or Page Topic] | Car Doctors Collision Center | Margate, FL
+4. Differentiating Copy on Homepage
+Update the homepage hero or intro section to emphasize: family-owned business, 20+ years of experience, and Chris’s personal commitment to quality — not just generic phrases like “certified technicians” and “lifetime warranty” that every competitor also uses.
+5. Blog Page — Add SEO-Optimized Placeholder Posts
+The blog page exists but has no content. Create 3 placeholder blog posts with proper H1 titles, meta titles, and meta descriptions targeting these topics:
+	∙	“What to Do After a Car Accident in Margate, FL”
+	∙	“Does Car Insurance Cover Paintless Dent Repair in Florida?”
+	∙	“How to Choose an Auto Body Shop in Broward County”
+6. Sitemap & Robots.txt
+Confirm a sitemap.xml exists and includes all pages (especially individual service pages). Confirm robots.txt exists and is not blocking any important pages. If sitemap is missing or incomplete, regenerate it.
+7. Open Graph Tags
+Add Open Graph meta tags to every page (og:title, og:description, og:url, og:image) so the site previews correctly when shared on social media or in texts.
+Do not change the visual design. Only update code, meta tags, schema, and copy text as described above.
