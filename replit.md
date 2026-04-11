@@ -46,6 +46,7 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
 - `PRIVATE_OBJECT_DIR` (required for photo uploads) - Object Storage bucket path (e.g., /bucket-name)
 
 ## Recent Changes
+- April 2026: Added new SEO blog article "How to Choose the Right Body Shop After an Accident" (fully bilingual)
 - March 2026: Added 7 individual service detail pages with SEO-optimized URLs, full bilingual content, FAQs, process steps, and CTAs
 - March 2026: Added services dropdown menu in header navigation (desktop hover + mobile expandable)
 - March 2026: Added new SEO blog article "Signs of Hidden Damage After a Fender Bender" (fully bilingual)
@@ -81,8 +82,9 @@ Professional auto body shop website for Car Doctors Collision Center, a client p
   - `testimonialsData` - All 6 Google customer reviews translated to Spanish
 - **Language Toggle**: `client/src/components/LanguageToggle.tsx` - Always visible dropdown in header with globe icon
 - **Fully Translated Pages**: Homepage (all sections), FAQ, About, Services, Blog (listing AND all 7 individual articles), Privacy Policy, Accessibility Statement, Testimonials
-- **Blog Article Translations**: `client/src/pages/BlogPost.tsx` - Contains `blogContentEn` and `blogContentEs` objects with complete translations for all 8 articles:
-  - "Signs of Hidden Damage After a Fender Bender" / "Señales de Daño Oculto Después de un Choque Menor" (NEW - March 2026)
+- **Blog Article Translations**: `client/src/pages/BlogPost.tsx` - Contains `blogContentEn` and `blogContentEs` objects with complete translations for all 9 articles:
+  - "How to Choose the Right Body Shop After an Accident" / "Cómo Elegir el Taller de Carrocería Correcto Después de un Accidente" (NEW - April 2026)
+  - "Signs of Hidden Damage After a Fender Bender" / "Señales de Daño Oculto Después de un Choque Menor"
   - "Florida Weather and Your Car's Paint: Protection Tips" / "El Clima de Florida y la Pintura de Su Auto: Consejos de Protección"
   - "Top 5 Most Common Types of Collision Damage" / "Los 5 Tipos Más Comunes de Daños por Colisión"
   - "What to Do Immediately After a Car Accident" / "Qué Hacer Inmediatamente Después de un Accidente de Auto"

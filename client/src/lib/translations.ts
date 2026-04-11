@@ -954,6 +954,7 @@ export const blogPageContent = {
     comingSoon: "More Content Coming Soon",
     comingSoonText: "We regularly publish new articles about collision repair, maintenance tips, and industry updates. Check back often for the latest content.",
     posts: [
+      { title: "How to Choose the Right Body Shop After an Accident", excerpt: "Your guide to finding a trustworthy collision repair shop. Learn the 8 things to look for, red flags to avoid, and questions to ask before committing.", category: "Consumer Guide" },
       { title: "Signs of Hidden Damage After a Fender Bender", excerpt: "What looks like a minor dent could be hiding serious damage. Learn the 7 warning signs you should never ignore after a fender bender.", category: "Safety" },
       { title: "Florida Weather and Your Car's Paint: Protection Tips", excerpt: "Learn how to protect your vehicle's paint from Florida's intense sun, salt air, humidity, and hurricane season.", category: "Maintenance" },
       { title: "Top 5 Most Common Types of Collision Damage", excerpt: "Learn about the most frequent types of collision damage we see at Car Doctors and how we repair them.", category: "Repair Tips" },
@@ -971,6 +972,7 @@ export const blogPageContent = {
     comingSoon: "Más Contenido Próximamente",
     comingSoonText: "Regularmente publicamos nuevos artículos sobre reparación de colisiones, consejos de mantenimiento y actualizaciones de la industria. Vuelva a menudo para ver el contenido más reciente.",
     posts: [
+      { title: "Cómo Elegir el Taller de Carrocería Correcto Después de un Accidente", excerpt: "Su guía para encontrar un taller de reparación de colisiones confiable. Conozca las 8 cosas que buscar, señales de alarma que evitar y preguntas que hacer antes de comprometerse.", category: "Guía del Consumidor" },
       { title: "Señales de Daño Oculto Después de un Choque Menor", excerpt: "Lo que parece una abolladura menor podría estar ocultando daño serio. Conozca las 7 señales de advertencia que nunca debe ignorar después de un choque menor.", category: "Seguridad" },
       { title: "El Clima de Florida y la Pintura de Su Auto: Consejos de Protección", excerpt: "Aprenda cómo proteger la pintura de su vehículo del intenso sol, aire salado, humedad y temporada de huracanes de Florida.", category: "Mantenimiento" },
       { title: "Los 5 Tipos Más Comunes de Daños por Colisión", excerpt: "Conozca los tipos más frecuentes de daños por colisión que vemos en Car Doctors y cómo los reparamos.", category: "Consejos de Reparación" },
