@@ -1,0 +1,43 @@
+uploads = []
+
+[[generated]]
+id = "yAjdLTQYdwwUn2yUxNLPr"
+uri = "file://client/src/assets/svc-glass.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "_3TY0BPeQqBma2lge5fsA"
+uri = "file://attached_assets/stock_images/auto_glass_replacement_1.jpg"
+type = "image"
+title = "auto glass windshield replacement repair technician working on car window"
+
+[[outputs]]
+id = "xcZCfPbHG2yR8QJEpNNg2"
+uri = "file://attached_assets/stock_images/auto_glass_replacement_2.jpg"
+type = "image"
+title = "auto glass windshield replacement repair technician working on car window"
+
+[[outputs]]
+id = "qfYoDmeBxslJd3o9Gh_3O"
+uri = "file://attached_assets/stock_images/auto_glass_replacement_3.jpg"
+type = "image"
+title = "auto glass windshield replacement repair technician working on car window"
+
+[[outputs]]
+id = "djHQCuYl8yjKz-_zmgCln"
+uri = "file://attached_assets/stock_images/windshield_glass_repair_1.jpg"
+type = "image"
+title = "cracked windshield car glass damage replacement auto body shop"
+
+[[outputs]]
+id = "tk12N4vV4NRGrEairFCtG"
+uri = "file://attached_assets/stock_images/windshield_glass_repair_2.jpg"
+type = "image"
+title = "cracked windshield car glass damage replacement auto body shop"
+
+[[outputs]]
+id = "QvX-zNi9WXFO-3mUkWNqf"
+uri = "file://attached_assets/stock_images/windshield_glass_repair_3.jpg"
+type = "image"
+title = "cracked windshield car glass damage replacement auto body shop"

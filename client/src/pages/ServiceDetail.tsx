@@ -13,6 +13,7 @@ import dentImg from "../assets/svc-dent.png";
 import frameImg from "../assets/svc-frame.png";
 import insuranceImg from "../assets/svc-insurance.png";
 import detailingImg from "../assets/svc-detailing.png";
+import glassImg from "../assets/svc-glass.png";
 
 const serviceImages: Record<string, string> = {
   "collision-repair": collisionImg,
@@ -20,7 +21,7 @@ const serviceImages: Record<string, string> = {
   "auto-painting": paintingImg,
   "dent-repair": dentImg,
   "bumper-repair": collisionImg,
-  "glass-replacement": detailingImg,
+  "glass-replacement": glassImg,
   "insurance-claims": insuranceImg,
 };
 
